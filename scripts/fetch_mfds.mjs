@@ -44,5 +44,7 @@ const clean = items.map(i => ({
 
 writeFileSync('data/mfds.json', JSON.stringify({ fetched: new Date().toISOString().slice(0, 10), total, items: clean }));
 // 화면용 가벼운 이름 목록 (정의 제외)
-writeFileSync('data/names.json', JSON.stringify(clean.map(i => [i.kor, i.eng, i.syn])));
+writeFileSync('data/names.json', JSON.stringify(clean.map(i => [i.kor, i.eng, i.syn, i.cas])));
+// 식약처 기원·정의 (화면에서 펼칠 때만 불러옴)
+writeFileSync('data/defs.json', JSON.stringify(Object.fromEntries(clean.filter(i => i.def).map(i => [i.kor, i.def]))));
 console.log(`완료: ${clean.length}/${total}건`);

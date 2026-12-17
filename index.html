@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>성분렌즈 · 전성분 쉬운 해석</title>
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="화장품 전성분을 붙여넣으면 성분마다 쉬운 설명과 무기자차·유기자차, AHA·BHA·LHA, 향료·알코올·발효 성분 같은 구분을 보여 주는 무료 성분 해석 사이트">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -70,6 +71,7 @@ textarea{width:100%;min-height:140px;border:1px solid var(--line);border-radius:
 .it summary::-webkit-details-marker{display:none}
 .it .n{font-weight:700;margin-right:6px}.it .num{color:var(--mut);font-size:13px;width:28px}
 .it ul{margin:8px 0 0 34px;color:var(--mut);padding:0}
+.mf,.pend{margin:8px 0 0 34px;font-size:14px;color:var(--mut)}.mf{background:var(--card);border-radius:8px;padding:8px 10px}.mf b{color:var(--ink)}.df{margin-top:4px}
 .unk .n{color:var(--mut);font-weight:500}
 .disc{font-size:13px;color:var(--mut);border-top:1px solid var(--line);margin-top:24px;padding-top:12px}
 </style>
@@ -108,11 +110,69 @@ textarea{width:100%;min-height:140px;border:1px solid var(--line);border-radius:
 <p class="disc">성분명은 대한화장품협회 성분사전·식약처 표기 기준이에요. 설명은 일반적인 정보이고, 일부 성분은 표기·근거 대조가 진행 중이에요.</p>
 </div></section>
 
+<style>.art{max-width:760px}.art h2{font-size:20px;margin-top:26px}.art table{width:100%;border-collapse:collapse;font-size:15px}.art td,.art th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}.art th{color:var(--mut)}</style>
+<section class="v" id="v-article"><div class="w art" id="art"></div></section>
 <section class="v" id="v-guide"><div class="w">
 <h1>가이드</h1><div class="cards" id="allGuides"></div></div></section>
 
+
+<style>.doc{max-width:760px}.doc h2{margin-top:28px;font-size:20px}.doc p,.doc li{color:var(--ink)}.doc .mut{color:var(--mut);font-size:14px}</style>
+<section class="v" id="v-about"><div class="w doc">
+<h1>성분렌즈 소개</h1>
+<p>성분렌즈는 화장품 전성분을 붙여넣으면 성분을 쉬운 말로 풀어 주는 무료 정보 사이트예요.</p>
+<p>선크림 하나를 고를 때도 무기자차인지 유기자차인지, 향료나 발효 성분이 있는지 확인하려면 전성분을 하나씩 찾아봐야 했어요. 그 번거로움을 줄이려고 만들었어요.</p>
+<h2>무엇을 보여 주나요</h2>
+<ul><li>자외선 차단 방식, 각질 케어 성분(AHA·BHA·PHA·LHA), 기능성 원료</li><li>향료·알레르기 유발 성분, 에탄올, 발효 유래 성분, 말라세지아 체크</li><li>두 제품의 전성분 비교</li></ul>
+<h2>정보는 어디서 오나요</h2>
+<p>성분 이름과 기본 정보는 식품의약품안전처 화장품 원료성분정보(공공데이터포털)를 기준으로 해요. 쉬운 설명은 성분렌즈가 직접 풀어 쓴 것이고, 성분 이름은 모두 식약처 표준명과 대조해요.</p>
+<h2>하지 않는 것</h2>
+<p>제품이 좋다·나쁘다를 판정하지 않고, 의학적 진단이나 치료 효과를 말하지 않아요.</p>
+<p class="mut">운영: 성분렌즈 · 문의는 <a href="#contact">문의 페이지</a>를 이용해 주세요.</p>
+</div></section>
+
+<section class="v" id="v-contact"><div class="w doc">
+<h1>문의 · 정보 오류 신고</h1>
+<p>잘못된 성분 정보, 빠진 성분, 사이트 이용 중 불편한 점을 알려 주세요. 확인 후 고칠게요.</p>
+<p><b>이메일:</b> <span id="mail">이메일 주소는 곧 안내드릴게요.</span></p>
+<p class="mut">오류 신고 시 성분 이름과 어떤 부분이 다른지(가능하면 출처)를 함께 적어 주시면 빨리 확인할 수 있어요.</p>
+</div></section>
+
+<section class="v" id="v-privacy"><div class="w doc">
+<h1>개인정보처리방침</h1>
+<p class="mut">시행일: 2026년 12월 25일</p>
+<h2>1. 수집하는 정보</h2>
+<p>성분렌즈는 회원가입이 없어요. 전성분 분석·비교에 붙여넣은 내용은 사용자의 브라우저 안에서만 처리되고 서버에 저장하지 않아요. 이메일로 문의하시면 답변을 위해 이메일 주소와 문의 내용을 받아요.</p>
+<h2>2. 이용 목적과 보관 기간</h2>
+<p>문의 답변에만 쓰고, 답변이 끝나면 지체 없이 삭제해요.</p>
+<h2>3. 쿠키와 광고</h2>
+<p>이 사이트는 Google AdSense 등 제3자 광고를 게재할 수 있어요. Google을 포함한 제3자 광고 사업자는 쿠키를 사용해 사용자의 이 사이트 및 다른 사이트 방문 기록을 바탕으로 광고를 보여 줄 수 있어요. 사용자는 Google 광고 설정에서 맞춤 광고를 끄거나, 브라우저 설정에서 쿠키를 거부할 수 있어요.</p>
+<h2>4. 외부 서비스</h2>
+<p>사이트 호스팅은 Cloudflare를 이용해요. 제휴 링크를 누르면 해당 쇼핑몰의 개인정보처리방침이 적용돼요.</p>
+<h2>5. 이용자의 권리</h2>
+<p>문의 과정에서 받은 정보의 열람·정정·삭제를 <a href="#contact">문의 페이지</a>로 요청할 수 있어요.</p>
+<h2>6. 개인정보 보호 책임자</h2>
+<p>성분렌즈 운영자 · 연락처는 <a href="#contact">문의 페이지</a>를 확인해 주세요.</p>
+</div></section>
+
+<section class="v" id="v-terms"><div class="w doc">
+<h1>이용약관</h1>
+<p class="mut">시행일: 2026년 12월 25일</p>
+<h2>1. 서비스</h2><p>성분렌즈는 화장품 성분 정보를 쉽게 설명하는 무료 정보 서비스예요.</p>
+<h2>2. 정보의 성격</h2><p>제공하는 정보는 참고용이며 의학적 진단·치료·조언이 아니에요. 제품의 성분과 함량은 바뀔 수 있으니 구매 전 제품 라벨을 확인해 주세요.</p>
+<h2>3. 외부 링크</h2><p>외부 사이트의 내용과 거래에 대해서는 성분렌즈가 책임지지 않아요.</p>
+<h2>4. 약관 변경</h2><p>약관이 바뀌면 이 페이지에 시행일과 함께 알려 드려요.</p>
+</div></section>
+
+<section class="v" id="v-notice"><div class="w doc">
+<h1>광고·제휴 고지</h1>
+<p>성분렌즈는 광고(Google AdSense)와 제휴 마케팅(쿠팡 파트너스 등)으로 운영될 수 있어요.</p>
+<p>제휴 링크를 통해 구매하면 사이트가 일정 수수료를 받을 수 있으며, 구매 가격은 달라지지 않아요. 제휴 링크가 있는 글에는 그 근처에 이 사실을 눈에 띄게 표시해요.</p>
+<h2>면책</h2>
+<p>이 사이트의 성분 설명은 일반적인 정보 제공을 위한 것이며 의학적 진단·치료·조언이 아닙니다. 피부에 이상 반응이 있으면 사용을 중단하고 전문가와 상담하세요.</p>
+</div></section>
+
 <style>footer{background:var(--card);border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(--mut)}footer a{margin-right:14px}</style>
-<footer><div class="w"><p><a href="#">개인정보처리방침</a><a href="#">이용약관</a><a href="#">광고·제휴 고지</a><a href="#">정보 오류 신고</a></p>
+<footer><div class="w"><p><a href="#about">소개</a><a href="#privacy">개인정보처리방침</a><a href="#terms">이용약관</a><a href="#notice">광고·제휴 고지</a><a href="#contact">문의·오류 신고</a></p>
 <p>성분 정보 출처: 식품의약품안전처 화장품 원료성분정보, 대한화장품협회 성분사전. 설명은 성분렌즈가 쉬운 말로 풀어 쓴 것입니다.</p>
 <p>© 2026 성분렌즈 · sungbunlens.com</p></div></footer>
 
@@ -120,21 +180,26 @@ textarea{width:100%;min-height:140px;border:1px solid var(--line);border-radius:
 {
 const DISC='이 결과의 성분 설명은 일반적인 정보 제공을 위한 것이며 의학적 진단·치료·조언이 아닙니다. 제품의 성분과 함량은 바뀔 수 있으니 구매 전 제품 라벨을 확인하세요. 피부에 이상 반응이 있으면 사용을 중단하고 전문가와 상담하세요.';
 // t: 배지, w: 예민 체크(주황), d: 설명 3줄
-let D=[];const N=new Map();
+let D=[];const N=new Map();const A=new Map();let DEF=null;
 const norm=s=>s.replace(/[\s()·\-]/g,'').toLowerCase();
 const M=new Map();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const split=t=>t.split(/(?<!\d),|,(?!\d)|[\n，]/).map(s=>s.trim()).filter(Boolean);
 const tags=e=>e[2].map(x=>`<span class="tag">${esc(x)}</span>`).join('')+e[3].map(x=>`<span class="tag w2">${esc(x)}</span>`).join('');
-const analyze=t=>split(t).map(r=>({raw:r,e:M.get(norm(r))}));
+const resolve=r=>{const k=norm(r);const a=A.get(k);return a?norm(a):k};const analyze=t=>split(t).map(r=>{const k=resolve(r);const n=N.get(k);const e=M.get(k)||(n&&M.get(norm(n[0])));return {raw:r,e,n}});
 const summary=a=>{const has=k=>a.some(x=>x.e&&x.e[2].includes(k));const w=k=>a.filter(x=>x.e&&x.e[3].includes(k)).length;
  const sun=has('무기자차')&&has('유기자차')?'혼합자차':has('무기자차')?'무기자차':has('유기자차')?'유기자차':'없음';
  const acids=['AHA','BHA','PHA','LHA'].filter(has);
  const fn=['미백 기능성','주름 기능성'].filter(has).map(x=>x.replace(' 기능성',''));if(sun!=='없음')fn.push('자외선');
  const cnt=k=>w(k)?w(k)+'개':'없음';
  return [['자외선 차단 방식',sun],['각질 케어 성분',acids.join('·')||'없음'],['기능성 원료',fn.join('·')||'없음'],['향료·알레르기 유발 성분',cnt('향료·알레르기 유발')],['에탄올(알코올)',w('에탄올(알코올)')?'있음':'없음'],['발효 유래 성분',cnt('발효 유래 성분')],['말라세지아 체크',cnt('말라세지아 체크')],['사전에 있는 성분',a.filter(x=>x.e).length+' / '+a.length]]};
-const item=(x,i)=>x.e?`<details class="it"><summary><span class="num">${i+1}</span><span class="n">${esc(x.e[0])}</span>${tags(x.e)}</summary><ul>${x.e[4].map(l=>`<li>${esc(l)}</li>`).join('')}</ul></details>`
- :(()=>{const n=N.get(norm(x.raw));return n?`<div class="it unk"><span class="num">${i+1}</span> <span class="n" style="color:var(--ink)">${esc(n[0])}</span> <span style="color:var(--mut);font-size:14px">${esc(n[1]||"")}</span> <span class="tag" style="background:var(--card);color:var(--mut)">식약처 표준명 확인 · 설명 준비 중</span></div>`:`<div class="it unk"><span class="num">${i+1}</span> <span class="n">${esc(x.raw)}</span> <span class="tag w2">식약처 목록에 없는 표기 · 오타나 다른 이름일 수 있어요</span></div>`})();
+const loadDef=()=>DEF||(DEF=fetch('data/defs.json').then(r=>r.json()).catch(()=>({})));
+const info=n=>n?`<div class="mf" data-k="${esc(n[0])}"><b>식약처 정보</b> · 표준명 ${esc(n[0])}${n[1]?` · ${esc(n[1])}`:''}${n[3]?` · CAS ${esc(n[3])}`:''}<div class="df">정의 불러오는 중…</div></div>`:'';
+const item=(x,i)=>{const nm=x.n?x.n[0]:x.e?x.e[0]:x.raw;
+ if(!x.n&&!x.e)return `<div class="it unk"><span class="num">${i+1}</span> <span class="n">${esc(x.raw)}</span> <span class="tag w2">식약처 목록에 없는 표기 · 오타나 다른 이름일 수 있어요</span></div>`;
+ const easy=x.e?`<ul>${x.e[4].map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:'<p class="pend">쉬운 설명은 준비 중이에요. 아래는 식약처 공개 정보예요.</p>';
+ return `<details class="it"><summary><span class="num">${i+1}</span><span class="n">${esc(nm)}</span>${x.e?tags(x.e):'<span class="tag" style="background:var(--card);color:var(--mut)">쉬운 설명 준비 중</span>'}</summary>${easy}${info(x.n)}</details>`};
+document.addEventListener('toggle',ev=>{const d=ev.target;if(d.tagName!=='DETAILS'||!d.open)return;const m=d.querySelector('.mf');if(!m||m.dataset.done)return;m.dataset.done=1;loadDef().then(D2=>{m.querySelector('.df').textContent=D2[m.dataset.k]?'정의: '+D2[m.dataset.k]:'정의: 식약처 자료에 정의가 없어요.'})},true);
 const $=i=>document.getElementById(i);
 $('d1').textContent=DISC;$('d2').textContent=DISC;
 const SA='정제수, 에칠헥실메톡시신나메이트, 징크옥사이드, 부틸렌글라이콜, 나이아신아마이드, 다이메티콘, 비스에칠헥실옥시페놀메톡시페닐트리아진, 글리세린, 병풀추출물, 카프릴로일살리실릭애씨드, 갈락토미세스발효여과물, 향료, 리모넨, 페녹시에탄올, 에틸헥실글리세린';
@@ -154,11 +219,13 @@ const CATS=['전체','무기자차','유기자차','AHA','BHA','PHA','LHA','보�
 const drawD=()=>{const q=norm($('q').value);$('chips').innerHTML=CATS.map(c=>`<button class="${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');
  $('dl').innerHTML=D.filter(e=>(cat==='전체'||e[2].includes(cat))&&(!q||norm(e[0]).includes(q)||norm(e[1]).includes(q))).map(e=>`<details class="it"><summary><span class="n">${esc(e[0])}</span><span style="color:var(--mut);font-size:14px">${esc(e[1])}</span> ${tags(e)}</summary><ul>${e[4].map(l=>`<li>${esc(l)}</li>`).join('')}</ul></details>`).join('')||'<p>찾는 성분이 아직 사전에 없어요.</p>'};
 $('chips').onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;drawD()}};$('q').oninput=drawD;
-Promise.all([fetch('data/easy.json').then(r=>r.json()),fetch('data/names.json').then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([e,n])=>{D=e.map(x=>[x.name,x.eng,x.tags,x.warn,x.notes]);D.forEach(x=>{M.set(norm(x[0]),x);M.set(norm(x[1]),x)});n.forEach(r=>{const v=[r[0],r[1]];N.set(norm(r[0]),v);if(r[1])N.set(norm(r[1]),v);if(r[2])r[2].split(/[,;]/).forEach(y=>y.trim()&&N.set(norm(y),v))});drawD()});
-const G=[['무기자차 vs 유기자차, 아직도 고르기 어렵다면','작동 방식, 대표 성분, 발림성 차이를 표 하나로 정리했어요.','자차 비교'],['BHA·AHA·PHA·LHA, 차이와 고르는 법','각질 정리 산 네 가지를 녹는 곳과 순한 정도로 나눠 봤어요.','산 4종'],['곰팡이성 여드름, 전성분에서 뭘 보면 될까','자주 언급되는 성분과 근거 수준을 함께 정리할 예정이에요.','준비 중']];
-const gc=g=>`<div class="card"><div class="ph">${esc(g[2])}</div><h3>${esc(g[0])}</h3><p>${esc(g[1])}</p><button onclick="location.hash='check'">전성분 분석하러 가기</button></div>`;
-$('homeGuides').innerHTML=G.slice(0,3).map(gc).join('');$('allGuides').innerHTML=G.map(gc).join('');
-const route=()=>{const h=location.hash.slice(1)||'home',v=['home','check','compare','dict','guide'].includes(h)?h:'home';
+Promise.all([fetch('data/easy.json').then(r=>r.json()),fetch('data/names.json').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('data/alias.json').then(r=>r.json()).catch(()=>({}))]).then(([e,n,al])=>{Object.entries(al).forEach(([a,t])=>A.set(norm(a),t));D=e.map(x=>[x.name,x.eng,x.tags,x.warn,x.notes]);D.forEach(x=>{M.set(norm(x[0]),x);M.set(norm(x[1]),x)});n.forEach(r=>{const v=[r[0],r[1],r[2],r[3]];N.set(norm(r[0]),v);if(r[1])N.set(norm(r[1]),v);if(r[2])r[2].split(/[,;]/).forEach(y=>y.trim()&&N.set(norm(y),v))});drawD()});
+let G=[];
+const gc=g=>`<div class="card"><div class="ph">${esc(g.tag)}</div><h3>${esc(g.title)}</h3><p>${esc(g.sum)}</p><button onclick="location.hash='${g.id}'">읽어 보기</button></div>`;
+const blk=b=>b[0]==='h'?`<h2>${esc(b[1])}</h2>`:b[0]==='p'?`<p>${esc(b[1])}</p>`:b[0]==='l'?`<ul>${b[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<div class="scroll"><table><tr>${b[1][0].map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${b[1].slice(1).map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const showArt=g=>{$('art').innerHTML=`<p style="color:var(--mut)"><a href="#guide">가이드</a> · ${esc(g.tag)}</p><h1>${esc(g.title)}</h1>${g.body.map(blk).join('')}<p><button class="p" onclick="location.hash='check'">전성분 붙여넣어 분석하기</button></p><p class="disc">${esc(DISC)}</p>`};
+fetch('data/guides.json').then(r=>r.json()).then(x=>{G=x;$('homeGuides').innerHTML=G.slice(0,3).map(gc).join('');$('allGuides').innerHTML=G.map(gc).join('');route()}).catch(()=>{});
+const route=()=>{const h=location.hash.slice(1)||'home';const ga=G.find(g=>g.id===h);if(ga)showArt(ga);const v=ga?'article':['home','check','compare','dict','guide','about','contact','privacy','terms','notice'].includes(h)?h:'home';
  document.querySelectorAll('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));scrollTo(0,0)};
 addEventListener('hashchange',route);route();

@@ -14,6 +14,8 @@ const report = easy.map(e => {
   const g = byEng.get(norm(e.eng));
   return { name: e.name, ok: false, suggest: g ? g.kor : '' };
 });
+const alias = JSON.parse(readFileSync('data/alias.json', 'utf8'));
+Object.entries(alias).forEach(([a, t]) => { if (!byKor.get(norm(t))) report.push({ name: `별칭 ${a} → ${t}`, ok: false, suggest: '' }); });
 const bad = report.filter(r => !r.ok);
 writeFileSync('data/validate-report.json', JSON.stringify({ checked: easy.length, mismatch: bad }, null, 1));
 console.log(`확인 ${easy.length}개, 표준명과 다른 것 ${bad.length}개`);
