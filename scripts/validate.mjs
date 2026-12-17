@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const mfds = JSON.parse(readFileSync('data/mfds.json', 'utf8')).items;
 const easy = JSON.parse(readFileSync('data/easy.json', 'utf8'));
-const norm = s => (s || '').replace(/\s/g, '').toLowerCase();
+const norm = s => (s || '').replace(/[\s()·\-]/g, '').toLowerCase();
 const byKor = new Map(mfds.map(i => [norm(i.kor), i]));
 const byEng = new Map(mfds.filter(i => i.eng).map(i => [norm(i.eng), i]));
 

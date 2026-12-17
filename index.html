@@ -121,7 +121,7 @@ textarea{width:100%;min-height:140px;border:1px solid var(--line);border-radius:
 const DISC='이 결과의 성분 설명은 일반적인 정보 제공을 위한 것이며 의학적 진단·치료·조언이 아닙니다. 제품의 성분과 함량은 바뀔 수 있으니 구매 전 제품 라벨을 확인하세요. 피부에 이상 반응이 있으면 사용을 중단하고 전문가와 상담하세요.';
 // t: 배지, w: 예민 체크(주황), d: 설명 3줄
 let D=[];const N=new Map();
-const norm=s=>s.replace(/\s|\(|\)|·/g,'').toLowerCase();
+const norm=s=>s.replace(/[\s()·\-]/g,'').toLowerCase();
 const M=new Map();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const split=t=>t.split(/(?<!\d),|,(?!\d)|[\n，]/).map(s=>s.trim()).filter(Boolean);
