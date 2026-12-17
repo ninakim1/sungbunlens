@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>성분렌즈 · 전성분 쉬운 해석</title>
+<meta name="description" content="화장품 전성분을 붙여넣으면 성분마다 쉬운 설명과 무기자차·유기자차, AHA·BHA·LHA, 향료·알코올·발효 성분 같은 구분을 보여 주는 무료 성분 해석 사이트">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1516);--ink:light-dark(#14191b,#e8eeee);--mut:light-dark(#5b6669,#9aa8aa);--line:light-dark(#e3e8e8,#253032);--tea:light-dark(#0b7a7c,#4fc3c4);--teabg:light-dark(#e4f4f3,#123536);--war:light-dark(#c4410f,#ff9a6b);--warbg:light-dark(#fff0e8,#3a2015);--card:light-dark(#f6f8f8,#162022)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em}a{color:var(--tea)}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+button,textarea,input{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+button.p{background:var(--tea);color:#fff;border-color:var(--tea);font-weight:700}
+:focus-visible{outline:3px solid var(--tea);outline-offset:2px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--teabg);color:var(--tea);margin:2px 4px 2px 0}
+.tag.w2{background:var(--warbg);color:var(--war)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+header .w{display:flex;align-items:center;gap:18px;flex-wrap:wrap;min-height:60px}
+.logo{font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}.logo b{color:var(--tea)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{text-decoration:none;color:var(--mut);padding:8px 10px;border-radius:8px;font-weight:500}
+nav a.on{color:var(--tea);background:var(--teabg)}
+.note{font-size:13px;color:var(--mut);background:var(--card);text-align:center;padding:6px}
+</style>
+<header><div class="w"><a class="logo" href="#home">성분<b>렌즈</b></a>
+<nav><a href="#check">전성분 분석</a><a href="#compare">비교</a><a href="#dict">성분 사전</a><a href="#guide">가이드</a></nav></div>
+</header>
+
+<style>
+section.v{display:none;padding:28px 0 60px}section.v.on{display:block}
+.hero{background:var(--teabg);padding:36px 0}
+.hero h1{font-size:clamp(28px,5vw,44px)}
+.hero p{color:var(--mut);max-width:620px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.card{background:var(--card);border-radius:14px;padding:20px;border:1px solid var(--line)}
+.card h3{font-size:19px}.card p{color:var(--mut);margin:0 0 12px}
+.ph{height:150px;border-radius:10px;margin-bottom:14px;display:grid;place-items:center;font-weight:700;color:var(--tea);background:linear-gradient(135deg,var(--teabg),var(--card))}
+</style>
+<section class="v" id="v-home">
+<div class="hero"><div class="w">
+<h1>전성분, 붙여넣기만 하면<br>쉬운 말로 풀어 드려요</h1>
+<p>제품 뒷면이나 쇼핑몰 상세페이지의 전성분을 복사해 넣으면 LHA·유기자차 같은 구분, 향료·발효 유래 성분·말라세지아 체크, 성분별 3줄 설명을 바로 보여 줘요.</p>
+<button class="p" onclick="location.hash='check'">전성분 붙여넣어 분석하기</button>
+</div></div>
+<div class="w"><h2 style="margin-top:28px">가이드 글</h2>
+<div class="cards" id="homeGuides"></div></div>
+</section>
+
+<style>
+textarea{width:100%;min-height:140px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink);font-size:16px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:18px 0}
+.sum div{background:var(--card);border-radius:12px;padding:12px;border:1px solid var(--line)}
+.sum b{display:block;font-size:22px;color:var(--tea)}.sum span{font-size:13px;color:var(--mut)}
+.list{border-top:1px solid var(--line)}
+.it{border-bottom:1px solid var(--line);padding:12px 0}
+.it summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:6px;list-style:none}
+.it summary::-webkit-details-marker{display:none}
+.it .n{font-weight:700;margin-right:6px}.it .num{color:var(--mut);font-size:13px;width:28px}
+.it ul{margin:8px 0 0 34px;color:var(--mut);padding:0}
+.unk .n{color:var(--mut);font-weight:500}
+.disc{font-size:13px;color:var(--mut);border-top:1px solid var(--line);margin-top:24px;padding-top:12px}
+</style>
+<section class="v" id="v-check"><div class="w">
+<h1>전성분 분석</h1>
+<p style="color:var(--mut)">전성분을 쉼표로 구분된 그대로 붙여넣으세요.</p>
+<textarea id="inA" placeholder="예) 정제수, 에칠헥실메톡시신나메이트, 징크옥사이드, 나이아신아마이드 ..."></textarea>
+<div class="row"><button class="p" id="goA">분석하기</button><button id="sampA">예시 넣기</button><button id="clrA">지우기</button></div>
+<div id="outA"></div>
+<p class="disc" id="d1"></p>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.cmp{width:100%;border-collapse:collapse;margin-top:12px}.cmp td,.cmp th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+.cmp th{font-size:14px;color:var(--mut)}
+.bar{height:10px;border-radius:5px;background:var(--tea)}
+</style>
+<section class="v" id="v-compare"><div class="w">
+<h1>두 제품 비교</h1>
+<div class="two"><div><h3>제품 A</h3><textarea id="cA" placeholder="A의 전성분"></textarea></div><div><h3>제품 B</h3><textarea id="cB" placeholder="B의 전성분"></textarea></div></div>
+<div class="row"><button class="p" id="goC">비교하기</button><button id="sampC">예시 넣기</button></div>
+<div id="outC"></div>
+<p class="disc" id="d2"></p>
+</div></section>
+
+<style>
+.srch{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink);font-size:16px}
+.chips{margin:12px 0}.chips button{min-height:36px;margin:0 6px 6px 0;border-radius:99px}.chips button.on{background:var(--tea);color:#fff;border-color:var(--tea)}
+</style>
+<section class="v" id="v-dict"><div class="w">
+<h1>성분 사전</h1>
+<input class="srch" id="q" placeholder="성분 이름으로 찾기 (한글·영문)">
+<div class="chips" id="chips"></div>
+<div class="list" id="dl"></div>
+<p class="disc">성분명은 대한화장품협회 성분사전·식약처 표기 기준이에요. 설명은 일반적인 정보이고, 일부 성분은 표기·근거 대조가 진행 중이에요.</p>
+</div></section>
+
+<section class="v" id="v-guide"><div class="w">
+<h1>가이드</h1><div class="cards" id="allGuides"></div></div></section>
+
+<style>footer{background:var(--card);border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(--mut)}footer a{margin-right:14px}</style>
+<footer><div class="w"><p><a href="#">개인정보처리방침</a><a href="#">이용약관</a><a href="#">광고·제휴 고지</a><a href="#">정보 오류 신고</a></p>
+<p>성분 정보 출처: 식품의약품안전처 화장품 원료성분정보, 대한화장품협회 성분사전. 설명은 성분렌즈가 쉬운 말로 풀어 쓴 것입니다.</p>
+<p>© 2026 성분렌즈 · sungbunlens.com</p></div></footer>
+
+<script>
+{
+const DISC='이 결과의 성분 설명은 일반적인 정보 제공을 위한 것이며 의학적 진단·치료·조언이 아닙니다. 제품의 성분과 함량은 바뀔 수 있으니 구매 전 제품 라벨을 확인하세요. 피부에 이상 반응이 있으면 사용을 중단하고 전문가와 상담하세요.';
+// t: 배지, w: 예민 체크(주황), d: 설명 3줄
+let D=[];const N=new Map();
+const norm=s=>s.replace(/\s|\(|\)|·/g,'').toLowerCase();
+const M=new Map();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const split=t=>t.split(/(?<!\d),|,(?!\d)|[\n，]/).map(s=>s.trim()).filter(Boolean);
+const tags=e=>e[2].map(x=>`<span class="tag">${esc(x)}</span>`).join('')+e[3].map(x=>`<span class="tag w2">${esc(x)}</span>`).join('');
+const analyze=t=>split(t).map(r=>({raw:r,e:M.get(norm(r))}));
+const summary=a=>{const has=k=>a.some(x=>x.e&&x.e[2].includes(k));const w=k=>a.filter(x=>x.e&&x.e[3].includes(k)).length;
+ const sun=has('무기자차')&&has('유기자차')?'혼합자차':has('무기자차')?'무기자차':has('유기자차')?'유기자차':'없음';
+ const acids=['AHA','BHA','PHA','LHA'].filter(has);
+ const fn=['미백 기능성','주름 기능성'].filter(has).map(x=>x.replace(' 기능성',''));if(sun!=='없음')fn.push('자외선');
+ const cnt=k=>w(k)?w(k)+'개':'없음';
+ return [['자외선 차단 방식',sun],['각질 케어 성분',acids.join('·')||'없음'],['기능성 원료',fn.join('·')||'없음'],['향료·알레르기 유발 성분',cnt('향료·알레르기 유발')],['에탄올(알코올)',w('에탄올(알코올)')?'있음':'없음'],['발효 유래 성분',cnt('발효 유래 성분')],['말라세지아 체크',cnt('말라세지아 체크')],['사전에 있는 성분',a.filter(x=>x.e).length+' / '+a.length]]};
+const item=(x,i)=>x.e?`<details class="it"><summary><span class="num">${i+1}</span><span class="n">${esc(x.e[0])}</span>${tags(x.e)}</summary><ul>${x.e[4].map(l=>`<li>${esc(l)}</li>`).join('')}</ul></details>`
+ :(()=>{const n=N.get(norm(x.raw));return n?`<div class="it unk"><span class="num">${i+1}</span> <span class="n" style="color:var(--ink)">${esc(n[0])}</span> <span style="color:var(--mut);font-size:14px">${esc(n[1]||"")}</span> <span class="tag" style="background:var(--card);color:var(--mut)">식약처 표준명 확인 · 설명 준비 중</span></div>`:`<div class="it unk"><span class="num">${i+1}</span> <span class="n">${esc(x.raw)}</span> <span class="tag w2">식약처 목록에 없는 표기 · 오타나 다른 이름일 수 있어요</span></div>`})();
+const $=i=>document.getElementById(i);
+$('d1').textContent=DISC;$('d2').textContent=DISC;
+const SA='정제수, 에칠헥실메톡시신나메이트, 징크옥사이드, 부틸렌글라이콜, 나이아신아마이드, 다이메티콘, 비스에칠헥실옥시페놀메톡시페닐트리아진, 글리세린, 병풀추출물, 카프릴로일살리실릭애씨드, 갈락토미세스발효여과물, 향료, 리모넨, 페녹시에탄올, 에틸헥실글리세린';
+const SB='정제수, 에칠헥실메톡시신나메이트, 에탄올, 부틸메톡시디벤조일메탄, 글리세린, 판테놀, 소듐하이알루로네이트, 알란토인, 카보머, 토코페롤, 페녹시에탄올';
+$('goA').onclick=()=>{const a=analyze($('inA').value);if(!a.length){$('outA').innerHTML='<p>전성분을 먼저 붙여넣어 주세요.</p>';return}
+ $('outA').innerHTML=`<div class="sum">${summary(a).map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div><h3>전성분 ${a.length}개 · 눌러서 설명 보기</h3><div class="list">${a.map(item).join('')}</div>`};
+$('sampA').onclick=()=>{$('inA').value=SA;$('goA').click()};$('clrA').onclick=()=>{$('inA').value='';$('outA').innerHTML=''};
+$('goC').onclick=()=>{const a=analyze($('cA').value),b=analyze($('cB').value);if(!a.length||!b.length){$('outC').innerHTML='<p>두 제품의 전성분을 모두 넣어 주세요.</p>';return}
+ const sa=summary(a),sb=summary(b),ka=new Set(a.map(x=>norm(x.raw))),kb=new Set(b.map(x=>norm(x.raw)));
+ const both=a.filter(x=>kb.has(norm(x.raw))).map(x=>x.raw),oa=a.filter(x=>!kb.has(norm(x.raw))).map(x=>x.raw),ob=b.filter(x=>!ka.has(norm(x.raw))).map(x=>x.raw);
+ $('outC').innerHTML=`<table class="cmp"><tr><th>항목</th><th>제품 A</th><th>제품 B</th></tr>${sa.map((r,i)=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(sb[i][1])}</td></tr>`).join('')}</table>
+ <h3 style="margin-top:20px">공통 성분 ${both.length}개</h3><p>${both.map(esc).join(', ')||'없음'}</p>
+ <div class="two"><div><h3>A에만 있는 성분 ${oa.length}개</h3><p>${oa.map(esc).join(', ')||'없음'}</p></div><div><h3>B에만 있는 성분 ${ob.length}개</h3><p>${ob.map(esc).join(', ')||'없음'}</p></div></div>
+ <p style="font-size:13px;color:var(--mut)">비교는 성분 구성의 사실만 보여 줘요. 어느 제품이 더 좋다는 판단이 아니에요.</p>`};
+$('sampC').onclick=()=>{$('cA').value=SA;$('cB').value=SB;$('goC').click()};
+const CATS=['전체','무기자차','유기자차','AHA','BHA','PHA','LHA','보습','진정','발효','향'];let cat='전체';
+const drawD=()=>{const q=norm($('q').value);$('chips').innerHTML=CATS.map(c=>`<button class="${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');
+ $('dl').innerHTML=D.filter(e=>(cat==='전체'||e[2].includes(cat))&&(!q||norm(e[0]).includes(q)||norm(e[1]).includes(q))).map(e=>`<details class="it"><summary><span class="n">${esc(e[0])}</span><span style="color:var(--mut);font-size:14px">${esc(e[1])}</span> ${tags(e)}</summary><ul>${e[4].map(l=>`<li>${esc(l)}</li>`).join('')}</ul></details>`).join('')||'<p>찾는 성분이 아직 사전에 없어요.</p>'};
+$('chips').onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;drawD()}};$('q').oninput=drawD;
+Promise.all([fetch('data/easy.json').then(r=>r.json()),fetch('data/names.json').then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([e,n])=>{D=e.map(x=>[x.name,x.eng,x.tags,x.warn,x.notes]);D.forEach(x=>{M.set(norm(x[0]),x);M.set(norm(x[1]),x)});n.forEach(r=>{const v=[r[0],r[1]];N.set(norm(r[0]),v);if(r[1])N.set(norm(r[1]),v);if(r[2])r[2].split(/[,;]/).forEach(y=>y.trim()&&N.set(norm(y),v))});drawD()});
+const G=[['무기자차 vs 유기자차, 아직도 고르기 어렵다면','작동 방식, 대표 성분, 발림성 차이를 표 하나로 정리했어요.','자차 비교'],['BHA·AHA·PHA·LHA, 차이와 고르는 법','각질 정리 산 네 가지를 녹는 곳과 순한 정도로 나눠 봤어요.','산 4종'],['곰팡이성 여드름, 전성분에서 뭘 보면 될까','자주 언급되는 성분과 근거 수준을 함께 정리할 예정이에요.','준비 중']];
+const gc=g=>`<div class="card"><div class="ph">${esc(g[2])}</div><h3>${esc(g[0])}</h3><p>${esc(g[1])}</p><button onclick="location.hash='check'">전성분 분석하러 가기</button></div>`;
+$('homeGuides').innerHTML=G.slice(0,3).map(gc).join('');$('allGuides').innerHTML=G.map(gc).join('');
+const route=()=>{const h=location.hash.slice(1)||'home',v=['home','check','compare','dict','guide'].includes(h)?h:'home';
+ document.querySelectorAll('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
