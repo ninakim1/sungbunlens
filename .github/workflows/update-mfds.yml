@@ -1,0 +1,31 @@
+name: 식약처 성분 데이터 받기
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 18 1 * *'
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 성분 데이터 받기
+        env:
+          MFDS_KEY: ${{ secrets.MFDS_KEY }}
+        run: node scripts/fetch_mfds.mjs
+      - name: 사전 대조
+        run: node scripts/validate.mjs
+      - name: 저장
+        run: |
+          git config user.name "sungbunlens-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "식약처 성분 데이터 갱신"
+          git push
