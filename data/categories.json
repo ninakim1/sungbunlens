@@ -1,0 +1,48 @@
+{
+ "version": "2026-12-18",
+ "note": "성분렌즈 내부 제품 분류. 제품 등록·테스트 수집 때 이 id를 씀.",
+ "groups": [
+  {"id": "skin", "name": "스킨케어", "items": [
+   {"id": "toner", "name": "토너·스킨"},
+   {"id": "essence", "name": "에센스·세럼·앰플"},
+   {"id": "lotion", "name": "로션·에멀전"},
+   {"id": "cream", "name": "크림"},
+   {"id": "eye", "name": "아이크림"},
+   {"id": "mist", "name": "미스트"},
+   {"id": "faceoil", "name": "페이스 오일"}
+  ]},
+  {"id": "cleansing", "name": "클렌징·각질", "items": [
+   {"id": "foam", "name": "클렌징폼"},
+   {"id": "oilbalm", "name": "클렌징오일·밤"},
+   {"id": "waterjel", "name": "클렌징워터·젤"},
+   {"id": "exfoliant", "name": "각질 패드·필링"}
+  ]},
+  {"id": "mask", "name": "마스크팩", "items": [
+   {"id": "sheet", "name": "시트 마스크"},
+   {"id": "washoff", "name": "워시오프·슬리핑 팩"}
+  ]},
+  {"id": "sun", "name": "선케어", "items": [
+   {"id": "suncream", "name": "선크림"},
+   {"id": "sunstick", "name": "선스틱·선쿠션"},
+   {"id": "sunspray", "name": "선스프레이"}
+  ]},
+  {"id": "makeup", "name": "메이크업", "items": [
+   {"id": "base", "name": "쿠션·파운데이션"},
+   {"id": "primer", "name": "프라이머·베이스"},
+   {"id": "lip", "name": "립"},
+   {"id": "eyemakeup", "name": "아이 메이크업"}
+  ]},
+  {"id": "body", "name": "바디", "items": [
+   {"id": "bodywash", "name": "바디워시"},
+   {"id": "bodylotion", "name": "바디로션·크림"},
+   {"id": "hand", "name": "핸드크림"}
+  ]},
+  {"id": "hair", "name": "헤어", "items": [
+   {"id": "shampoo", "name": "샴푸"},
+   {"id": "treatment", "name": "트리트먼트·컨디셔너"},
+   {"id": "hairessence", "name": "헤어 에센스·오일"},
+   {"id": "scalp", "name": "두피 케어"},
+   {"id": "styling", "name": "헤어 스타일링"}
+  ]}
+ ]
+}
