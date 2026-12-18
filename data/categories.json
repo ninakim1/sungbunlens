@@ -1,48 +1,390 @@
 {
  "version": "2026-12-18",
- "note": "성분렌즈 내부 제품 분류. 제품 등록·테스트 수집 때 이 id를 씀.",
+ "note": "성분렌즈 내부 제품 분류. 화해 랭킹 카테고리 구조(2026-12-18 확인)를 참고해 정리. 네일·향수·이너뷰티·베이비&맘·남성·뷰티디바이스·뷰티소품·기타는 성분 분석 대상에서 우선 제외.",
  "groups": [
-  {"id": "skin", "name": "스킨케어", "items": [
-   {"id": "toner", "name": "토너·스킨"},
-   {"id": "essence", "name": "에센스·세럼·앰플"},
-   {"id": "lotion", "name": "로션·에멀전"},
-   {"id": "cream", "name": "크림"},
-   {"id": "eye", "name": "아이크림"},
-   {"id": "mist", "name": "미스트"},
-   {"id": "faceoil", "name": "페이스 오일"}
-  ]},
-  {"id": "cleansing", "name": "클렌징·각질", "items": [
-   {"id": "foam", "name": "클렌징폼"},
-   {"id": "oilbalm", "name": "클렌징오일·밤"},
-   {"id": "waterjel", "name": "클렌징워터·젤"},
-   {"id": "exfoliant", "name": "각질 패드·필링"}
-  ]},
-  {"id": "mask", "name": "마스크팩", "items": [
-   {"id": "sheet", "name": "시트 마스크"},
-   {"id": "washoff", "name": "워시오프·슬리핑 팩"}
-  ]},
-  {"id": "sun", "name": "선케어", "items": [
-   {"id": "suncream", "name": "선크림"},
-   {"id": "sunstick", "name": "선스틱·선쿠션"},
-   {"id": "sunspray", "name": "선스프레이"}
-  ]},
-  {"id": "makeup", "name": "메이크업", "items": [
-   {"id": "base", "name": "쿠션·파운데이션"},
-   {"id": "primer", "name": "프라이머·베이스"},
-   {"id": "lip", "name": "립"},
-   {"id": "eyemakeup", "name": "아이 메이크업"}
-  ]},
-  {"id": "body", "name": "바디", "items": [
-   {"id": "bodywash", "name": "바디워시"},
-   {"id": "bodylotion", "name": "바디로션·크림"},
-   {"id": "hand", "name": "핸드크림"}
-  ]},
-  {"id": "hair", "name": "헤어", "items": [
-   {"id": "shampoo", "name": "샴푸"},
-   {"id": "treatment", "name": "트리트먼트·컨디셔너"},
-   {"id": "hairessence", "name": "헤어 에센스·오일"},
-   {"id": "scalp", "name": "두피 케어"},
-   {"id": "styling", "name": "헤어 스타일링"}
-  ]}
+  {
+   "id": "skin",
+   "name": "스킨케어",
+   "items": [
+    {
+     "id": "skin-01",
+     "name": "스킨/토너"
+    },
+    {
+     "id": "skin-02",
+     "name": "로션/에멀젼"
+    },
+    {
+     "id": "skin-03",
+     "name": "에센스/앰플/세럼"
+    },
+    {
+     "id": "skin-04",
+     "name": "페이스오일"
+    },
+    {
+     "id": "skin-05",
+     "name": "크림"
+    },
+    {
+     "id": "skin-06",
+     "name": "아이케어"
+    },
+    {
+     "id": "skin-07",
+     "name": "미스트"
+    },
+    {
+     "id": "skin-08",
+     "name": "젤"
+    },
+    {
+     "id": "skin-09",
+     "name": "스킨/토너 패드"
+    },
+    {
+     "id": "skin-10",
+     "name": "밤/멀티밤"
+    }
+   ]
+  },
+  {
+   "id": "cleansing",
+   "name": "클렌징/필링",
+   "items": [
+    {
+     "id": "cleansing-01",
+     "name": "클렌징 폼"
+    },
+    {
+     "id": "cleansing-02",
+     "name": "클렌징 워터"
+    },
+    {
+     "id": "cleansing-03",
+     "name": "클렌징 젤"
+    },
+    {
+     "id": "cleansing-04",
+     "name": "클렌징 오일"
+    },
+    {
+     "id": "cleansing-05",
+     "name": "클렌징 로션/크림"
+    },
+    {
+     "id": "cleansing-06",
+     "name": "클렌징 비누"
+    },
+    {
+     "id": "cleansing-07",
+     "name": "클렌징 티슈/패드"
+    },
+    {
+     "id": "cleansing-08",
+     "name": "립/아이 리무버"
+    },
+    {
+     "id": "cleansing-09",
+     "name": "스크럽/필링"
+    },
+    {
+     "id": "cleansing-10",
+     "name": "스크럽/필링 패드"
+    },
+    {
+     "id": "cleansing-11",
+     "name": "클렌징 파우더"
+    },
+    {
+     "id": "cleansing-12",
+     "name": "클렌징 밤"
+    }
+   ]
+  },
+  {
+   "id": "mask",
+   "name": "마스크/팩",
+   "items": [
+    {
+     "id": "mask-01",
+     "name": "시트마스크"
+    },
+    {
+     "id": "mask-02",
+     "name": "부분마스크/팩"
+    },
+    {
+     "id": "mask-03",
+     "name": "워시오프 팩"
+    },
+    {
+     "id": "mask-04",
+     "name": "필오프 팩"
+    },
+    {
+     "id": "mask-05",
+     "name": "슬리핑팩"
+    },
+    {
+     "id": "mask-06",
+     "name": "패치"
+    },
+    {
+     "id": "mask-07",
+     "name": "코팩"
+    },
+    {
+     "id": "mask-08",
+     "name": "부분마스크 패드"
+    }
+   ]
+  },
+  {
+   "id": "sun",
+   "name": "선케어",
+   "items": [
+    {
+     "id": "sun-01",
+     "name": "선크림/로션"
+    },
+    {
+     "id": "sun-02",
+     "name": "선스프레이"
+    },
+    {
+     "id": "sun-03",
+     "name": "선스틱"
+    },
+    {
+     "id": "sun-04",
+     "name": "선쿠션/팩트"
+    },
+    {
+     "id": "sun-05",
+     "name": "선케어 기타"
+    }
+   ]
+  },
+  {
+   "id": "base",
+   "name": "베이스메이크업",
+   "items": [
+    {
+     "id": "base-01",
+     "name": "메이크업베이스"
+    },
+    {
+     "id": "base-02",
+     "name": "프라이머"
+    },
+    {
+     "id": "base-03",
+     "name": "BB/CC크림"
+    },
+    {
+     "id": "base-04",
+     "name": "파운데이션"
+    },
+    {
+     "id": "base-05",
+     "name": "쿠션"
+    },
+    {
+     "id": "base-06",
+     "name": "파우더/팩트"
+    },
+    {
+     "id": "base-07",
+     "name": "컨실러"
+    },
+    {
+     "id": "base-08",
+     "name": "블러셔"
+    },
+    {
+     "id": "base-09",
+     "name": "하이라이터"
+    },
+    {
+     "id": "base-10",
+     "name": "메이크업픽서"
+    },
+    {
+     "id": "base-11",
+     "name": "셰이딩"
+    },
+    {
+     "id": "base-12",
+     "name": "톤업크림"
+    }
+   ]
+  },
+  {
+   "id": "eye",
+   "name": "아이메이크업",
+   "items": [
+    {
+     "id": "eye-01",
+     "name": "아이섀도"
+    },
+    {
+     "id": "eye-02",
+     "name": "아이라이너"
+    },
+    {
+     "id": "eye-03",
+     "name": "아이브로우"
+    },
+    {
+     "id": "eye-04",
+     "name": "마스카라/픽서"
+    },
+    {
+     "id": "eye-05",
+     "name": "속눈썹영양제"
+    }
+   ]
+  },
+  {
+   "id": "lip",
+   "name": "립메이크업",
+   "items": [
+    {
+     "id": "lip-01",
+     "name": "립스틱"
+    },
+    {
+     "id": "lip-02",
+     "name": "립틴트"
+    },
+    {
+     "id": "lip-03",
+     "name": "립글로스"
+    },
+    {
+     "id": "lip-04",
+     "name": "립케어/립밤"
+    },
+    {
+     "id": "lip-05",
+     "name": "컬러 립케어/립밤"
+    }
+   ]
+  },
+  {
+   "id": "body",
+   "name": "바디",
+   "items": [
+    {
+     "id": "body-01",
+     "name": "바디워시"
+    },
+    {
+     "id": "body-02",
+     "name": "바디로션"
+    },
+    {
+     "id": "body-03",
+     "name": "바디크림/젤"
+    },
+    {
+     "id": "body-04",
+     "name": "바디오일/에센스"
+    },
+    {
+     "id": "body-05",
+     "name": "바디스크럽"
+    },
+    {
+     "id": "body-06",
+     "name": "바디미스트/샤워코롱"
+    },
+    {
+     "id": "body-07",
+     "name": "핸드크림/밤"
+    },
+    {
+     "id": "body-08",
+     "name": "풋케어"
+    },
+    {
+     "id": "body-09",
+     "name": "입욕제"
+    },
+    {
+     "id": "body-10",
+     "name": "여성청결제"
+    },
+    {
+     "id": "body-11",
+     "name": "데오드란트"
+    },
+    {
+     "id": "body-12",
+     "name": "바디케어 패드"
+    },
+    {
+     "id": "body-13",
+     "name": "핸드워시"
+    },
+    {
+     "id": "body-14",
+     "name": "바디기타"
+    },
+    {
+     "id": "body-15",
+     "name": "핸드케어 기타"
+    }
+   ]
+  },
+  {
+   "id": "hair",
+   "name": "헤어",
+   "items": [
+    {
+     "id": "hair-01",
+     "name": "샴푸"
+    },
+    {
+     "id": "hair-02",
+     "name": "린스/컨디셔너"
+    },
+    {
+     "id": "hair-03",
+     "name": "트리트먼트/팩"
+    },
+    {
+     "id": "hair-04",
+     "name": "헤어에센스/오일"
+    },
+    {
+     "id": "hair-05",
+     "name": "헤어미스트"
+    },
+    {
+     "id": "hair-06",
+     "name": "스타일링"
+    },
+    {
+     "id": "hair-07",
+     "name": "헤어컬러링"
+    },
+    {
+     "id": "hair-08",
+     "name": "두피 스케일러"
+    }
+   ]
+  }
+ ],
+ "excluded": [
+  "네일",
+  "향수",
+  "기타",
+  "이너뷰티",
+  "베이비&맘",
+  "남성",
+  "뷰티디바이스",
+  "뷰티소품"
  ]
 }
