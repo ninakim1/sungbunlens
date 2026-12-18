@@ -1,15 +1,4 @@
 {
  "checked": 60,
- "mismatch": [
-  {
-   "name": "비스에칠헥실옥시페놀메톡시페닐트리아진",
-   "ok": false,
-   "suggest": "비스-에칠헥실옥시페놀메톡시페닐트리아진"
-  },
-  {
-   "name": "폴리소르베이트80",
-   "ok": false,
-   "suggest": "폴리솔베이트80"
-  }
- ]
+ "mismatch": []
 }
