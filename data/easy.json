@@ -1923,5 +1923,2276 @@
   "notes": [
    "빨리 날아가는 알코올이에요. 산뜻한 느낌을 줘요."
   ]
+ },
+ {
+  "name": "소듐락테이트",
+  "eng": "Sodium Lactate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "젖산을 염 형태로 만든 보습 성분이에요."
+  ]
+ },
+ {
+  "name": "세린",
+  "eng": "Serine",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "피부에 원래 있는 아미노산의 하나예요. 보습 성분으로 넣어요."
+  ]
+ },
+ {
+  "name": "글라이신",
+  "eng": "Glycine",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "가장 작은 아미노산이에요. 보습 성분으로 넣어요."
+  ]
+ },
+ {
+  "name": "프롤린",
+  "eng": "Proline",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "아미노산의 하나예요. 보습 성분으로 넣어요."
+  ]
+ },
+ {
+  "name": "글루타믹애씨드",
+  "eng": "Glutamic Acid",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "아미노산의 하나예요. 보습 성분으로 넣어요."
+  ]
+ },
+ {
+  "name": "폴리글루타믹애씨드",
+  "eng": "Polyglutamic Acid",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "아미노산이 길게 이어진 보습 성분이에요. 피부에 촉촉한 막을 만들어요."
+  ]
+ },
+ {
+  "name": "이노시톨",
+  "eng": "Inositol",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "보습 성분으로 쓰이는 당 알코올 계열 성분이에요."
+  ]
+ },
+ {
+  "name": "메틸글루세스-20",
+  "eng": "Methyl Gluceth-20",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "당에서 얻은 보습 성분이에요. 끈적임이 적어요."
+  ]
+ },
+ {
+  "name": "글리세레스-26",
+  "eng": "Glycereth-26",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "글리세린을 변형한 보습 성분이에요. 가볍게 발려요."
+  ]
+ },
+ {
+  "name": "폴리쿼터늄-51",
+  "eng": "Polyquaternium-51",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "수분을 붙잡는 막을 만드는 보습 성분이에요."
+  ]
+ },
+ {
+  "name": "소듐폴리글루타메이트",
+  "eng": "Sodium Polyglutamate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "폴리글루타믹애씨드의 염 형태 보습 성분이에요."
+  ]
+ },
+ {
+  "name": "하이드롤라이즈드글라이코사미노글리칸",
+  "eng": "Hydrolyzed Glycosaminoglycans",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "보습 성분인 글리코사미노글리칸을 잘게 쪼갠 것이에요."
+  ]
+ },
+ {
+  "name": "에리스리톨",
+  "eng": "Erythritol",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "당 알코올 계열의 보습 성분이에요."
+  ]
+ },
+ {
+  "name": "말토덱스트린",
+  "eng": "Maltodextrin",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "녹말에서 얻은 성분이에요. 제품의 질감을 잡거나 피막을 만들어요."
+  ]
+ },
+ {
+  "name": "프룩토오스",
+  "eng": "Fructose",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "과일에 있는 당이에요. 보습 성분으로 넣어요."
+  ]
+ },
+ {
+  "name": "수크로오스",
+  "eng": "Sucrose",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "설탕 성분이에요. 보습이나 스크럽 입자로 쓰여요."
+  ]
+ },
+ {
+  "name": "꿀",
+  "eng": "Honey",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "꿀이에요. 수분을 끌어당기는 보습 성분으로 넣어요."
+  ]
+ },
+ {
+  "name": "세라마이드엔에스",
+  "eng": "Ceramide NS",
+  "tags": [
+   "세라마이드"
+  ],
+  "warn": [],
+  "notes": [
+   "피부 장벽에 원래 있는 지질 성분의 한 종류예요."
+  ]
+ },
+ {
+  "name": "세라마이드에이에스",
+  "eng": "Ceramide AS",
+  "tags": [
+   "세라마이드"
+  ],
+  "warn": [],
+  "notes": [
+   "피부 장벽에 원래 있는 지질 성분의 한 종류예요."
+  ]
+ },
+ {
+  "name": "하이드록시프로필비스팔미타마이드엠이에이",
+  "eng": "Hydroxypropyl Bispalmitamide MEA",
+  "tags": [
+   "세라마이드"
+  ],
+  "warn": [],
+  "notes": [
+   "세라마이드와 비슷하게 만든 합성 지질 성분이에요."
+  ]
+ },
+ {
+  "name": "스핑고리피드",
+  "eng": "Sphingolipids",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "세라마이드와 같은 계열의 지질 성분이에요."
+  ]
+ },
+ {
+  "name": "리놀레익애씨드",
+  "eng": "Linoleic Acid",
+  "tags": [],
+  "warn": [
+   "말라세지아 체크"
+  ],
+  "notes": [
+   "식물성 오일에 많은 지방산이에요. 피부 지질에도 있어요."
+  ]
+ },
+ {
+  "name": "리놀레닉애씨드",
+  "eng": "Linolenic Acid",
+  "tags": [],
+  "warn": [
+   "말라세지아 체크"
+  ],
+  "notes": [
+   "식물성 오일에 있는 지방산이에요."
+  ]
+ },
+ {
+  "name": "올레익애씨드",
+  "eng": "Oleic Acid",
+  "tags": [],
+  "warn": [
+   "말라세지아 체크"
+  ],
+  "notes": [
+   "올리브오일에 많은 지방산이에요."
+  ]
+ },
+ {
+  "name": "베타-시토스테롤",
+  "eng": "Beta-Sitosterol",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "식물에서 얻은 지질 성분이에요. 콜레스테롤과 구조가 비슷해요."
+  ]
+ },
+ {
+  "name": "하이드로제네이티드레시틴",
+  "eng": "Hydrogenated Lecithin",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "콩·달걀에서 얻는 지질 성분이에요. 순한 유화제로도 쓰여요."
+  ]
+ },
+ {
+  "name": "레시틴",
+  "eng": "Lecithin",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "콩·달걀에서 얻는 지질 성분이에요. 유화제로 쓰여요."
+  ]
+ },
+ {
+  "name": "마돈나백합비늘줄기추출물",
+  "eng": "Lilium Candidum Bulb Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "백합 뿌리에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "마트리카리아꽃추출물",
+  "eng": "Chamomilla Recutita (Matricaria) Flower Extract",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "카모마일 꽃에서 얻은 추출물이에요. 국화과 식물에 예민하면 확인해 보세요."
+  ]
+ },
+ {
+  "name": "오트밀",
+  "eng": "Avena Sativa (Oat) Kernel Meal",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "귀리를 곱게 간 가루예요."
+  ]
+ },
+ {
+  "name": "귀리커넬추출물",
+  "eng": "Avena Sativa (Oat) Kernel Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "귀리에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "쑥추출물",
+  "eng": "Artemisia Princeps Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "쑥에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "판테닐에틸에터",
+  "eng": "Panthenyl Ethyl Ether",
+  "tags": [
+   "비타민B5"
+  ],
+  "warn": [],
+  "notes": [
+   "판테놀과 비슷한 비타민B5 계열 성분이에요."
+  ]
+ },
+ {
+  "name": "하이드록시아세토페논",
+  "eng": "Hydroxyacetophenone",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "산화를 막아 제품을 안정하게 하는 성분이에요. 보존제를 줄인 제품에 자주 들어가요."
+  ]
+ },
+ {
+  "name": "다이포타슘글리시리제이트",
+  "eng": "Dipotassium Glycyrrhizate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "감초에서 얻은 성분이에요."
+  ]
+ },
+ {
+  "name": "알파-비사보롤",
+  "eng": "(-)-alpha-bisabolol",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "카모마일에서 얻는 성분이에요."
+  ]
+ },
+ {
+  "name": "유비퀴논",
+  "eng": "Ubiquinone",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "코엔자임Q10이라고도 불러요. 산화를 막는 성분이에요."
+  ]
+ },
+ {
+  "name": "레스베라트롤",
+  "eng": "Resveratrol",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "포도 껍질 등에 있는 성분이에요. 산화를 막는 성분으로 알려져 있어요."
+  ]
+ },
+ {
+  "name": "페룰릭애씨드",
+  "eng": "Ferulic Acid",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "곡물 등에 있는 성분이에요. 비타민C·E와 함께 자주 들어가요."
+  ]
+ },
+ {
+  "name": "글루타티온",
+  "eng": "Glutathione",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "몸에도 있는 성분이에요. 미백 제품에 자주 들어가요."
+  ]
+ },
+ {
+  "name": "3-O-에틸아스코빅애씨드",
+  "eng": "3-O-Ethyl Ascorbic Acid",
+  "tags": [
+   "비타민C"
+  ],
+  "warn": [],
+  "notes": [
+   "비타민C를 안정하게 만든 형태예요."
+  ]
+ },
+ {
+  "name": "아스코빌테트라이소팔미테이트",
+  "eng": "Ascorbyl Tetraisopalmitate",
+  "tags": [
+   "비타민C"
+  ],
+  "warn": [],
+  "notes": [
+   "기름에 녹도록 만든 안정한 비타민C 유도체예요."
+  ]
+ },
+ {
+  "name": "소듐아스코빌포스페이트",
+  "eng": "Sodium Ascorbyl Phosphate",
+  "tags": [
+   "비타민C"
+  ],
+  "warn": [],
+  "notes": [
+   "비타민C를 안정하게 만든 형태예요."
+  ]
+ },
+ {
+  "name": "알파-알부틴",
+  "eng": "Alpha-Arbutin",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "알부틴을 변형한 성분이에요. 미백 제품에 자주 들어가요."
+  ]
+ },
+ {
+  "name": "닥나무추출물",
+  "eng": "Broussonetia Extract",
+  "tags": [
+   "기능성 원료"
+  ],
+  "warn": [],
+  "notes": [
+   "닥나무에서 얻은 추출물이에요. 미백 기능성 원료로 고시돼 있어요."
+  ]
+ },
+ {
+  "name": "유용성감초추출물",
+  "eng": "Oil Soluble Licorice(Glycyrrhiza) Extract",
+  "tags": [
+   "기능성 원료"
+  ],
+  "warn": [],
+  "notes": [
+   "감초에서 기름에 녹는 성분만 뽑은 것이에요. 미백 기능성 원료로 고시돼 있어요."
+  ]
+ },
+ {
+  "name": "레틴알",
+  "eng": "Retinal",
+  "tags": [
+   "비타민A"
+  ],
+  "warn": [
+   "자극 가능"
+  ],
+  "notes": [
+   "비타민A 계열 성분이에요. 레티놀처럼 처음엔 낮은 빈도로 써 보는 경우가 많아요."
+  ]
+ },
+ {
+  "name": "하이드록시피나콜론레티노에이트",
+  "eng": "Hydroxypinacolone Retinoate",
+  "tags": [
+   "비타민A"
+  ],
+  "warn": [],
+  "notes": [
+   "비타민A 계열의 레티노이드 성분이에요."
+  ]
+ },
+ {
+  "name": "바쿠치올",
+  "eng": "Bakuchiol",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "식물에서 얻은 성분이에요. 레티놀 대안으로 소개되는 경우가 많아요."
+  ]
+ },
+ {
+  "name": "폴리에톡실레이티드레틴아마이드",
+  "eng": "Polyethoxylated Retinamide",
+  "tags": [
+   "기능성 원료",
+   "비타민A"
+  ],
+  "warn": [],
+  "notes": [
+   "레티놀 계열 성분이에요. 주름 개선 기능성 원료로 고시돼 있어요."
+  ]
+ },
+ {
+  "name": "팔미토일펜타펩타이드-4",
+  "eng": "Palmitoyl Pentapeptide-4",
+  "tags": [
+   "펩타이드"
+  ],
+  "warn": [],
+  "notes": [
+   "아미노산 다섯 개를 이은 펩타이드 성분이에요."
+  ]
+ },
+ {
+  "name": "팔미토일테트라펩타이드-7",
+  "eng": "Palmitoyl Tetrapeptide-7",
+  "tags": [
+   "펩타이드"
+  ],
+  "warn": [],
+  "notes": [
+   "아미노산 네 개를 이은 펩타이드 성분이에요."
+  ]
+ },
+ {
+  "name": "헥사펩타이드-9",
+  "eng": "Hexapeptide-9",
+  "tags": [
+   "펩타이드"
+  ],
+  "warn": [],
+  "notes": [
+   "아미노산 여섯 개를 이은 펩타이드 성분이에요."
+  ]
+ },
+ {
+  "name": "에스에이치-올리고펩타이드-1",
+  "eng": "sh-Oligopeptide-1",
+  "tags": [
+   "펩타이드"
+  ],
+  "warn": [],
+  "notes": [
+   "EGF라고도 불리는 펩타이드 성분이에요."
+  ]
+ },
+ {
+  "name": "녹차씨오일",
+  "eng": "Camellia Sinensis Seed Oil",
+  "tags": [],
+  "warn": [
+   "말라세지아 체크"
+  ],
+  "notes": [
+   "녹차 씨앗에서 얻은 오일이에요."
+  ]
+ },
+ {
+  "name": "에델바이스꽃추출물",
+  "eng": "Leontopodium Alpinum Flower Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "에델바이스 꽃에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "석류추출물",
+  "eng": "Punica Granatum Fruit Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "석류에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "인삼추출물",
+  "eng": "Panax Ginseng Root Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "인삼 뿌리에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "홍삼추출물",
+  "eng": "Panax Ginseng Root Extract,Red Ginseng Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "홍삼에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "쌀추출물",
+  "eng": "Oryza Sativa (Rice) Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "쌀에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "쌀겨추출물",
+  "eng": "Oryza Sativa (Rice) Bran Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "쌀겨에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "비타민나무열매추출물",
+  "eng": "Hippophae Rhamnoides Fruit Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "비타민나무(산자나무) 열매에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "락토바이오닉애씨드",
+  "eng": "Lactobionic Acid",
+  "tags": [
+   "PHA"
+  ],
+  "warn": [],
+  "notes": [
+   "분자가 큰 산 성분이에요. 보습 성분 역할도 해요."
+  ]
+ },
+ {
+  "name": "말릭애씨드",
+  "eng": "Malic Acid",
+  "tags": [
+   "AHA"
+  ],
+  "warn": [
+   "햇빛 민감"
+  ],
+  "notes": [
+   "사과 등에 있는 AHA 계열 산이에요."
+  ]
+ },
+ {
+  "name": "타타릭애씨드",
+  "eng": "Tartaric Acid",
+  "tags": [
+   "AHA"
+  ],
+  "warn": [
+   "햇빛 민감"
+  ],
+  "notes": [
+   "포도 등에 있는 AHA 계열 산이에요."
+  ]
+ },
+ {
+  "name": "베타인살리실레이트",
+  "eng": "Betaine Salicylate",
+  "tags": [
+   "BHA"
+  ],
+  "warn": [],
+  "notes": [
+   "살리실릭애씨드와 베타인을 결합한 성분이에요."
+  ]
+ },
+ {
+  "name": "흰버드나무껍질추출물",
+  "eng": "Salix Alba (Willow) Bark Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "버드나무 껍질에서 얻은 추출물이에요. 살리실산 계열 성분이 들어 있어요."
+  ]
+ },
+ {
+  "name": "파파인",
+  "eng": "Papain",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "파파야에서 얻은 효소예요. 효소 세안제에 자주 들어가요."
+  ]
+ },
+ {
+  "name": "서브틸리신",
+  "eng": "Subtilisin",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "단백질을 분해하는 효소예요. 효소 세안 파우더에 자주 들어가요."
+  ]
+ },
+ {
+  "name": "셀룰로오스",
+  "eng": "Cellulose",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "식물 섬유 성분이에요. 스크럽 입자나 질감 조절에 쓰여요."
+  ]
+ },
+ {
+  "name": "숯가루",
+  "eng": "Charcoal Powder",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "숯을 곱게 간 가루예요. 피지를 흡착하는 용도로 넣어요."
+  ]
+ },
+ {
+  "name": "하이드레이티드실리카",
+  "eng": "Hydrated Silica",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "피지를 흡수하는 가루예요. 치약의 연마제로도 쓰여요."
+  ]
+ },
+ {
+  "name": "황",
+  "eng": "Sulfur",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "지성·트러블 피부용 제품에 쓰이는 성분이에요."
+  ]
+ },
+ {
+  "name": "폴리실리콘-15",
+  "eng": "Polysilicone-15",
+  "tags": [
+   "유기자차"
+  ],
+  "warn": [],
+  "notes": [
+   "자외선 B를 막는 유기자차 성분이에요."
+  ]
+ },
+ {
+  "name": "이소아밀p-메톡시신나메이트",
+  "eng": "Isoamyl p-Methoxycinnamate",
+  "tags": [
+   "유기자차"
+  ],
+  "warn": [],
+  "notes": [
+   "자외선 B를 막는 유기자차 성분이에요."
+  ]
+ },
+ {
+  "name": "테레프탈릴리덴디캠퍼설포닉애씨드",
+  "eng": "Terephthalylidene Dicamphor Sulfonic Acid",
+  "tags": [
+   "유기자차"
+  ],
+  "warn": [],
+  "notes": [
+   "자외선 A를 막는 유기자차 성분이에요. 메소릴 SX라고도 불러요."
+  ]
+ },
+ {
+  "name": "디소듐페닐디벤즈이미다졸테트라설포네이트",
+  "eng": "Disodium Phenyl Dibenzimidazole Tetrasulfonate",
+  "tags": [
+   "유기자차"
+  ],
+  "warn": [],
+  "notes": [
+   "자외선 A를 막는 유기자차 성분이에요."
+  ]
+ },
+ {
+  "name": "시녹세이트",
+  "eng": "Cinoxate",
+  "tags": [
+   "유기자차"
+  ],
+  "warn": [],
+  "notes": [
+   "자외선 B를 막는 유기자차 성분이에요."
+  ]
+ },
+ {
+  "name": "벤조페논-4",
+  "eng": "Benzophenone-4",
+  "tags": [
+   "유기자차"
+  ],
+  "warn": [],
+  "notes": [
+   "물에 녹는 벤조페논 계열 자외선 차단 성분이에요."
+  ]
+ },
+ {
+  "name": "드로메트리졸",
+  "eng": "Drometrizole",
+  "tags": [
+   "유기자차"
+  ],
+  "warn": [],
+  "notes": [
+   "자외선을 흡수하는 성분이에요."
+  ]
+ },
+ {
+  "name": "알루미늄하이드록사이드",
+  "eng": "Aluminum Hydroxide",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "무기자차 입자를 코팅해서 뭉치지 않게 하는 성분이에요."
+  ]
+ },
+ {
+  "name": "트라이에톡시카프릴릴실레인",
+  "eng": "Triethoxycaprylylsilane",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "무기 가루를 코팅해서 잘 퍼지게 하는 성분이에요."
+  ]
+ },
+ {
+  "name": "폴리하이드록시스테아릭애씨드",
+  "eng": "Polyhydroxystearic Acid",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "무기자차 입자가 고르게 퍼지게 돕는 분산제예요."
+  ]
+ },
+ {
+  "name": "동백나무씨오일",
+  "eng": "Camellia Japonica Seed Oil",
+  "tags": [],
+  "warn": [
+   "말라세지아 체크"
+  ],
+  "notes": [
+   "동백나무 씨앗에서 얻은 오일이에요."
+  ]
+ },
+ {
+  "name": "로즈힙열매오일",
+  "eng": "Rosa Canina Fruit Oil",
+  "tags": [],
+  "warn": [
+   "말라세지아 체크"
+  ],
+  "notes": [
+   "들장미 열매에서 얻은 오일이에요."
+  ]
+ },
+ {
+  "name": "포도씨오일",
+  "eng": "Vitis Vinifera (Grape) Seed Oil",
+  "tags": [],
+  "warn": [
+   "말라세지아 체크"
+  ],
+  "notes": [
+   "포도씨에서 얻은 가벼운 오일이에요."
+  ]
+ },
+ {
+  "name": "스위트아몬드오일",
+  "eng": "Prunus Amygdalus Dulcis (Sweet Almond) Oil",
+  "tags": [],
+  "warn": [
+   "말라세지아 체크"
+  ],
+  "notes": [
+   "아몬드에서 얻은 오일이에요. 견과류 알레르기가 있으면 확인해 보세요."
+  ]
+ },
+ {
+  "name": "아보카도오일",
+  "eng": "Persea Gratissima (Avocado) Oil",
+  "tags": [],
+  "warn": [
+   "말라세지아 체크"
+  ],
+  "notes": [
+   "아보카도에서 얻은 진한 오일이에요."
+  ]
+ },
+ {
+  "name": "코코넛야자오일",
+  "eng": "Cocos Nucifera (Coconut) Oil",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "코코넛에서 얻은 오일이에요. 클렌징 제품에 자주 들어가요."
+  ]
+ },
+ {
+  "name": "피마자씨오일",
+  "eng": "Ricinus Communis (Castor) Seed Oil",
+  "tags": [],
+  "warn": [
+   "말라세지아 체크"
+  ],
+  "notes": [
+   "피마자에서 얻은 끈적하고 윤기 있는 오일이에요. 립 제품에 많아요."
+  ]
+ },
+ {
+  "name": "메도우폼씨오일",
+  "eng": "Limnanthes Alba (Meadowfoam) Seed Oil",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "가볍고 산화에 강한 식물성 오일이에요."
+  ]
+ },
+ {
+  "name": "양구슬냉이씨오일",
+  "eng": "Camelina Sativa Seed Oil",
+  "tags": [],
+  "warn": [
+   "말라세지아 체크"
+  ],
+  "notes": [
+   "카멜리나 씨앗에서 얻은 오일이에요."
+  ]
+ },
+ {
+  "name": "망고씨버터",
+  "eng": "Mangifera Indica (Mango) Seed Butter",
+  "tags": [],
+  "warn": [
+   "말라세지아 체크"
+  ],
+  "notes": [
+   "망고 씨에서 얻은 고체 버터예요."
+  ]
+ },
+ {
+  "name": "카카오씨버터",
+  "eng": "Theobroma Cacao (Cocoa) Seed Butter",
+  "tags": [],
+  "warn": [
+   "말라세지아 체크"
+  ],
+  "notes": [
+   "카카오에서 얻은 고체 버터예요."
+  ]
+ },
+ {
+  "name": "비즈왁스",
+  "eng": "Beeswax",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "벌집에서 얻은 왁스예요. 립밤·밤 제품을 단단하게 만들어요."
+  ]
+ },
+ {
+  "name": "칸데릴라왁스",
+  "eng": "Euphorbia Cerifera (Candelilla) Wax,Candelilla Cera",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "식물에서 얻은 왁스예요. 립 제품에 자주 들어가요."
+  ]
+ },
+ {
+  "name": "카나우바왁스",
+  "eng": "Copernicia Cerifera (Carnauba) Wax,Copernicia Cerifera Cera",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "야자 잎에서 얻은 단단한 왁스예요."
+  ]
+ },
+ {
+  "name": "마이크로크리스탈린왁스",
+  "eng": "Microcrystalline Wax,Cera Microcristallina",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "석유에서 얻은 왁스예요. 제품을 단단하게 잡아 줘요."
+  ]
+ },
+ {
+  "name": "세레신",
+  "eng": "Ceresin",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "광물성 왁스예요. 스틱 제품의 형태를 잡아요."
+  ]
+ },
+ {
+  "name": "아이소헥사데칸",
+  "eng": "Isohexadecane",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "아주 가볍게 발리는 합성 오일이에요."
+  ]
+ },
+ {
+  "name": "아이소도데케인",
+  "eng": "Isododecane",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "빨리 날아가는 가벼운 합성 오일이에요. 메이크업 제품에 많아요."
+  ]
+ },
+ {
+  "name": "옥틸도데칸올",
+  "eng": "Octyldodecanol",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "매끄럽게 발리는 합성 오일이에요."
+  ]
+ },
+ {
+  "name": "다이아이소스테아릴말레이트",
+  "eng": "Diisostearyl Malate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "윤기를 주는 합성 오일이에요. 립 제품에 많아요."
+  ]
+ },
+ {
+  "name": "트라이에틸헥사노인",
+  "eng": "Triethylhexanoin",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "가볍게 발리는 합성 오일이에요."
+  ]
+ },
+ {
+  "name": "네오펜틸글라이콜다이헵타노에이트",
+  "eng": "Neopentyl Glycol Diheptanoate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "실리콘처럼 가볍게 발리는 합성 오일이에요."
+  ]
+ },
+ {
+  "name": "피피지-3벤질에터미리스테이트",
+  "eng": "PPG-3 Benzyl Ether Myristate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "가볍게 발리는 합성 오일이에요."
+  ]
+ },
+ {
+  "name": "폴리부텐",
+  "eng": "Polybutene",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "끈적하고 윤기 있는 합성 성분이에요. 립글로스에 많아요."
+  ]
+ },
+ {
+  "name": "하이드로제네이티드폴리아이소부텐",
+  "eng": "Hydrogenated Polyisobutene",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "윤기를 주는 합성 오일이에요."
+  ]
+ },
+ {
+  "name": "세테아레스-20",
+  "eng": "Ceteareth-20",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "물과 기름을 섞어 주는 유화제예요."
+  ]
+ },
+ {
+  "name": "스테아레스-21",
+  "eng": "Steareth-21",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "물과 기름을 섞어 주는 유화제예요."
+  ]
+ },
+ {
+  "name": "폴리글리세릴-3메틸글루코오스다이스테아레이트",
+  "eng": "Polyglyceryl-3 Methylglucose Distearate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "물과 기름을 섞어 주는 유화제예요."
+  ]
+ },
+ {
+  "name": "폴리글리세릴-2트라이아이소스테아레이트",
+  "eng": "Polyglyceryl-2 Triisostearate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "클렌징 오일이 물에 녹아 씻겨 나가게 돕는 유화제예요."
+  ]
+ },
+ {
+  "name": "솔비탄스테아레이트",
+  "eng": "Sorbitan Stearate",
+  "tags": [],
+  "warn": [
+   "말라세지아 체크"
+  ],
+  "notes": [
+   "물과 기름을 섞어 주는 유화제예요."
+  ]
+ },
+ {
+  "name": "솔비탄아이소스테아레이트",
+  "eng": "Sorbitan Isostearate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "물과 기름을 섞어 주는 유화제예요."
+  ]
+ },
+ {
+  "name": "포타슘세틸포스페이트",
+  "eng": "Potassium Cetyl Phosphate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "선크림에 자주 쓰이는 유화제예요."
+  ]
+ },
+ {
+  "name": "소듐스테아로일글루타메이트",
+  "eng": "Sodium Stearoyl Glutamate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "아미노산 계열의 순한 유화제예요."
+  ]
+ },
+ {
+  "name": "아라키딜알코올",
+  "eng": "Arachidyl Alcohol",
+  "tags": [],
+  "warn": [
+   "말라세지아 체크"
+  ],
+  "notes": [
+   "크림을 되직하게 만드는 지방 알코올이에요."
+  ]
+ },
+ {
+  "name": "아라키딜글루코사이드",
+  "eng": "Arachidyl Glucoside",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "당에서 얻은 유화제예요."
+  ]
+ },
+ {
+  "name": "세테아릴글루코사이드",
+  "eng": "Cetearyl Glucoside",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "당에서 얻은 유화제예요."
+  ]
+ },
+ {
+  "name": "코코-글루코사이드",
+  "eng": "Coco-Glucoside",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "코코넛과 당에서 얻은 순한 세정 성분이에요."
+  ]
+ },
+ {
+  "name": "소듐메틸코코일타우레이트",
+  "eng": "Sodium Methyl Cocoyl Taurate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "순한 세정 성분이에요. 거품 세안제에 자주 들어가요."
+  ]
+ },
+ {
+  "name": "소듐라우로일메틸이세티오네이트",
+  "eng": "Sodium Lauroyl Methyl Isethionate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "부드러운 거품을 내는 순한 세정 성분이에요."
+  ]
+ },
+ {
+  "name": "다이소듐라우레스설포석시네이트",
+  "eng": "Disodium Laureth Sulfosuccinate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "자극이 적은 편으로 알려진 세정 성분이에요."
+  ]
+ },
+ {
+  "name": "암모늄라우릴설페이트",
+  "eng": "Ammonium Lauryl Sulfate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "거품이 잘 나는 세정 성분이에요."
+  ]
+ },
+ {
+  "name": "소듐라우로일사코시네이트",
+  "eng": "Sodium Lauroyl Sarcosinate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "아미노산 계열의 세정 성분이에요."
+  ]
+ },
+ {
+  "name": "코카마이드엠이에이",
+  "eng": "Cocamide MEA",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "거품을 풍성하게 하는 성분이에요."
+  ]
+ },
+ {
+  "name": "라우라마이드디이에이",
+  "eng": "Lauramide DEA",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "거품을 풍성하게 하는 성분이에요."
+  ]
+ },
+ {
+  "name": "피이지-7글리세릴코코에이트",
+  "eng": "PEG-7 Glyceryl Cocoate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "세정 성분이 덜 건조하게 느껴지도록 넣는 성분이에요."
+  ]
+ },
+ {
+  "name": "피이지-20글리세릴트라이아이소스테아레이트",
+  "eng": "PEG-20 Glyceryl Triisostearate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "클렌징 오일을 물에 씻기게 돕는 성분이에요."
+  ]
+ },
+ {
+  "name": "피이지-60하이드로제네이티드캐스터오일",
+  "eng": "PEG-60 Hydrogenated Castor Oil",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "향이나 오일을 물에 녹이는 성분이에요."
+  ]
+ },
+ {
+  "name": "폴리솔베이트60",
+  "eng": "Polysorbate 60",
+  "tags": [],
+  "warn": [
+   "말라세지아 체크"
+  ],
+  "notes": [
+   "물과 기름을 섞어 주는 성분이에요."
+  ]
+ },
+ {
+  "name": "피이지-10다이메티콘",
+  "eng": "PEG-10 Dimethicone",
+  "tags": [
+   "실리콘"
+  ],
+  "warn": [],
+  "notes": [
+   "물과 실리콘을 섞어 주는 실리콘 유화제예요."
+  ]
+ },
+ {
+  "name": "라우릴피이지-9폴리다이메틸실록시에틸다이메티콘",
+  "eng": "Lauryl PEG-9 Polydimethylsiloxyethyl Dimethicone",
+  "tags": [
+   "실리콘"
+  ],
+  "warn": [],
+  "notes": [
+   "물과 실리콘을 섞어 주는 유화제예요."
+  ]
+ },
+ {
+  "name": "구아검",
+  "eng": "Cyamopsis Tetragonoloba (Guar) Gum",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "콩과 식물에서 얻은 점증제예요."
+  ]
+ },
+ {
+  "name": "아라비아고무나무검",
+  "eng": "Acacia Senegal Gum",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "아카시아 나무에서 얻은 천연 검이에요."
+  ]
+ },
+ {
+  "name": "젤란검",
+  "eng": "Gellan Gum",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "미생물 발효로 얻은 점증제예요."
+  ]
+ },
+ {
+  "name": "아가",
+  "eng": "Agar",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "해조류에서 얻은 성분이에요. 젤처럼 굳혀요."
+  ]
+ },
+ {
+  "name": "카라기난",
+  "eng": "Carrageenan",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "해조류에서 얻은 점증제예요."
+  ]
+ },
+ {
+  "name": "알진",
+  "eng": "Algin",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "해조류에서 얻은 점증제예요."
+  ]
+ },
+ {
+  "name": "스클레로튬검",
+  "eng": "Sclerotium Gum",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "미생물에서 얻은 점증제예요."
+  ]
+ },
+ {
+  "name": "하이드록시프로필메틸셀룰로오스",
+  "eng": "Hydroxypropyl Methylcellulose",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "제품을 걸쭉하게 만드는 셀룰로오스 계열 성분이에요."
+  ]
+ },
+ {
+  "name": "마그네슘알루미늄실리케이트",
+  "eng": "Magnesium Aluminum Silicate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "점토 계열 점증제예요. 제품이 분리되지 않게 해요."
+  ]
+ },
+ {
+  "name": "나일론-12",
+  "eng": "Nylon-12",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "보송한 마무리를 주는 가루 성분이에요."
+  ]
+ },
+ {
+  "name": "폴리메틸메타크릴레이트",
+  "eng": "Polymethyl Methacrylate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "피부를 매끈해 보이게 하는 둥근 가루예요."
+  ]
+ },
+ {
+  "name": "보론나이트라이드",
+  "eng": "Boron Nitride",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "부드럽게 발리고 은은한 광택을 주는 가루예요."
+  ]
+ },
+ {
+  "name": "아크릴레이트코폴리머",
+  "eng": "Acrylates Copolymer",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "피막을 만들어 제품이 오래 지속되게 하는 성분이에요."
+  ]
+ },
+ {
+  "name": "브이피/에이코신코폴리머",
+  "eng": "VP/Eicosene Copolymer",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "물에 잘 지워지지 않게 피막을 만드는 성분이에요. 선크림에 자주 들어가요."
+  ]
+ },
+ {
+  "name": "트라이메틸실록시실리케이트",
+  "eng": "Trimethylsiloxysilicate",
+  "tags": [
+   "실리콘"
+  ],
+  "warn": [],
+  "notes": [
+   "피막을 만들어 지속력을 높이는 실리콘 수지예요."
+  ]
+ },
+ {
+  "name": "테트라소듐이디티에이",
+  "eng": "Tetrasodium EDTA",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "물속 금속 성분을 붙잡아 제품을 안정하게 하는 성분이에요."
+  ]
+ },
+ {
+  "name": "소듐파이테이트",
+  "eng": "Sodium Phytate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "식물에서 얻은 안정제예요. EDTA 대신 쓰이기도 해요."
+  ]
+ },
+ {
+  "name": "에티드로닉애씨드",
+  "eng": "Etidronic Acid",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "금속 성분을 붙잡아 제품을 안정하게 하는 성분이에요."
+  ]
+ },
+ {
+  "name": "비에이치티",
+  "eng": "BHT",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "제품이 산화돼 변하지 않게 하는 산화방지제예요."
+  ]
+ },
+ {
+  "name": "로즈마리잎추출물",
+  "eng": "Rosmarinus Officinalis (Rosemary) Leaf Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "로즈마리 잎에서 얻은 추출물이에요. 산화를 막는 용도로도 넣어요."
+  ]
+ },
+ {
+  "name": "에틸파라벤",
+  "eng": "Ethylparaben",
+  "tags": [
+   "보존제"
+  ],
+  "warn": [],
+  "notes": [
+   "파라벤 계열 보존제예요. 식약처가 정한 함량 기준 안에서 써요."
+  ]
+ },
+ {
+  "name": "프로필파라벤",
+  "eng": "Propylparaben",
+  "tags": [
+   "보존제"
+  ],
+  "warn": [],
+  "notes": [
+   "파라벤 계열 보존제예요. 식약처가 정한 함량 기준 안에서 써요."
+  ]
+ },
+ {
+  "name": "부틸파라벤",
+  "eng": "Butylparaben",
+  "tags": [
+   "보존제"
+  ],
+  "warn": [],
+  "notes": [
+   "파라벤 계열 보존제예요. 식약처가 정한 함량 기준 안에서 써요."
+  ]
+ },
+ {
+  "name": "메칠이소치아졸리논",
+  "eng": "Methylisothiazolinone",
+  "tags": [
+   "보존제"
+  ],
+  "warn": [
+   "자극 가능"
+  ],
+  "notes": [
+   "씻어 내는 제품에만 쓸 수 있도록 제한된 보존제예요. 접촉 알레르기 사례가 알려져 있어요."
+  ]
+ },
+ {
+  "name": "메칠클로로이소치아졸리논",
+  "eng": "Methylchloroisothiazolinone",
+  "tags": [
+   "보존제"
+  ],
+  "warn": [
+   "자극 가능"
+  ],
+  "notes": [
+   "씻어 내는 제품에만 쓸 수 있도록 제한된 보존제예요."
+  ]
+ },
+ {
+  "name": "디엠디엠하이단토인",
+  "eng": "DMDM Hydantoin",
+  "tags": [
+   "보존제"
+  ],
+  "warn": [],
+  "notes": [
+   "샴푸 등에 쓰이는 보존제예요."
+  ]
+ },
+ {
+  "name": "소듐데하이드로아세테이트",
+  "eng": "Sodium Dehydroacetate",
+  "tags": [
+   "보존제"
+  ],
+  "warn": [],
+  "notes": [
+   "제품이 상하지 않게 하는 보존제예요."
+  ]
+ },
+ {
+  "name": "데하이드로아세틱애씨드",
+  "eng": "Dehydroacetic Acid",
+  "tags": [
+   "보존제"
+  ],
+  "warn": [],
+  "notes": [
+   "제품이 상하지 않게 하는 보존제예요."
+  ]
+ },
+ {
+  "name": "카프릴하이드록사믹애씨드",
+  "eng": "Caprylhydroxamic Acid",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "제품이 쉽게 상하지 않게 돕는 성분이에요."
+  ]
+ },
+ {
+  "name": "글리세릴카프릴레이트",
+  "eng": "Glyceryl Caprylate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "보습과 함께 제품이 쉽게 상하지 않게 돕는 성분이에요."
+  ]
+ },
+ {
+  "name": "아이오도프로피닐부틸카바메이트",
+  "eng": "Iodopropynyl Butylcarbamate",
+  "tags": [
+   "보존제"
+  ],
+  "warn": [],
+  "notes": [
+   "곰팡이를 막는 보존제예요."
+  ]
+ },
+ {
+  "name": "트라이에탄올아민",
+  "eng": "Triethanolamine",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "제품의 산도(pH)를 맞추는 성분이에요."
+  ]
+ },
+ {
+  "name": "아미노메틸프로판올",
+  "eng": "Aminomethyl Propanol",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "제품의 산도(pH)를 맞추는 성분이에요."
+  ]
+ },
+ {
+  "name": "포스포릭애씨드",
+  "eng": "Phosphoric Acid",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "제품의 산도(pH)를 맞추는 성분이에요."
+  ]
+ },
+ {
+  "name": "소듐클로라이드",
+  "eng": "Sodium Chloride",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "소금이에요. 세정 제품의 점도를 맞추는 데 쓰여요."
+  ]
+ },
+ {
+  "name": "마그네슘설페이트",
+  "eng": "Magnesium Sulfate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "황산마그네슘이에요. 제품을 안정하게 하는 데 쓰여요."
+  ]
+ },
+ {
+  "name": "비피다발효용해물",
+  "eng": "Bifida Ferment Lysate",
+  "tags": [
+   "발효 유래"
+  ],
+  "warn": [],
+  "notes": [
+   "비피더스균 발효 후 균을 분해해 얻은 성분이에요."
+  ]
+ },
+ {
+  "name": "효모발효여과물",
+  "eng": "Saccharomyces Ferment Filtrate",
+  "tags": [
+   "발효 유래"
+  ],
+  "warn": [],
+  "notes": [
+   "효모 발효 후 걸러 얻은 성분이에요."
+  ]
+ },
+ {
+  "name": "락토바실러스/콩발효추출물",
+  "eng": "Lactobacillus/Soybean Ferment Extract",
+  "tags": [
+   "발효 유래"
+  ],
+  "warn": [],
+  "notes": [
+   "유산균으로 콩을 발효해 얻은 성분이에요."
+  ]
+ },
+ {
+  "name": "쌀발효여과물",
+  "eng": "Rice Ferment Filtrate (Sake)",
+  "tags": [
+   "발효 유래"
+  ],
+  "warn": [],
+  "notes": [
+   "쌀을 효모로 발효해 걸러 얻은 성분이에요."
+  ]
+ },
+ {
+  "name": "효모추출물",
+  "eng": "Yeast Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "효모에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "버지니아풍년화추출물",
+  "eng": "Hamamelis Virginiana (Witch Hazel) Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "위치하젤에서 얻은 추출물이에요. 토너에 자주 들어가요."
+  ]
+ },
+ {
+  "name": "라벤더추출물",
+  "eng": "Lavandula Angustifolia (Lavender) Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "라벤더에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "레몬추출물",
+  "eng": "Citrus Limon (Lemon) Fruit Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "레몬에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "자몽껍질오일",
+  "eng": "Citrus Paradisi (Grapefruit) Peel Oil",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발",
+   "햇빛 민감"
+  ],
+  "notes": [
+   "자몽 껍질에서 얻은 향 오일이에요. 감귤류 오일은 햇빛에 민감해질 수 있다고 알려져 있어요."
+  ]
+ },
+ {
+  "name": "베르가모트오일",
+  "eng": "Citrus Aurantium Bergamia (Bergamot) Fruit Oil",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발",
+   "햇빛 민감"
+  ],
+  "notes": [
+   "베르가못에서 얻은 향 오일이에요. 감귤류 오일은 햇빛에 민감해질 수 있다고 알려져 있어요."
+  ]
+ },
+ {
+  "name": "오렌지껍질오일",
+  "eng": "Citrus Aurantium Dulcis (Orange) Peel Oil,Citrus Aurantium Dulcis (Orange) Peel Oil Expressed",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "오렌지 껍질에서 얻은 향 오일이에요."
+  ]
+ },
+ {
+  "name": "유칼립투스잎오일",
+  "eng": "Eucalyptus Globulus Leaf Oil",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "유칼립투스에서 얻은 시원한 향의 오일이에요."
+  ]
+ },
+ {
+  "name": "로즈마리잎오일",
+  "eng": "Rosmarinus Officinalis (Rosemary) Leaf Oil",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "로즈마리 잎에서 얻은 향 오일이에요."
+  ]
+ },
+ {
+  "name": "장미꽃수",
+  "eng": "Rosa Hybrid Flower Water",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "장미꽃을 증류할 때 나오는 물이에요. 은은한 장미 향이 나요."
+  ]
+ },
+ {
+  "name": "연꽃추출물",
+  "eng": "Nelumbo Nucifera Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "연꽃에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "히비스커스꽃추출물",
+  "eng": "Hibiscus Sabdariffa Flower Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "히비스커스 꽃에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "쇠비름추출물",
+  "eng": "Portulaca Oleracea Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "쇠비름에서 얻은 추출물이에요. 진정 제품에 자주 들어가요."
+  ]
+ },
+ {
+  "name": "작약뿌리추출물",
+  "eng": "Paeonia Lactiflora Root Extract,Paeonia Albiflora Root Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "작약 뿌리에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "황금추출물",
+  "eng": "Scutellaria Baicalensis Root Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "황금(속썩은풀) 뿌리에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "편백잎수",
+  "eng": "Chamaecyparis Obtusa Leaf Water",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "편백나무 잎을 증류해 얻은 물이에요."
+  ]
+ },
+ {
+  "name": "자작나무수액",
+  "eng": "Betula Platyphylla Japonica Juice",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "자작나무 수액이에요. 정제수 대신 쓰이기도 해요."
+  ]
+ },
+ {
+  "name": "밤부사 불가리스수",
+  "eng": "Bambusa Vulgaris Water",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "대나무에서 얻은 물이에요."
+  ]
+ },
+ {
+  "name": "조류추출물",
+  "eng": "Algae Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "해조류에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "스피룰리나 플라텐시스추출물",
+  "eng": "Spirulina Platensis Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "스피룰리나 조류에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "당근씨오일",
+  "eng": "Daucus Carota Sativa (Carrot) Seed Oil",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "당근 씨앗에서 얻은 오일이에요."
+  ]
+ },
+ {
+  "name": "당근추출물",
+  "eng": "Daucus Carota Sativa (Carrot) Root Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "당근 뿌리에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "토마토추출물",
+  "eng": "Solanum Lycopersicum (Tomato) Fruit Extract,Lycopersicon Esculentum Fruit Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "토마토에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "로우스위트블루베리추출물",
+  "eng": "Vaccinium Angustifolium (Blueberry) Fruit Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "블루베리에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "벤질벤조에이트",
+  "eng": "Benzyl Benzoate",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "향 성분이에요. 표시 대상 알레르기 유발 성분이에요."
+  ]
+ },
+ {
+  "name": "벤질살리실레이트",
+  "eng": "Benzyl Salicylate",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "꽃 향이 나는 향 성분이에요. 표시 대상 알레르기 유발 성분이에요."
+  ]
+ },
+ {
+  "name": "벤질신나메이트",
+  "eng": "Benzyl Cinnamate",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "달콤한 향 성분이에요. 표시 대상 알레르기 유발 성분이에요."
+  ]
+ },
+ {
+  "name": "신남알",
+  "eng": "Cinnamal",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "계피 향이 나는 향 성분이에요. 표시 대상 알레르기 유발 성분이에요."
+  ]
+ },
+ {
+  "name": "신나밀알코올",
+  "eng": "Cinnamyl Alcohol",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "향 성분이에요. 표시 대상 알레르기 유발 성분이에요."
+  ]
+ },
+ {
+  "name": "아이소유제놀",
+  "eng": "Isoeugenol",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "향 성분이에요. 표시 대상 알레르기 유발 성분이에요."
+  ]
+ },
+ {
+  "name": "파네솔",
+  "eng": "Farnesol",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "꽃 향 성분이에요. 표시 대상 알레르기 유발 성분이에요."
+  ]
+ },
+ {
+  "name": "아밀신남알",
+  "eng": "Amyl Cinnamal",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "재스민 향 성분이에요. 표시 대상 알레르기 유발 성분이에요."
+  ]
+ },
+ {
+  "name": "부틸페닐메틸프로피오날",
+  "eng": "Butylphenyl Methylpropional",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "꽃 향 성분이에요. 표시 대상 알레르기 유발 성분이에요."
+  ]
+ },
+ {
+  "name": "하이드록시시트로넬알",
+  "eng": "Hydroxycitronellal",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "꽃 향 성분이에요. 표시 대상 알레르기 유발 성분이에요."
+  ]
+ },
+ {
+  "name": "아니스알코올",
+  "eng": "Anise Alcohol",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "향 성분이에요. 표시 대상 알레르기 유발 성분이에요."
+  ]
+ },
+ {
+  "name": "알파-아이소메틸아이오논",
+  "eng": "Alpha-Isomethyl Ionone",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "제비꽃 향 성분이에요. 표시 대상 알레르기 유발 성분이에요."
+  ]
+ },
+ {
+  "name": "메틸2-옥티노에이트",
+  "eng": "Methyl 2-Octynoate",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "향 성분이에요. 표시 대상 알레르기 유발 성분이에요."
+  ]
+ },
+ {
+  "name": "참나무이끼추출물",
+  "eng": "Evernia Prunastri (Oakmoss) Extract",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "이끼에서 얻은 향 원료예요. 표시 대상 알레르기 유발 성분이에요."
+  ]
+ },
+ {
+  "name": "나무이끼추출물",
+  "eng": "Evernia Furfuracea (Treemoss) Extract",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "이끼에서 얻은 향 원료예요. 표시 대상 알레르기 유발 성분이에요."
+  ]
+ },
+ {
+  "name": "일랑일랑꽃오일",
+  "eng": "Cananga Odorata Flower Oil",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "일랑일랑 꽃에서 얻은 향 오일이에요."
+  ]
+ },
+ {
+  "name": "센티드제라늄오일",
+  "eng": "Pelargonium Graveolens Oil",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "제라늄에서 얻은 향 오일이에요."
+  ]
+ },
+ {
+  "name": "아틀라스시다나무껍질오일",
+  "eng": "Cedrus Atlantica Bark Oil",
+  "tags": [],
+  "warn": [
+   "향료·알레르기 유발"
+  ],
+  "notes": [
+   "삼나무에서 얻은 향 오일이에요."
+  ]
+ },
+ {
+  "name": "바닐린",
+  "eng": "Vanillin",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "바닐라 향 성분이에요."
+  ]
+ },
+ {
+  "name": "에틸바닐린",
+  "eng": "Ethyl Vanillin",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "바닐라 향 성분이에요."
+  ]
+ },
+ {
+  "name": "울트라마린",
+  "eng": "Ultramarines,CI 77007",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "푸른색을 내는 광물성 색소예요."
+  ]
+ },
+ {
+  "name": "적색40호",
+  "eng": "Allura Red AC,CI 16035",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "붉은색을 내는 타르 색소예요."
+  ]
+ },
+ {
+  "name": "황색5호",
+  "eng": "Sunset Yellow FCF,CI 15985",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "노란색을 내는 타르 색소예요."
+  ]
+ },
+ {
+  "name": "청색1호",
+  "eng": "Brilliant Blue FCF,CI 42090",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "푸른색을 내는 타르 색소예요."
+  ]
+ },
+ {
+  "name": "진주추출물",
+  "eng": "Pearl Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "진주를 곱게 처리한 성분이에요."
+  ]
+ },
+ {
+  "name": "금",
+  "eng": "CI 77480,Gold",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "금 입자예요. 주로 고급감과 광택을 위해 넣어요."
+  ]
+ },
+ {
+  "name": "하이드롤라이즈드실크",
+  "eng": "Hydrolyzed Silk",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "실크 단백질을 잘게 쪼갠 보습 성분이에요."
+  ]
+ },
+ {
+  "name": "케라틴",
+  "eng": "Keratin",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "머리카락의 주성분인 단백질이에요. 헤어 제품에 많아요."
+  ]
+ },
+ {
+  "name": "하이드롤라이즈드케라틴",
+  "eng": "Hydrolyzed Keratin",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "케라틴을 잘게 쪼갠 성분이에요. 헤어 제품에 많아요."
+  ]
+ },
+ {
+  "name": "폴리쿼터늄-10",
+  "eng": "Polyquaternium-10",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "머리카락을 부드럽게 하는 컨디셔닝 성분이에요."
+  ]
+ },
+ {
+  "name": "구아하이드록시프로필트라이모늄클로라이드",
+  "eng": "Guar Hydroxypropyltrimonium Chloride",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "샴푸에 쓰이는 컨디셔닝 성분이에요."
+  ]
+ },
+ {
+  "name": "베헨트라이모늄클로라이드",
+  "eng": "Behentrimonium Chloride",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "린스·트리트먼트에 쓰이는 컨디셔닝 성분이에요."
+  ]
+ },
+ {
+  "name": "세트리모늄클로라이드",
+  "eng": "Cetrimonium Chloride",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "헤어 제품에 쓰이는 컨디셔닝 성분이에요."
+  ]
+ },
+ {
+  "name": "아모다이메티콘",
+  "eng": "Amodimethicone",
+  "tags": [
+   "실리콘"
+  ],
+  "warn": [],
+  "notes": [
+   "손상된 모발에 잘 붙는 실리콘이에요. 헤어 제품에 많아요."
+  ]
+ },
+ {
+  "name": "다이메티콘올",
+  "eng": "Dimethiconol",
+  "tags": [
+   "실리콘"
+  ],
+  "warn": [],
+  "notes": [
+   "윤기를 주는 실리콘이에요."
+  ]
  }
 ]
