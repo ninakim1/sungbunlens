@@ -67,17 +67,46 @@ document.addEventListener('submit', e => { const f = e.target; if (!f.classList.
 /* ---------- 사진으로 전성분 읽기 ---------- */
 let TES = null;
 const loadTes = () => TES || (TES = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'; s.onload = () => ok(window.Tesseract); s.onerror = no; document.head.appendChild(s); }));
-const tidy = t => t.replace(/\r/g, '').replace(/^[\s\S]*?(전성분|성분)\s*[:：]?\s*\n?/, m => m.length < 40 ? '' : m).replace(/\s*\n\s*/g, ' ').replace(/\s*[,，]\s*/g, ', ').replace(/\s{2,}/g, ' ').trim();
+/* 줄바꿈 이어붙이기: 한글 사이에서 끊긴 줄은 붙이고, 쉼표 뒤에서 끊긴 줄만 띄어 씀. 숫자 속 쉼표(30,000·1,2-)는 보호 */
+const HG = /[가-힣]/;
+const tidy = t => {
+  t = t.replace(/\r/g, '').replace(/^[\s\S]*?(전성분|성분)\s*[:：]?\s*\n?/, m => m.length < 40 ? '' : m);
+  const L = t.split('\n').map(x => x.trim()).filter(Boolean);
+  let o = '';
+  L.forEach(x => { if (!o) { o = x; return; } const p = o.slice(-1), q = x[0]; o += (/[,，]/.test(p) || !(HG.test(p) && HG.test(q)) && !/[-/]/.test(p) ? ' ' : '') + x; });
+  return o.replace(/(\d)\s*[,，]\s*(\d{3})(?!\d)/g, '$1\u0000$2').replace(/(\d)\s*,\s*(\d)\s*-/g, '$1\u0000$2-')
+    .replace(/\s*[,，.]\s*(?=[가-힣A-Za-z0-9])/g, ', ').replace(/\s{2,}/g, ' ').replace(/\u0000/g, ',').trim();
+};
+/* 사전 기반 보정: 사전에 없는 이름은 자모 단위로 가장 가까운 표준명으로 바꿈 */
+const JA = s => { let o = ''; for (const c of s) { const k = c.charCodeAt(0) - 0xAC00; o += k >= 0 && k < 11172 ? String.fromCharCode(0x1100 + (k / 588 | 0), 0x1161 + ((k % 588) / 28 | 0)) + (k % 28 ? String.fromCharCode(0x11A7 + k % 28) : '') : c; } return o; };
+const lev = (a, b, cap) => { if (Math.abs(a.length - b.length) > cap) return cap + 1; let p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const c = [i]; let m = i; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (c[j] < m) m = c[j]; } if (m > cap) return cap + 1; p = c; } return p[b.length]; };
+let KO = null;
+const fix = items => {
+  if (!KO) { const S = new Set(); D.forEach(x => S.add(x[0])); N.forEach(v => v[0] && HG.test(v[0]) && S.add(v[0])); KO = [...S].map(n => [n, JA(norm(n))]); }
+  let fixed = 0, bad = 0;
+  const out = items.map(raw => {
+    const nm = clean(raw); const k = norm(nm);
+    if (!k || M.has(k) || N.has(k) || A.has(k)) return raw;
+    const j = JA(k), cap = Math.max(1, Math.floor(j.length * 0.2)); let best = null, bd = cap + 1;
+    for (const [n, jn] of KO) { if (Math.abs(jn.length - j.length) > bd) continue; const d = lev(j, jn, bd); if (d < bd) { bd = d; best = n; if (!d) break; } }
+    if (best) { fixed++; return raw.replace(nm, best); }
+    bad++; return raw;
+  });
+  return { text: out.join(', '), fixed, bad };
+};
+/* 작은 캡처는 글자가 작아 오인식이 많음 → 2~3배 키우고 흑백으로 바꿔서 읽음 */
+const prep = file => new Promise(ok => { const im = new Image(); im.onload = () => { const sc = Math.min(3, Math.max(1, 2000 / im.width)); const c = document.createElement('canvas'); c.width = im.width * sc; c.height = im.height * sc; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.filter = 'grayscale(1) contrast(1.4)'; g.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(im.src); c.toBlob(b => ok(b || file), 'image/png'); }; im.onerror = () => ok(file); im.src = URL.createObjectURL(file); });
 const ocr = async (file, ta, st) => {
   if (!file || !/^image\//.test(file.type)) { st.textContent = '이미지 파일만 읽을 수 있어요.'; return; }
   st.textContent = '사진 인식 준비 중… (처음 한 번은 조금 걸려요)';
   try {
-    const T5 = await loadTes();
-    const r = await T5.recognize(file, 'kor+eng', { logger: m => { if (m.status === 'recognizing text') st.textContent = '사진 인식 중… ' + Math.round(m.progress * 100) + '%'; } });
+    const [T5, img] = await Promise.all([loadTes(), prep(file), ready]);
+    const r = await T5.recognize(img, 'kor+eng', { logger: m => { if (m.status === 'recognizing text') st.textContent = '사진 인식 중… ' + Math.round(m.progress * 100) + '%'; } });
     const t = tidy(r.data.text || '');
     if (!t) { st.textContent = '글자를 찾지 못했어요. 전성분 부분만 밝게 찍어 주세요.'; return; }
-    ta.value = t; ta.focus();
-    st.textContent = '인식 완료 · 틀린 글자가 있으면 고친 뒤 눌러 주세요';
+    const f = fix(t.split(/(?<!\d),|,(?!\d)/).map(x => x.trim()).filter(Boolean));
+    ta.value = f.text; ta.focus();
+    st.textContent = '인식 완료' + (f.fixed ? ` · ${f.fixed}개는 사전 이름으로 자동 보정` : '') + (f.bad ? ` · ${f.bad}개는 못 알아봤어요. 확인 후 고쳐 주세요` : ' · 결과를 한 번 확인해 주세요');
   } catch (e) { st.textContent = '사진 인식을 불러오지 못했어요. 글자로 붙여넣어 주세요.'; }
 };
 const bindOcr = (ta, st, pasteBtn, fileInput) => {
