@@ -262,7 +262,7 @@ $('akGo')&&($('akGo').onclick=()=>{const k=$('ak').value;try{localStorage.setIte
  ${tb('기본 설명만 있는 성분 TOP 100',j.auto,[['성분','name'],['횟수','cnt'],['최근','last']])}
  ${tb('사전에서 못 찾은 표기',j.unk,[['입력된 표기','name'],['횟수','cnt'],['최근','last']])}
  ${tb('오류 신고',j.rep,[['성분','name'],['내용','msg'],['날짜','at']])}
- ${tb('날짜별 분석 횟수',j.days,[['날짜','day'],['분석','analyses']])}<p><button class="p" id="cpy" type="button">Claude에게 보낼 목록 복사</button> <span id="cpm" class="mut"></span></p>`;$('cpy').onclick=()=>{const L=(t,r,f)=>t+'\n'+(r.map(f).join('\n')||'(없음)');const txt=[L('[설명 없음]',j.top,r=>r.name+' · '+r.cnt),L('[기본 설명만]',j.auto,r=>r.name+' · '+r.cnt),L('[못 찾은 표기]',j.unk,r=>r.name+' · '+r.cnt),L('[오류 신고]',j.rep,r=>r.name+' · '+r.msg)].join('\n\n');navigator.clipboard.writeText(txt).then(()=>$('cpm').textContent='복사했어요. 채팅에 붙여넣어 주세요.').catch(()=>{$('cpm').innerHTML='<br>아래 글상자가 전체 선택돼 있어요. Ctrl+C로 복사해 주세요.<br><textarea id="cpt" rows="8" style="width:100%;font-size:14px" readonly></textarea>';const ta=$('cpt');ta.value=txt;ta.focus();ta.select();try{if(document.execCommand('copy'))$('cpm').insertAdjacentHTML('afterbegin','복사했어요. 채팅에 붙여넣어 주세요.')}catch(e){}})}}).catch(()=>{$('adm').innerHTML='<p>불러오지 못했어요.</p>'})});
+ ${tb('날짜별 분석 횟수',j.days,[['날짜','day'],['분석','analyses']])}`}).catch(()=>{$('adm').innerHTML='<p>불러오지 못했어요.</p>'})});
 try{const k=localStorage.getItem('ak');if(k&&$('ak'))$('ak').value=k}catch(e){}
 const route=()=>{const h=location.hash.slice(1)||'home';const ga=G.find(g=>g.id===h);if(ga)showArt(ga);const v=ga?'article':['home','check','compare','dict','guide','about','contact','privacy','terms','notice','admin'].includes(h)?h:'home';
  document.querySelectorAll('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
