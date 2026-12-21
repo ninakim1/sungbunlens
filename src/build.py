@@ -103,12 +103,10 @@ page('index.html', '성분렌즈 · 화장품 전성분 쉬운 해석', '화장�
 
 # ---------------- 전성분 분석 ----------------
 def HOW(steps, key):
-    li = ''
-    for n, (t, img) in enumerate(steps, 1):
-        f = f'assets/how/{key}{n}.jpg'
-        pic = f'<img src="{f}" alt="" loading="lazy" class="max-w-full max-h-56 w-auto h-auto border border-light-outline-variant rounded-sm bg-light-surface-container-lowest">' if os.path.exists(f'{R}/{f}') else ''
-        li += f'<li class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-start py-gutter-md border-t border-light-outline-variant first:border-t-0"><p class="font-body text-body-md text-light-on-surface-variant break-keep"><span class="font-mono text-mono-sm text-light-secondary mr-gutter-xs">{n:02d}</span>{t}</p>{pic}</li>'
-    return f'<details class="w-full"><summary class="cursor-pointer list-none inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>사용법 보기</summary><ol class="mt-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm px-gutter-md md:px-gutter-lg">{li}</ol></details>'
+    li = ''.join(f'<li>{t}</li>' for t, _ in steps)
+    f = f'assets/how/{key}.jpg'
+    pic = f'<img src="{f}" alt="입력 예시 화면" loading="lazy" class="hidden md:block max-w-full h-auto border border-light-outline-variant rounded-sm">' if os.path.exists(f'{R}/{f}') else ''
+    return f'<details class="w-full"><summary class="cursor-pointer list-none inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>사용법 보기</summary><div class="mt-gutter-sm grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-center"><ol class="list-decimal pl-5 flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant break-keep">{li}</ol>{pic}</div></details>'
 
 check = f'''<section class="border-b border-light-outline-variant bg-light-surface"><div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-lg md:gap-gutter-xl">
 {ph('INGREDIENT ANALYZER','전성분 분석','제품의 전성분 표기를 그대로 붙여넣으면, 성분마다 어떤 역할로 들어갔는지와 확인할 점을 쉬운 말로 정리해 드려요.')}
