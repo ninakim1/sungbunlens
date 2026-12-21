@@ -106,7 +106,7 @@ def HOW(steps, key):
     li = ''
     for n, (t, img) in enumerate(steps, 1):
         f = f'assets/how/{key}{n}.jpg'
-        pic = f'<img src="{f}" alt="" loading="lazy" class="w-full border border-light-outline-variant rounded-sm bg-light-surface-container-lowest">' if os.path.exists(f'{R}/{f}') else ''
+        pic = f'<img src="{f}" alt="" loading="lazy" class="max-w-full max-h-56 w-auto h-auto border border-light-outline-variant rounded-sm bg-light-surface-container-lowest">' if os.path.exists(f'{R}/{f}') else ''
         li += f'<li class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-start py-gutter-md border-t border-light-outline-variant first:border-t-0"><p class="font-body text-body-md text-light-on-surface-variant break-keep"><span class="font-mono text-mono-sm text-light-secondary mr-gutter-xs">{n:02d}</span>{t}</p>{pic}</li>'
     return f'<details class="w-full"><summary class="cursor-pointer list-none inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>사용법 보기</summary><ol class="mt-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm px-gutter-md md:px-gutter-lg">{li}</ol></details>'
 
