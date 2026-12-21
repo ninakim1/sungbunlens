@@ -47,7 +47,7 @@ const summary = a => {
   return [['자외선 차단 방식', sun], ['각질 케어 성분', acids.join('·') || '없음'], ['기능성 원료', fn.join('·') || '없음'], ['향료·알레르기 유발', cnt('향료·알레르기 유발')], ['에탄올(알코올)', w('에탄올(알코올)') ? '있음' : '없음'], ['발효 유래 성분', (n => n ? n + '개' : '없음')(a.filter(x => T(x).includes('발효 유래')).length)], ['말라세지아 체크', cnt('말라세지아 체크')], ['설명이 있는 성분', a.filter(x => x.e || x.g).length + ' / ' + a.length]];
 };
 
-const CLS = [['수분', /(^정제수$|수$|워터|수액)/], ['보습', /(글리세린|글라이콜|다이올|하이알루로|베타인|판테놀|솔비톨|트레할|우레아|피씨에이|폴리글루타|자일리|알란토인|세라마이드|꿀|락테이트|이노시톨|에리스리톨|글루코오스|프룩토|수크로|베타-글루칸|엑토인|세린|글라이신|알지닌|만니톨|라피노오스|사카라이드)/], ['유분', /(오일|버터|왁스|스쿠알|트라이글리세라이드|팔미테이트|미리스테이트|카보네이트|벤조에이트|헥사노에이트|헵타노에이트|헥사데칸|도데케인|도데칸|폴리데센|다이데센|아이소부텐|폴리부텐|페트롤라|세틸알코올|스테아릴알코올|세테아릴알코올|베헤닐알코올|아라키딜알코올|올레일알코올|실록세인|실록산|메티콘|세레신|라놀린|트라이에틸헥사노인|말레이트|도데칸올)/], ['활성', /(펩타이드|레티|아스코|나이아신|아데노신|살리실|글라이콜릭|락틱애씨드|만델릭|글루코노락톤|락토바이오닉|병풀|마데카|아시아티|알부틴|트라넥사믹|토코페|바쿠치올|유비퀴논|레스베라|페룰릭|글루타티온|디엔에이)/]];
+const CLS = [['보습', /(글리세린|글라이콜|다이올|하이알루로|베타인|판테놀|솔비톨|트레할|우레아|피씨에이|폴리글루타|자일리|알란토인|세라마이드|꿀|락테이트|이노시톨|에리스리톨|글루코오스|프룩토|수크로|베타-글루칸|엑토인|세린|글라이신|알지닌|만니톨|라피노오스|사카라이드)/], ['유분', /(오일|버터|왁스|스쿠알|트라이글리세라이드|팔미테이트|미리스테이트|카보네이트|벤조에이트|헥사노에이트|헵타노에이트|헥사데칸|도데케인|도데칸|폴리데센|다이데센|아이소부텐|폴리부텐|페트롤라|세틸알코올|스테아릴알코올|세테아릴알코올|베헤닐알코올|아라키딜알코올|올레일알코올|실록세인|실록산|메티콘|세레신|라놀린|트라이에틸헥사노인|말레이트|도데칸올)/], ['활성', /(펩타이드|레티|아스코|나이아신|아데노신|살리실|글라이콜릭|락틱애씨드|만델릭|글루코노락톤|락토바이오닉|병풀|마데카|아시아티|알부틴|트라넥사믹|토코페|바쿠치올|유비퀴논|레스베라|페룰릭|글루타티온|디엔에이)/]];
 const cls = x => { const n = nm(x), t = [...T(x), ...W(x)]; const o = CLS.filter(([, re]) => re.test(n)).map(c => c[0]); if (t.includes('기능성 원료') && !o.includes('활성')) o.push('활성'); if (t.includes('향료·알레르기 유발')) o.push('향'); return o; };
 const ROLE = { 수분: '보습·기제', 보습: '보습·기제', 유분: '유분·실리콘', 활성: '기능·활성', 향: '향' };
 
@@ -184,13 +184,13 @@ const initCompare = () => {
     const a = analyze(ta.value), b = analyze(tb.value); if (!a.length || !b.length) { $('ocrCB').textContent = '두 제품의 전성분을 모두 넣어 주세요.'; return; }
     track(a.concat(b));
     const ka = new Set(a.map(key)), kb = new Set(b.map(key));
-    const ks = ['수분', '보습', '유분', '활성', '향'];
+    const ks = ['보습', '유분', '활성', '향'];
     const P = arr => Object.fromEntries(ks.map(k => [k, arr.map((x, i) => [x, i + 1]).filter(([x]) => cls(x).includes(k))]));
     const pa = P(a), pb = P(b), mx = Math.max(1, ...ks.map(k => Math.max(pa[k].length, pb[k].length)));
-    const pos = xs => xs.map(([x, p]) => `${esc(nm(x))} <span class="font-mono text-mono-sm text-light-secondary">${p}번째</span>`).join(', ') || '없음';
+    const pos = xs => xs.map(([x]) => esc(nm(x))).join(', ') || '없음';
     const dif = ks.filter(k => pa[k].length !== pb[k].length).map(k => `${k} 관련 성분은 ${pa[k].length > pb[k].length ? 'A' : 'B'}에 ${Math.abs(pa[k].length - pb[k].length)}개 더 있어요`);
     $('conC').textContent = dif.length ? dif.slice(0, 2).join(', ') + '.' : '분류별 성분 개수는 같아요.';
-    const LBL = { 수분: '정제수·식물수 등 물 성분', 보습: '수분을 붙잡는 성분', 유분: '오일·버터·실리콘 등', 활성: '기능성·비타민·각질 케어 등', 향: '향료·알레르기 유발 향 성분' };
+    const LBL = { 보습: '수분을 붙잡는 성분', 유분: '오일·버터·실리콘 등', 활성: '기능성·비타민·각질 케어 등', 향: '향료·알레르기 유발 향 성분' };
     $('barsC').innerHTML = ks.map(k => { const kb2 = new Set(pb[k].map(([x]) => key(x))), ka2 = new Set(pa[k].map(([x]) => key(x)));
       return `<details class="group border-b border-light-outline-variant"><summary class="grid grid-cols-[1fr_auto_1fr] items-center gap-gutter-md py-gutter-md cursor-pointer list-none">
 <div class="flex items-center justify-end gap-gutter-sm"><span class="font-mono text-mono-sm tabular-nums">${pa[k].length}개</span><div class="w-full max-w-[220px] h-2 bg-light-surface-container flex justify-end"><div class="h-2 bg-light-primary" style="width:${pa[k].length / mx * 100}%"></div></div></div>
