@@ -4,7 +4,7 @@ m=json.load(open('data/mfds.json'))['items']; e=json.load(open('data/easy.json')
 n=lambda s:''.join(c for c in (s or '').lower() if c.isalnum())
 eng={}
 for i in m:
-  for s in [i.get('eng')]+(i.get('syn') or '').split(','):
+  for s in [i.get('eng')]+(i.get('eng') or '').split(',')+(i.get('syn') or '').split(','):
     if s and s.strip(): eng.setdefault(n(s),i)
 byname={n(x['name']):x for x in e}
 add=upd=0;miss=[]

@@ -9798,5 +9798,125 @@
 "성분을 녹여 주는 용제예요."
 ],
 "role": "용제"
+},
+{
+"name": "트라이하이드록시스테아린",
+"eng": "Trihydroxystearin",
+"tags": [],
+"warn": [],
+"notes": [
+"피마자 오일에서 얻은 성분으로 오일 제형을 걸쭉하게 잡아 줘요."
+],
+"role": "점증제"
+},
+{
+"name": "메티콘",
+"eng": "Methicone",
+"tags": [],
+"warn": [],
+"notes": [
+"가루 성분을 코팅해 매끄럽게 펴 발리게 하는 실리콘이에요."
+],
+"role": "실리콘"
+},
+{
+"name": "비닐다이메티콘/라우릴다이메티콘크로스폴리머",
+"eng": "Vinyl Dimethicone/Lauryl Dimethicone Crosspolymer",
+"tags": [],
+"warn": [],
+"notes": [
+"보송하고 매끄럽게 마무리하는 실리콘 고분자예요."
+],
+"role": "실리콘"
+},
+{
+"name": "아크릴레이트/다이메티콘코폴리머",
+"eng": "Acrylates/Dimethicone Copolymer",
+"tags": [],
+"warn": [],
+"notes": [
+"얇은 막을 만들어 지속력을 높이는 실리콘 고분자예요."
+],
+"role": "실리콘·필름형성제"
+},
+{
+"name": "라우릴피이지-10트리스(트라이메틸실록시)실릴에틸다이메티콘",
+"eng": "Lauryl PEG-10 Tris(Trimethylsiloxy)silylethyl Dimethicone",
+"tags": [],
+"warn": [],
+"notes": [
+"실리콘 제형에서 물과 기름을 섞어 줘요."
+],
+"role": "유화제(실리콘)"
+},
+{
+"name": "다이메티콘/피이지-10/15크로스폴리머",
+"eng": "Dimethicone/PEG-10/15 Crosspolymer",
+"tags": [],
+"warn": [],
+"notes": [
+"실리콘 제형에서 물과 기름을 섞어 줘요."
+],
+"role": "유화제(실리콘)"
+},
+{
+"name": "폴리글리세릴-3폴리다이메틸실록시에틸다이메티콘",
+"eng": "Polyglyceryl-3 Polydimethylsiloxyethyl Dimethicone",
+"tags": [],
+"warn": [],
+"notes": [
+"실리콘 제형에서 물과 기름을 섞어 줘요."
+],
+"role": "유화제(실리콘)"
+},
+{
+"name": "다이페닐실록시페닐트라이메티콘",
+"eng": "Diphenylsiloxy Phenyl Trimethicone",
+"tags": [],
+"warn": [],
+"notes": [
+"윤기를 더하는 실리콘이에요."
+],
+"role": "실리콘"
+},
+{
+"name": "다이메티콘/폴리글리세린-3크로스폴리머",
+"eng": "Dimethicone/Polyglycerin-3 Crosspolymer",
+"tags": [],
+"warn": [],
+"notes": [
+"매끄럽게 마무리하는 실리콘 고분자예요."
+],
+"role": "실리콘"
+},
+{
+"name": "적색산화철",
+"eng": "Iron Oxide Red,Ferric Oxide,CI 77491",
+"tags": [],
+"warn": [],
+"notes": [
+"산화철 계열의 붉은 색소예요."
+],
+"role": "색소"
+},
+{
+"name": "황색산화철",
+"eng": "Iron Oxide Yellow,Hydrated Ferric Oxide,CI 77492",
+"tags": [],
+"warn": [],
+"notes": [
+"산화철 계열의 노란 색소예요."
+],
+"role": "색소"
+},
+{
+"name": "흑색산화철",
+"eng": "Iron Oxide Black,Ferrous-Ferric Oxide,CI 77499",
+"tags": [],
+"warn": [],
+"notes": [
+"산화철 계열의 검은 색소예요."
+],
+"role": "색소"
 }
 ]
