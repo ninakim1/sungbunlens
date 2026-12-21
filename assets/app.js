@@ -37,14 +37,25 @@ const nm = x => x.n ? x.n[0] : x.e ? x.e[0] : x.raw;
 const en = x => (x.e && x.e[1]) || (x.n && x.n[1]) || '';
 const key = x => norm(x.n ? x.n[0] : x.raw);
 
-const summary = a => {
-  const has = k => a.some(x => T(x).includes(k)), w = k => a.filter(x => W(x).includes(k)).length;
+/* 제품 종류 자동 판단: 자외선 차단 성분 → 선크림 / 앞 5개 안에 세정 성분 → 세정 제품 / 그 외 기초 */
+const isSil = x => /실리콘/.test((x.e && x.e[5]) || '') || T(x).includes('실리콘');
+const isWash = x => /세정/.test((x.e && x.e[5]) || '');
+const kindOf = a => a.some(x => T(x).includes('유기자차') || T(x).includes('무기자차')) ? 'sun' : a.slice(0, 5).some(isWash) ? 'wash' : 'care';
+const KIND = { sun: '선크림', wash: '세정 제품', care: '기초 제품' };
+const summary = (a, kind = kindOf(a)) => {
+  const has = k => a.some(x => T(x).includes(k)), w = k => a.filter(x => W(x).includes(k)).length, n = f => (c => c ? c + '개' : '없음')(a.filter(f).length);
   const sun = has('무기자차') && has('유기자차') ? '혼합자차' : has('무기자차') ? '무기자차' : has('유기자차') ? '유기자차' : '없음';
   const acids = ['AHA', 'BHA', 'PHA', 'LHA'].filter(has);
   const FN = { '나이아신아마이드': '미백', '아데노신': '주름', '레티놀': '주름', '알부틴': '미백', '닥나무추출물': '미백', '유용성감초추출물': '미백', '폴리에톡실레이티드레틴아마이드': '주름', '에칠아스코빌에텔': '미백', '마그네슘아스코빌포스페이트': '미백' };
   const fn = [...new Set(a.filter(x => T(x).includes('기능성 원료')).map(x => FN[nm(x)]).filter(Boolean))]; if (sun !== '없음') fn.push('자외선');
   const cnt = k => w(k) ? w(k) + '개' : '없음';
-  return [['자외선 차단 방식', sun], ['각질 케어 성분', acids.join('·') || '없음'], ['기능성 원료', fn.join('·') || '없음'], ['향료·알레르기 유발', cnt('향료·알레르기 유발')], ['에탄올(알코올)', w('에탄올(알코올)') ? '있음' : '없음'], ['발효 유래 성분', (n => n ? n + '개' : '없음')(a.filter(x => T(x).includes('발효 유래')).length)], ['말라세지아 체크', cnt('말라세지아 체크')], ['설명이 있는 성분', a.filter(x => x.e || x.g).length + ' / ' + a.length]];
+  const I = {
+    sun: ['자외선 차단 방식', sun], org: ['유기자차 성분', n(x => T(x).includes('유기자차'))], inorg: ['무기자차 성분', n(x => T(x).includes('무기자차'))],
+    wash: ['세정 성분', n(isWash)], acid: ['각질 케어 성분', acids.join('·') || '없음'], fn: ['기능성 원료', fn.join('·') || '없음'],
+    frag: ['향료·알레르기 유발', cnt('향료·알레르기 유발')], eth: ['에탄올(알코올)', w('에탄올(알코올)') ? '있음' : '없음'],
+    fer: ['발효 유래 성분', n(x => T(x).includes('발효 유래'))], mal: ['말라세지아 체크', cnt('말라세지아 체크')], desc: ['설명이 있는 성분', a.filter(x => x.e).length + ' / ' + a.length] };
+  const SET = { sun: ['sun', 'org', 'inorg', 'fn', 'frag', 'eth', 'mal', 'desc'], wash: ['wash', 'acid', 'frag', 'eth', 'mal', 'desc'], care: ['acid', 'fn', 'frag', 'eth', 'fer', 'mal', 'desc'] };
+  return SET[kind].map(k => I[k]);
 };
 
 const CLS = [['보습', /(글리세린|글라이콜|다이올|하이알루로|베타인|판테놀|솔비톨|트레할|우레아|피씨에이|폴리글루타|자일리|알란토인|세라마이드|꿀|락테이트|이노시톨|에리스리톨|글루코오스|프룩토|수크로|베타-글루칸|엑토인|세린|글라이신|알지닌|만니톨|라피노오스|사카라이드)/], ['유분', /(오일|버터|왁스|스쿠알|트라이글리세라이드|팔미테이트|미리스테이트|카보네이트|벤조에이트|헥사노에이트|헵타노에이트|헥사데칸|도데케인|도데칸|폴리데센|다이데센|아이소부텐|폴리부텐|페트롤라|세틸알코올|스테아릴알코올|세테아릴알코올|베헤닐알코올|아라키딜알코올|올레일알코올|실록세인|실록산|메티콘|세레신|라놀린|트라이에틸헥사노인|말레이트|도데칸올)/], ['활성', /(펩타이드|레티|아스코|나이아신|아데노신|살리실|글라이콜릭|락틱애씨드|만델릭|글루코노락톤|락토바이오닉|병풀|마데카|아시아티|알부틴|트라넥사믹|토코페|바쿠치올|유비퀴논|레스베라|페룰릭|글루타티온|디엔에이)/]];
@@ -167,7 +178,7 @@ const initCheck = () => {
   $('goA').onclick = () => ready.then(() => {
     const a = analyze(ta.value); if (!a.length) { $('ocrA').textContent = '전성분을 먼저 붙여넣어 주세요.'; return; }
     track(a); rows = a.map((x, i) => Object.assign(x, { i, c: cls(x) })); role = '전체';
-    $('cntA').textContent = a.length + ' INGREDIENTS';
+    $('cntA').textContent = KIND[kindOf(a)] + ' 기준 · ' + a.length + ' INGREDIENTS';
     $('sumA').innerHTML = summary(a).map(([k, v]) => `<div class="flex flex-col gap-gutter-xs"><dt class="font-label text-label-sm text-light-on-surface-variant">${k}</dt><dd class="font-title text-title-md ${v === '없음' ? 'text-light-on-surface-variant' : 'text-light-on-surface'} break-keep">${esc(v)}</dd></div>`).join('');
     $('outA').classList.remove('hidden'); tabs(); draw();
     $('outA').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
@@ -183,20 +194,25 @@ const initCompare = () => {
     const a = analyze(ta.value), b = analyze(tb.value); if (!a.length || !b.length) { $('ocrCB').textContent = '두 제품의 전성분을 모두 넣어 주세요.'; return; }
     track(a.concat(b));
     const ka = new Set(a.map(key)), kb = new Set(b.map(key));
-    const ks = ['보습', '유분', '활성', '향'];
-    const P = arr => Object.fromEntries(ks.map(k => [k, arr.map((x, i) => [x, i + 1]).filter(([x]) => cls(x).includes(k))]));
+    const kA = kindOf(a), kB = kindOf(b), kind = kA === kB ? kA : 'care';
+    const KS = { sun: ['유기자차', '무기자차', '보습', '유분', '향'], wash: ['세정', '보습', '유분', '향'], care: ['보습', '유분', '실리콘', '각질 케어', '기능성', '향'] };
+    const IN = { 유기자차: x => T(x).includes('유기자차'), 무기자차: x => T(x).includes('무기자차'), 세정: isWash, 실리콘: isSil, '각질 케어': x => ['AHA', 'BHA', 'PHA', 'LHA'].some(t => T(x).includes(t)), 기능성: x => T(x).includes('기능성 원료'),
+      보습: x => cls(x).includes('보습'), 유분: x => cls(x).includes('유분') && !(kind === 'care' && isSil(x)), 향: x => cls(x).includes('향') };
+    const ks = KS[kind];
+    $('kindC').textContent = kA === kB ? KIND[kind] + '으로 보고 비교했어요.' : '두 제품 종류가 달라(' + KIND[kA] + ' · ' + KIND[kB] + ') 기초 제품 항목으로 비교했어요.';
+    const P = arr => Object.fromEntries(ks.map(k => [k, arr.map((x, i) => [x, i + 1]).filter(([x]) => IN[k](x))]));
     const pa = P(a), pb = P(b), mx = Math.max(1, ...ks.map(k => Math.max(pa[k].length, pb[k].length)));
     const pos = xs => xs.map(([x]) => esc(nm(x))).join(', ') || '없음';
     const dif = ks.filter(k => pa[k].length !== pb[k].length).map(k => `${k} 관련 성분은 ${pa[k].length > pb[k].length ? 'A' : 'B'}에 ${Math.abs(pa[k].length - pb[k].length)}개 더 있어요`);
     $('conC').textContent = dif.length ? dif.slice(0, 2).join(', ') + '.' : '분류별 성분 개수는 같아요.';
-    const LBL = { 보습: '수분을 붙잡는 성분', 유분: '오일·버터·실리콘 등', 활성: '기능성·비타민·각질 케어 등', 향: '향료·알레르기 유발 향 성분' };
+    const LBL = { 보습: '수분을 붙잡는 성분', 유분: kind === 'care' ? '오일·버터·왁스' : '오일·버터·실리콘 등', 실리콘: '매끄러운 사용감', '각질 케어': 'AHA·BHA·PHA·LHA', 기능성: '식약처 고시 기능성 원료', 향: '향료·알레르기 유발 향 성분', 유기자차: '자외선을 흡수하는 성분', 무기자차: '자외선을 막는 광물 성분', 세정: '씻어 내는 성분' };
     $('barsC').innerHTML = ks.map(k => { const kb2 = new Set(pb[k].map(([x]) => key(x))), ka2 = new Set(pa[k].map(([x]) => key(x)));
       return `<details class="group border-b border-light-outline-variant"><summary class="grid grid-cols-[1fr_auto_1fr] items-center gap-gutter-md py-gutter-md cursor-pointer list-none">
 <div class="flex items-center justify-end gap-gutter-sm"><span class="font-mono text-mono-sm tabular-nums">${pa[k].length}개</span><div class="w-full max-w-[220px] h-2 bg-light-surface-container flex justify-end"><div class="h-2 bg-light-primary" style="width:${pa[k].length / mx * 100}%"></div></div></div>
 <div class="flex flex-col items-center text-center min-w-[96px]"><span class="font-title text-title-md">${k}</span><span class="font-label text-label-sm text-light-on-surface-variant">${LBL[k]}</span></div>
 <div class="flex items-center gap-gutter-sm"><div class="w-full max-w-[220px] h-2 bg-light-surface-container"><div class="h-2 bg-light-secondary" style="width:${pb[k].length / mx * 100}%"></div></div><span class="font-mono text-mono-sm tabular-nums">${pb[k].length}개</span></div></summary>
 <div class="pb-gutter-md grid gap-gutter-xs font-body text-body-md text-light-on-surface-variant break-keep"><p><b class="text-light-on-surface">공통</b> · ${pos(pa[k].filter(([x]) => kb2.has(key(x))))}</p><p><b class="text-light-on-surface">A에만</b> · ${pos(pa[k].filter(([x]) => !kb2.has(key(x))))}</p><p><b class="text-light-on-surface">B에만</b> · ${pos(pb[k].filter(([x]) => !ka2.has(key(x))))}</p></div></details>`; }).join('');
-    const sa = summary(a), sb = summary(b);
+    const sa = summary(a, kind), sb = summary(b, kind);
     $('chkC').innerHTML = sa.map((r, i) => `<tr class="border-b border-light-outline-variant ${r[1] !== sb[i][1] ? 'font-bold' : ''}"><td class="py-gutter-sm px-gutter-md font-body text-body-md text-light-on-surface-variant">${r[0]}</td><td class="py-gutter-sm px-gutter-md font-body text-body-md">${esc(r[1])}</td><td class="py-gutter-sm px-gutter-md font-body text-body-md">${esc(sb[i][1])}</td></tr>`).join('');
     /* 상세 비교 칸: 성분명 + 오른쪽 태그 하나(비교 분류) + 쉬운 설명 한 줄. */
     const cell = (x, side) => x ? `<div class="flex flex-col gap-1"><div class="flex items-start justify-between gap-gutter-sm"><span class="font-title text-title-md text-light-on-surface break-keep">${esc(nm(x))}</span><span class="shrink-0 flex flex-wrap justify-end gap-1">${badges(x)}</span></div><span class="font-body text-body-md text-light-on-surface-variant break-keep">${x.e ? roleText(x.e[5]) + x.e[4].map(esc).join(' ') : x.n ? '쉬운 설명 준비 중이에요.' : '식약처 목록에 없는 표기예요.'}</span></div>` : '';
