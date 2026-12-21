@@ -102,15 +102,21 @@ home = f'''<section class="border-b border-light-primary bg-light-surface-contai
 page('index.html', '성분렌즈 · 화장품 전성분 쉬운 해석', '화장품 전성분을 붙여넣거나 성분을 검색하면 쉬운 말로 풀어 주는 무료 성분 해석 사이트', 'index.html', home)
 
 # ---------------- 전성분 분석 ----------------
-HOW = '''<details class="max-w-2xl"><summary class="cursor-pointer list-none inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>사용법 보기</summary><ol class="mt-gutter-sm list-decimal pl-5 flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant break-keep">{}</ol></details>'''
+def HOW(steps, key):
+    li = ''
+    for n, (t, img) in enumerate(steps, 1):
+        f = f'assets/how/{key}{n}.jpg'
+        pic = f'<img src="{f}" alt="" loading="lazy" class="w-full border border-light-outline-variant rounded-sm bg-light-surface-container-lowest">' if os.path.exists(f'{R}/{f}') else ''
+        li += f'<li class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-start py-gutter-md border-t border-light-outline-variant first:border-t-0"><p class="font-body text-body-md text-light-on-surface-variant break-keep"><span class="font-mono text-mono-sm text-light-secondary mr-gutter-xs">{n:02d}</span>{t}</p>{pic}</li>'
+    return f'<details class="w-full"><summary class="cursor-pointer list-none inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>사용법 보기</summary><ol class="mt-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm px-gutter-md md:px-gutter-lg">{li}</ol></details>'
+
 check = f'''<section class="border-b border-light-outline-variant bg-light-surface"><div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-lg md:gap-gutter-xl">
 {ph('INGREDIENT ANALYZER','전성분 분석','제품의 전성분 표기를 그대로 붙여넣으면, 성분마다 어떤 역할로 들어갔는지와 확인할 점을 쉬운 말로 정리해 드려요.')}
-{HOW.format(''.join(f'<li>{x}</li>' for x in ['<b>전성분 복사:</b> 쇼핑몰 상세페이지나 제품 뒷면의 전성분을 그대로 복사해요. 함량 표기(예: 30,000ppm)가 붙어 있어도 괜찮아요.','<b>사진으로 넣기:</b> 전성분 사진을 붙여넣거나 불러오면 글자를 읽어 입력칸에 채워 드려요. 틀린 글자는 고친 뒤 눌러 주세요.','<b>성분 해석하기:</b> 자외선 차단 방식, 각질 케어 성분, 기능성 원료, 향료·에탄올·말라세지아 체크가 한 번에 나와요.','<b>성분 눌러 보기:</b> 표의 성분을 누르면 식약처 공개 정보가 보이고, 틀린 정보는 그 자리에서 신고할 수 있어요.']))}
+{HOW([(x, 0) for x in ['<b>전성분 복사:</b> 쇼핑몰 상세페이지나 제품 뒷면의 전성분을 그대로 복사해요. 함량 표기(예: 30,000ppm)가 붙어 있어도 괜찮아요.','<b>사진으로 넣기:</b> 전성분 사진을 붙여넣거나 불러오면 글자를 읽어 입력칸에 채워 드려요. 틀린 글자는 고친 뒤 눌러 주세요.','<b>성분 해석하기:</b> 자외선 차단 방식, 각질 케어 성분, 기능성 원료, 향료·에탄올·말라세지아 체크가 한 번에 나와요.','<b>성분 눌러 보기:</b> 표의 성분을 누르면 식약처 공개 정보가 보여요. 틀린 정보는 화면 오른쪽 아래 오류 신고로 알려 주세요.']], 'check')}
 <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
 <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm"><label for="inA" class="font-label text-label-lg">전성분 텍스트 입력</label><span id="ocrA" role="status" class="font-body text-label-sm text-light-on-surface-variant">쉼표(,) 구분 · 사진 인식 지원</span></div>
-<div class="flex flex-col sm:flex-row gap-gutter-md items-stretch"><textarea id="inA" rows="5" class="{TA}" placeholder="전성분을 쉼표로 구분해 붙여넣거나 사진을 불러오세요..."></textarea>{imgbox('A','inA')}</div>
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md"><div class="flex flex-wrap items-center gap-gutter-sm"><span class="font-label text-label-sm text-light-on-surface-variant">예시 불러오기:</span><button type="button" data-sample="serum" class="{SBTN}">장벽 세럼 예시</button><button type="button" data-sample="sun" class="{SBTN}">선크림 예시</button></div>
-<button id="goA" type="button" class="w-full sm:w-auto {BTN}">성분 해석하기 {ARROW}</button></div></div>
+<div class="flex flex-col sm:flex-row gap-gutter-md items-stretch"><div class="flex-1 flex flex-col gap-gutter-md"><textarea id="inA" rows="5" class="{TA}" placeholder="전성분을 쉼표로 구분해 붙여넣거나 사진을 불러오세요..."></textarea>
+<div class="flex justify-end"><button id="goA" type="button" class="w-full sm:w-auto {BTN}">성분 해석하기 {ARROW}</button></div></div>{imgbox('A','inA')}</div></div>
 </div></section>
 <section id="outA" class="hidden bg-light-surface scroll-mt-24"><div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-lg">
 <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
@@ -131,9 +137,9 @@ def cbox(s, lab, col):
 <div class="flex flex-col sm:flex-row gap-gutter-md items-stretch"><textarea id="c{s}" rows="5" class="{TA}" placeholder="{s}의 전성분"></textarea>{imgbox('C'+s,'c'+s)}</div></div>'''
 compare = f'''<section class="border-b border-light-outline-variant bg-light-surface"><div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-lg md:gap-gutter-xl">
 {ph('INGREDIENT COMPARISON','비교하기','비교할 두 화장품의 전성분을 A, B 칸에 각각 붙여넣고 비교하기를 누르면 분류별 성분 개수와 전성분별 쉬운 설명을 나란히 보여 드려요.')}
-{HOW.format(''.join(f'<li>{x}</li>' for x in ['두 제품의 전성분을 A, B 칸에 각각 붙여넣거나 사진으로 넣어요.','분류별(보습·유분·활성·향) 성분 개수가 막대로 나와요. 막대를 누르면 공통 성분과 한쪽에만 있는 성분이 보여요.','예민 체크 표에서 두 제품이 다른 항목은 굵게 표시돼요.','함량은 비교하지 않아요. 어느 제품이 더 좋다는 판단이 아니에요.']))}
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">{cbox('A','A','text-light-on-surface')}{cbox('B','B','text-light-secondary')}</div>
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md"><p class="font-body text-body-md text-light-on-surface-variant break-keep">쇼핑몰 상세페이지나 제품 뒷면에서 복사한 전성분을 그대로 붙여넣을 수 있어요. <button id="sampC" type="button" class="underline text-light-secondary">예시 넣기</button></p><button id="goC" type="button" class="w-full sm:w-auto {BTN}">비교하기 {ARROW}</button></div>
+{HOW([(x, 0) for x in ['두 제품의 전성분을 A, B 칸에 각각 붙여넣거나 사진으로 넣어요.','분류별(보습·유분·활성·향) 성분 개수가 막대로 나와요. 막대를 누르면 공통 성분과 한쪽에만 있는 성분이 보여요.','예민 체크 표에서 두 제품이 다른 항목은 굵게 표시돼요.','함량은 비교하지 않아요. 어느 제품이 더 좋다는 판단이 아니에요.']], 'compare')}
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">{cbox('A','A','text-light-on-surface')}{cbox('B','B','text-light-on-surface')}</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md"><p class="font-body text-body-md text-light-on-surface-variant break-keep">쇼핑몰 상세페이지나 제품 뒷면에서 복사한 전성분을 그대로 붙여넣을 수 있어요.</p><button id="goC" type="button" class="w-full sm:w-auto {BTN}">비교하기 {ARROW}</button></div>
 </div></section>
 <section id="outC" class="hidden bg-light-surface scroll-mt-24"><div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
 <p id="conC" class="border-l-4 border-light-primary bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md md:p-gutter-lg font-title text-title-md break-keep"></p>

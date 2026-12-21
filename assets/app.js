@@ -179,7 +179,6 @@ const initCheck = () => {
 const initCompare = () => {
   const ta = $('cA'), tb = $('cB'); if (!ta) return;
   bindOcr(ta, $('ocrCA'), $('pasteCA'), $('fileCA')); bindOcr(tb, $('ocrCB'), $('pasteCB'), $('fileCB'));
-  $('sampC').onclick = () => { ta.value = SAMPLES.serum; tb.value = '정제수, 글리세린, 카프릴릭/카프릭트라이글리세라이드, 시어버터, 세라마이드엔피, 콜레스테롤, 스테아릭애씨드, 스쿠알란, 토코페롤'; $('goC').click(); };
   $('goC').onclick = () => ready.then(() => {
     const a = analyze(ta.value), b = analyze(tb.value); if (!a.length || !b.length) { $('ocrCB').textContent = '두 제품의 전성분을 모두 넣어 주세요.'; return; }
     track(a.concat(b));
