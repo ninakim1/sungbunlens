@@ -63,7 +63,7 @@ def page(fn, title, desc, active, body, root=''):
     open(f'{R}/{fn}', 'w').write(head(title, desc, root) + header(active, root) + body + footer(root))
 
 def ph(kicker, title, lede):
-    return f'''<div class="flex flex-col gap-gutter-xs max-w-2xl"><span class="font-mono text-mono-sm text-light-secondary uppercase">{kicker}</span><h1 class="font-headline text-headline-lg text-light-on-surface break-keep">{title}</h1><p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant break-keep">{lede}</p></div>'''
+    return f'''<div class="flex flex-col gap-gutter-xs max-w-2xl"><span class="font-mono text-mono-sm text-light-secondary uppercase">{kicker}</span><h1 class="font-headline text-headline-lg text-light-on-surface break-keep">{title}</h1><p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant break-keep [text-wrap:pretty]">{lede}</p></div>'''
 
 BTN = 'inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded-sm font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2'
 SBTN = 'px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-sm font-label text-label-sm text-light-on-surface hover:border-light-primary'
@@ -85,7 +85,7 @@ home = f'''<section class="border-b border-light-primary bg-light-surface-contai
 <div class="lg:col-span-8 p-gutter-lg md:p-section lg:border-r border-b lg:border-b-0 border-light-outline-variant flex flex-col justify-between gap-gutter-lg md:gap-gutter-xl">
 <div class="flex flex-col gap-gutter-md"><span class="font-mono text-mono-sm text-light-secondary uppercase">SUNGBUN LENS / COSMETIC INGREDIENT INDEX</span>
 <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-primary break-keep text-balance">보기 어려운 화장품 성분,<br>검색만 하면 쉬운 말로 볼 수 있어요.</h1>
-<p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl break-keep">복잡한 영문 표기와 화학 명칭을 일상 언어로 풀어 드려요. 전성분을 붙여넣거나 성분명을 검색해 성분의 역할과 확인할 점을 바로 살펴보세요.</p></div>
+<p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl break-keep">복잡한 영문 표기와 화학 명칭을 일상 언어로 풀어&nbsp;드려요. 전성분을 붙여넣거나 성분명을 검색해 성분의 역할과 확인할 점을 바로 살펴보세요.</p></div>
 <div class="flex flex-col gap-gutter-md"><form id="homeSearch" class="flex flex-col sm:flex-row gap-gutter-sm" role="search"><label class="relative flex-1 flex items-center"><span class="sr-only">성분 검색</span><span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3.5 pointer-events-none">search</span>
 <input id="homeQ" type="search" placeholder="성분명 또는 영문 INCI 검색 (예: 나이아신아마이드, Zinc Oxide)" class="w-full h-12 bg-light-surface-container-low border border-light-primary rounded-none pl-10 pr-gutter-md font-body text-body-md placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:ring-1 focus:ring-light-secondary focus:outline-none"></label>
 <a href="check.html" class="h-12 {BTN} rounded-none whitespace-nowrap">성분분석 바로가기 {ARROW}</a></form>
@@ -109,8 +109,8 @@ def HOW(steps, key):
     return f'<details class="w-full"><summary class="cursor-pointer list-none inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>사용법 보기</summary><div class="mt-gutter-sm grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-center"><ol class="list-decimal pl-5 flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant break-keep">{li}</ol>{pic}</div></details>'
 
 check = f'''<section class="border-b border-light-outline-variant bg-light-surface"><div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-lg md:gap-gutter-xl">
-{ph('INGREDIENT ANALYZER','전성분 분석','제품의 전성분 표기를 그대로 붙여넣으면, 성분마다 어떤 역할로 들어갔는지와 확인할 점을 쉬운 말로 정리해 드려요.')}
-{HOW([(x, 0) for x in ['<b>전성분 복사:</b> 쇼핑몰 상세페이지나 제품 뒷면의 전성분을 그대로 복사해요. 함량 표기(예: 30,000ppm)가 붙어 있어도 괜찮아요.','<b>사진으로 넣기:</b> 전성분 사진을 붙여넣거나 불러오면 글자를 읽어 입력칸에 채워 드려요. 틀린 글자는 고친 뒤 눌러 주세요.','<b>성분 해석하기:</b> 자외선 차단 방식, 각질 케어 성분, 기능성 원료, 향료·에탄올·말라세지아 체크가 한 번에 나와요.','<b>성분 눌러 보기:</b> 표의 성분을 누르면 식약처 공개 정보가 보여요. 틀린 정보는 화면 오른쪽 아래 오류 신고로 알려 주세요.']], 'check')}
+{ph('INGREDIENT ANALYZER','전성분 분석','제품의 전성분 표기를 그대로 붙여넣으면, 성분마다 어떤 역할로 들어갔는지와 확인할 점을 쉬운 말로 정리해&nbsp;드려요.')}
+{HOW([(x, 0) for x in ['<b>전성분 복사:</b> 쇼핑몰 상세페이지나 제품 뒷면의 전성분을 그대로 복사해요. 함량 표기(예: 30,000ppm)가 붙어 있어도 괜찮아요.','<b>사진으로 넣기:</b> 전성분 사진을 붙여넣거나 불러오면 글자를 읽어 입력칸에 채워&nbsp;드려요. 틀린 글자는 고친 뒤 눌러&nbsp;주세요.','<b>성분 해석하기:</b> 자외선 차단 방식, 각질 케어 성분, 기능성 원료, 향료·에탄올·말라세지아 체크가 한 번에 나와요.','<b>성분 눌러 보기:</b> 표의 성분을 누르면 식약처 공개 정보가 보여요. 틀린 정보는 화면 오른쪽 아래 오류 신고로 알려&nbsp;주세요.']], 'check')}
 <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
 <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm"><label for="inA" class="font-label text-label-lg">전성분 텍스트 입력</label><span id="ocrA" role="status" class="font-body text-label-sm text-light-on-surface-variant">쉼표(,) 구분 · 사진 인식 지원</span></div>
 <div class="flex flex-col sm:flex-row gap-gutter-md items-stretch"><div class="flex-1 flex flex-col gap-gutter-md"><textarea id="inA" rows="5" class="{TA}" placeholder="전성분을 쉼표로 구분해 붙여넣거나 사진을 불러오세요..."></textarea>
@@ -134,7 +134,7 @@ def cbox(s, lab, col):
 <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm"><label for="c{s}" class="font-label text-label-lg {col}">제품 {s} 전성분</label><span id="ocrC{s}" role="status" class="font-body text-label-sm text-light-on-surface-variant">제품 {s}</span></div>
 <div class="flex flex-col sm:flex-row gap-gutter-md items-stretch"><textarea id="c{s}" rows="5" class="{TA}" placeholder="{s}의 전성분"></textarea>{imgbox('C'+s,'c'+s)}</div></div>'''
 compare = f'''<section class="border-b border-light-outline-variant bg-light-surface"><div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-lg md:gap-gutter-xl">
-{ph('INGREDIENT COMPARISON','비교하기','비교할 두 화장품의 전성분을 A, B 칸에 각각 붙여넣고 비교하기를 누르면 분류별 성분 개수와 전성분별 쉬운 설명을 나란히 보여 드려요.')}
+{ph('INGREDIENT COMPARISON','비교하기','비교할 두 화장품의 전성분을 A, B 칸에 각각 붙여넣고 비교하기를 누르면 분류별 성분 개수와 전성분별 쉬운 설명을 나란히 보여&nbsp;드려요.')}
 {HOW([(x, 0) for x in ['두 제품의 전성분을 A, B 칸에 각각 붙여넣거나 사진으로 넣어요.','분류별(보습·유분·활성·향) 성분 개수가 막대로 나와요. 막대를 누르면 공통 성분과 한쪽에만 있는 성분이 보여요.','예민 체크 표에서 두 제품이 다른 항목은 굵게 표시돼요.','함량은 비교하지 않아요. 어느 제품이 더 좋다는 판단이 아니에요.']], 'compare')}
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">{cbox('A','A','text-light-on-surface')}{cbox('B','B','text-light-on-surface')}</div>
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md"><p class="font-body text-body-md text-light-on-surface-variant break-keep">쇼핑몰 상세페이지나 제품 뒷면에서 복사한 전성분을 그대로 붙여넣을 수 있어요.</p><button id="goC" type="button" class="w-full sm:w-auto {BTN}">비교하기 {ARROW}</button></div>
