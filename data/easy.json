@@ -4221,5 +4221,388 @@
   "notes": [
    "녹말에서 얻은 성분이에요. 제품의 질감을 잡거나 가루를 뭉치게 하는 데 쓰여요."
   ]
+ },
+ {
+  "name": "사이아노코발아민",
+  "eng": "Cyanocobalamin",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "비타민 B12의 한 형태예요. 화장품에서는 피부 컨디셔닝 성분으로 넣고, 붉은 색을 띠어요."
+  ]
+ },
+ {
+  "name": "소듐아크릴릭애씨드/엠에이코폴리머",
+  "eng": "Sodium Acrylic Acid/MA Copolymer",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "물을 머금어 제품을 걸쭉하게 하거나 피막을 만드는 고분자 성분이에요."
+  ]
+ },
+ {
+  "name": "글라이코실트레할로오스",
+  "eng": "Glycosyl Trehalose",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "트레할로스에 당을 붙인 보습 성분이에요."
+  ]
+ },
+ {
+  "name": "하이드로제네이티드스타치하이드롤리세이트",
+  "eng": "Hydrogenated Starch Hydrolysate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "녹말을 분해해 만든 당 성분이에요. 보습 성분으로 넣어요."
+  ]
+ },
+ {
+  "name": "라피노오스",
+  "eng": "Raffinose",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "콩·사탕무에 있는 당이에요. 보습 성분으로 넣어요."
+  ]
+ },
+ {
+  "name": "트라이소듐에틸렌다이아민다이석시네이트",
+  "eng": "Trisodium Ethylenediamine Disuccinate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "물속 금속 성분을 붙잡아 제품이 변하지 않게 하는 안정제예요. EDTA 대신 쓰이기도 해요."
+  ]
+ },
+ {
+  "name": "사카라이드아이소머레이트",
+  "eng": "Saccharide Isomerate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "식물 당에서 얻은 보습 성분이에요. 피부에 잘 붙어 오래 촉촉함을 유지한다고 소개돼요."
+  ]
+ },
+ {
+  "name": "소듐디엔에이",
+  "eng": "Sodium DNA",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "연어 등에서 얻은 DNA 성분이에요. ‘PDRN’이라고 소개되는 제품에 자주 들어가요."
+  ]
+ },
+ {
+  "name": "바이오사카라이드검-1",
+  "eng": "Biosaccharide Gum-1",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "미생물 발효로 얻은 당 성분이에요. 보습·피막 성분으로 넣어요."
+  ]
+ },
+ {
+  "name": "수크로오스라우레이트",
+  "eng": "Sucrose Laurate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "설탕과 지방산을 결합한 순한 유화·세정 성분이에요."
+  ]
+ },
+ {
+  "name": "히스티딘",
+  "eng": "Histidine",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "아미노산의 하나예요. 보습 성분으로 넣어요."
+  ]
+ },
+ {
+  "name": "리솔레시틴",
+  "eng": "Lysolecithin",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "레시틴을 변형한 유화 성분이에요. 물과 기름을 섞어 줘요."
+  ]
+ },
+ {
+  "name": "플로레틴",
+  "eng": "Phloretin",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "사과 껍질 등에 있는 성분이에요. 산화를 막는 성분으로 알려져 있어요."
+  ]
+ },
+ {
+  "name": "테트라하이드로피페린",
+  "eng": "Tetrahydropiperine",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "후추에서 얻은 성분이에요. 다른 성분이 피부에 잘 스며들도록 돕는 용도로 소개돼요."
+  ]
+ },
+ {
+  "name": "다이메틸아이소소바이드",
+  "eng": "Dimethyl Isosorbide",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "다른 성분을 잘 녹이는 용매예요. 성분이 피부에 고르게 퍼지게 도와요."
+  ]
+ },
+ {
+  "name": "올레일알코올",
+  "eng": "Oleyl Alcohol",
+  "tags": [],
+  "warn": [
+   "말라세지아 체크"
+  ],
+  "notes": [
+   "올리브 등에서 얻은 지방 알코올이에요. 에탄올과 달리 부드럽게 하는 성분이에요."
+  ]
+ },
+ {
+  "name": "하이드로제네이티드다이데센",
+  "eng": "Hydrogenated Didecene",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "가볍게 발리는 합성 오일이에요."
+  ]
+ },
+ {
+  "name": "메틸트라이메티콘",
+  "eng": "Methyl Trimethicone",
+  "tags": [
+   "실리콘"
+  ],
+  "warn": [],
+  "notes": [
+   "빨리 날아가는 가벼운 실리콘이에요. 끈적임 없이 발리게 해요."
+  ]
+ },
+ {
+  "name": "비닐다이메티콘",
+  "eng": "Vinyl Dimethicone",
+  "tags": [
+   "실리콘"
+  ],
+  "warn": [],
+  "notes": [
+   "실리콘 가루·젤을 만드는 데 쓰이는 실리콘 성분이에요."
+  ]
+ },
+ {
+  "name": "올리브오일폴리글리세릴-6에스터",
+  "eng": "Olive Oil Polyglyceryl-6 Esters",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "올리브오일에서 얻은 유화 성분이에요. 물과 기름을 섞어 줘요."
+  ]
+ },
+ {
+  "name": "소듐스테아로일락틸레이트",
+  "eng": "Sodium Stearoyl Lactylate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "순한 유화 성분이에요. 크림을 부드럽게 섞어 줘요."
+  ]
+ },
+ {
+  "name": "피브이엠/엠에이코폴리머",
+  "eng": "PVM/MA Copolymer",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "피막을 만들어 제품이 오래 붙어 있게 하는 고분자 성분이에요."
+  ]
+ },
+ {
+  "name": "하이드록시프로필사이클로덱스트린",
+  "eng": "Hydroxypropyl Cyclodextrin",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "녹말에서 얻은 고리 모양 당이에요. 다른 성분을 감싸 안정하게 만들어요."
+  ]
+ },
+ {
+  "name": "다이에톡시에틸석시네이트",
+  "eng": "Diethoxyethyl Succinate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "가볍게 발리는 용매·오일 성분이에요."
+  ]
+ },
+ {
+  "name": "녹차수",
+  "eng": "Camellia Sinensis Leaf Water",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "녹차 잎을 증류하거나 우려 얻은 물이에요. 정제수 대신 쓰이기도 해요."
+  ]
+ },
+ {
+  "name": "수크로오스다이스테아레이트",
+  "eng": "Sucrose Distearate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "설탕과 지방산을 결합한 유화 성분이에요."
+  ]
+ },
+ {
+  "name": "펜타에리스리틸테트라아이소스테아레이트",
+  "eng": "Pentaerythrityl Tetraisostearate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "끈적하고 윤기 있는 합성 오일이에요. 립 제품·크림에 쓰여요."
+  ]
+ },
+ {
+  "name": "만니톨",
+  "eng": "Mannitol",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "당 알코올 계열의 보습 성분이에요."
+  ]
+ },
+ {
+  "name": "C14-22알코올",
+  "eng": "C14-22 Alcohols",
+  "tags": [],
+  "warn": [
+   "말라세지아 체크"
+  ],
+  "notes": [
+   "크림의 질감을 잡는 지방 알코올이에요. 에탄올과는 달라요."
+  ]
+ },
+ {
+  "name": "하이드록시프로필비스라우라마이드엠이에이",
+  "eng": "Hydroxypropyl Bislauramide MEA",
+  "tags": [
+   "세라마이드"
+  ],
+  "warn": [],
+  "notes": [
+   "세라마이드와 비슷하게 만든 합성 지질 성분이에요."
+  ]
+ },
+ {
+  "name": "C12-20알킬글루코사이드",
+  "eng": "C12-20 Alkyl Glucoside",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "당에서 얻은 유화 성분이에요."
+  ]
+ },
+ {
+  "name": "아크릴레이트/암모늄메타크릴레이트코폴리머",
+  "eng": "Acrylates/Ammonium Methacrylate Copolymer",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "피막을 만들어 지속력을 높이는 고분자 성분이에요."
+  ]
+ },
+ {
+  "name": "아라키딕애씨드",
+  "eng": "Arachidic Acid",
+  "tags": [],
+  "warn": [
+   "말라세지아 체크"
+  ],
+  "notes": [
+   "크림 질감을 만드는 지방산이에요."
+  ]
+ },
+ {
+  "name": "폴리글리세릴-10올리에이트",
+  "eng": "Polyglyceryl-10 Oleate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "물과 기름을 섞어 주는 순한 유화 성분이에요."
+  ]
+ },
+ {
+  "name": "글리세릴아크릴레이트/아크릴릭애씨드코폴리머",
+  "eng": "Glyceryl Acrylate/Acrylic Acid Copolymer",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "수분을 머금는 젤 형태의 고분자 성분이에요."
+  ]
+ },
+ {
+  "name": "폴리글리세릴-10스테아레이트",
+  "eng": "Polyglyceryl-10 Stearate",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "물과 기름을 섞어 주는 순한 유화 성분이에요."
+  ]
+ },
+ {
+  "name": "알지닌/라이신폴리펩타이드",
+  "eng": "Arginine/Lysine Polypeptide",
+  "tags": [
+   "펩타이드"
+  ],
+  "warn": [],
+  "notes": [
+   "아미노산 알지닌과 라이신을 이은 펩타이드 성분이에요."
+  ]
+ },
+ {
+  "name": "무화과추출물",
+  "eng": "Ficus Carica (Fig) Fruit Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "무화과 열매에서 얻은 추출물이에요."
+  ]
+ },
+ {
+  "name": "카카오추출물",
+  "eng": "Theobroma Cacao (Cocoa) Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "카카오 열매에서 얻은 추출물이에요. 폴리페놀이 들어 있는 원료로 소개돼요."
+  ]
+ },
+ {
+  "name": "울금뿌리추출물",
+  "eng": "Curcuma Longa (Turmeric) Root Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "강황(울금) 뿌리에서 얻은 추출물이에요. 노란 색을 띨 수 있어요."
+  ]
+ },
+ {
+  "name": "아티초크잎추출물",
+  "eng": "Cynara Scolymus (Artichoke) Leaf Extract",
+  "tags": [],
+  "warn": [],
+  "notes": [
+   "아티초크 잎에서 얻은 추출물이에요."
+  ]
  }
 ]
