@@ -18,7 +18,7 @@ const ready = Promise.all([
   fetch(ROOT + 'data/alias.json').then(r => r.json()).catch(() => ({}))
 ]).then(([e, n, al]) => {
   Object.entries(al).forEach(([a, t]) => A.set(norm(a), t));
-  D = e.map(x => [x.name, x.eng, x.tags, x.warn, x.notes]);
+  D = e.map(x => [x.name, x.eng, x.tags, x.warn, x.notes, x.role || '']);
   D.forEach(x => { M.set(norm(x[0]), x); if (x[1]) M.set(norm(x[1]), x); });
   n.forEach(r => { const v = [r[0], r[1], r[2], r[3]]; N.set(norm(r[0]), v); if (r[1]) N.set(norm(r[1]), v); if (r[2]) r[2].split(/[,;]/).forEach(y => y.trim() && N.set(norm(y), v)); });
 });
@@ -29,10 +29,8 @@ const clean = r => r.replace(/[\(（\[]\s*[\d.,]+\s*(ppm|ppb|%|mg|g|ml|iu)?\s*[\
 const split = t => t.split(/(?<!\d),|,(?!\d)|[\n，]/).map(clean).filter(Boolean);
 const RULES = [[/하이알루로/, '히알루론산 계열'], [/발효/, '발효 유래'], [/(실록세인|실록산|메티콘)/, '실리콘'], [/세라마이드/, '세라마이드'], [/펩타이드/, '펩타이드'], [/(병풀|센텔라|마데카|아시아티)/, '시카'], [/파라벤/, '보존제'], [/콜라겐/, '콜라겐'], [/레티닐|레티날/, '비타민A'], [/토코페/, '비타민E'], [/아스코빅|아스코빌/, '비타민C']];
 const rb = k => RULES.filter(([re]) => re.test(k)).map(r => r[1]);
-const GEN = [[/^하이드롤라이즈드(.+)$/, m => `${m[1]}을 잘게 분해(가수분해)한 성분이에요.`], [/^(.+?)(발효여과물|발효물|발효용해물|발효추출물)$/, m => `${m[1]}을 발효해 얻은 성분이에요.`], [/^(.+)추출물$/, m => `${m[1]}에서 얻은 추출물이에요.`], [/^(.+)오일$/, m => `${m[1]}에서 얻은 오일이에요.`], [/^(.+)버터$/, m => `${m[1]}에서 얻은 고체 버터예요.`], [/^(.+)왁스$/, m => `${m[1]}에서 얻은 왁스예요.`], [/^(.+(잎|꽃|열매|나무|껍질|뿌리))수$/, m => `${m[1]}에서 얻은 물이에요.`], [/^(.+)(분말|가루)$/, m => `${m[1]}을 곱게 간 가루예요.`]];
-const gen = k => { for (const [re, f] of GEN) { const m = k.match(re); if (m) return f(m).replace(/([가-힣])을 /, (a, c) => c + ((c.charCodeAt(0) - 44032) % 28 ? '을 ' : '를 ')); } return ''; };
 const resolve = r => { const k = norm(r); const a = A.get(k); return a ? norm(a) : k; };
-const analyze = t => split(t).map(raw => { const k = resolve(raw); const n = N.get(k); const e = M.get(k) || (n && M.get(norm(n[0]))); return { raw, e, n, r: !e && n ? rb(n[0]) : null, g: !e && n ? gen(n[0]) : '' }; });
+const analyze = t => split(t).map(raw => { const k = resolve(raw); const n = N.get(k); const e = M.get(k) || (n && M.get(norm(n[0]))); return { raw, e, n, r: !e && n ? rb(n[0]) : null }; });
 const T = x => x.e ? x.e[2] : x.r || [];
 const W = x => x.e ? x.e[3] : [];
 const nm = x => x.n ? x.n[0] : x.e ? x.e[0] : x.raw;
@@ -53,16 +51,38 @@ const CLS = [['수분', /(^정제수$|수$|워터|수액)/], ['보습', /(글리
 const cls = x => { const n = nm(x), t = [...T(x), ...W(x)]; const o = CLS.filter(([, re]) => re.test(n)).map(c => c[0]); if (t.includes('기능성 원료') && !o.includes('활성')) o.push('활성'); if (t.includes('향료·알레르기 유발')) o.push('향'); return o; };
 const ROLE = { 수분: '보습·기제', 보습: '보습·기제', 유분: '유분·실리콘', 활성: '기능·활성', 향: '향' };
 
-const track = a => { try { const items = a.filter(x => !x.e).map(x => x.n ? { name: x.n[0], kind: x.g ? 'auto' : 'none' } : { name: x.raw, kind: 'unknown' }); fetch(ROOT + 'api/miss', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items }) }).catch(() => {}); } catch (e) {} };
+const track = a => { try { const items = a.filter(x => !x.e).map(x => x.n ? { name: x.n[0], kind: 'none' } : { name: x.raw, kind: 'unknown' }); fetch(ROOT + 'api/miss', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items }) }).catch(() => {}); } catch (e) {} };
 
 /* ---------- 공통 조각 ---------- */
 const badge = (t, warn) => `<span class="inline-block px-gutter-sm py-gutter-xs border rounded-sm font-label text-label-sm ${warn ? 'border-light-error text-light-error bg-light-surface-container-lowest' : 'border-light-outline-variant text-light-on-surface bg-light-surface-container-low'}">${esc(t)}</span>`;
 const badges = x => [...T(x).map(t => badge(t)), ...W(x).map(t => badge(t, 1))].join(' ');
-const easyText = x => x.e ? x.e[4].map(esc).join(' ') : x.g ? `${esc(x.g)} <span class="text-light-outline">· 기본 설명</span>` : x.n ? '<span class="text-light-outline">쉬운 설명 준비 중이에요. 눌러서 식약처 정보를 볼 수 있어요.</span>' : '<span class="text-light-error">식약처 목록에 없는 표기예요. 오타나 다른 이름일 수 있어요.</span>';
-const detail = x => `<div class="flex flex-col gap-gutter-sm">${x.n ? `<p class="font-body text-body-md text-light-on-surface-variant"><b class="text-light-on-surface">식약처 정보</b> · 표준명 ${esc(x.n[0])}${x.n[1] ? ' · ' + esc(x.n[1]) : ''}</p><p class="mfdef font-body text-body-md text-light-on-surface-variant" data-k="${esc(x.n[0])}">정의 불러오는 중…</p>` : ''}
-<form class="rep flex flex-col sm:flex-row gap-gutter-sm" data-n="${esc(nm(x))}"><input maxlength="300" aria-label="정보 오류 신고 내용" placeholder="틀린 정보가 있으면 알려 주세요" class="flex-1 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary"><button class="px-gutter-md py-gutter-sm border border-light-outline-variant rounded-sm font-label text-label-sm hover:border-light-primary">오류 신고</button></form></div>`;
+const roleTag = r => r ? `<span class="inline-block mr-gutter-xs mb-1 px-1.5 py-0.5 bg-light-surface-container-low border border-light-outline-variant rounded-sm font-label text-label-sm text-light-on-surface">${esc(r)}</span>` : '';
+const easyText = x => x.e ? roleTag(x.e[5]) + x.e[4].map(esc).join(' ') : x.n ? '<span class="text-light-outline">쉬운 설명 준비 중이에요. 눌러서 식약처 정보를 볼 수 있어요.</span>' : '<span class="text-light-error">식약처 목록에 없는 표기예요. 오타나 다른 이름일 수 있어요.</span>';
+const detail = x => `<div class="flex flex-col gap-gutter-sm">${x.n ? `<p class="font-body text-body-md text-light-on-surface-variant"><b class="text-light-on-surface">식약처 정보</b> · 표준명 ${esc(x.n[0])}${x.n[1] ? ' · ' + esc(x.n[1]) : ''}</p><p class="mfdef font-body text-body-md text-light-on-surface-variant" data-k="${esc(x.n[0])}">정의 불러오는 중…</p>` : ''}</div>`;
 const fillDefs = root => { const els = root.querySelectorAll('.mfdef:not([data-done])'); if (!els.length) return; loadDef().then(D2 => els.forEach(m => { m.dataset.done = 1; const d = D2[m.dataset.k] || ''; const ok = d && !/다음의 구조를 갖는|구조식/.test(d); m.textContent = ok ? '정의: ' + d.replace(/^이 원료는\s*/, '') : '식약처 정의가 따로 없어요.'; })); };
-document.addEventListener('submit', e => { const f = e.target; if (!f.classList.contains('rep')) return; e.preventDefault(); const msg = f.querySelector('input').value.trim(); if (!msg) return; fetch(ROOT + 'api/report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: f.dataset.n, msg }) }).then(r => { f.outerHTML = `<p class="font-body text-body-md text-light-on-surface-variant">${r.ok ? '고마워요. 확인 후 고칠게요.' : '지금은 신고를 받을 수 없어요. 문의 페이지로 알려 주세요.'}</p>`; }).catch(() => {}); });
+/* 오류 신고: 사이트 전체에 버튼 하나 (화면 오른쪽 아래) */
+(() => {
+  const b = document.createElement('div');
+  b.innerHTML = `<button id="repBtn" type="button" class="fixed right-4 bottom-4 z-40 inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-primary rounded-sm font-label text-label-sm text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">flag</span>오류 신고</button>
+<dialog id="repDlg" class="w-[min(92vw,420px)] p-0 border border-light-primary rounded-sm bg-light-surface-container-lowest backdrop:bg-black/30"><form method="dialog" id="repForm" class="p-gutter-lg flex flex-col gap-gutter-md">
+<div class="flex items-center justify-between"><span class="font-headline text-headline-md">오류 신고</span><button value="x" aria-label="닫기" class="material-symbols-outlined text-[20px]">close</button></div>
+<p class="font-body text-body-md text-light-on-surface-variant break-keep">틀린 설명, 잘못 인식된 성분, 화면 오류를 알려 주세요. 지금 보고 있는 페이지 주소가 함께 전달돼요.</p>
+<label class="flex flex-col gap-1 font-label text-label-sm">성분 이름 (선택)<input id="repName" maxlength="80" class="h-10 border border-light-outline-variant rounded-sm px-gutter-sm font-body text-body-md"></label>
+<label class="flex flex-col gap-1 font-label text-label-sm">내용<textarea id="repMsg" required maxlength="300" rows="4" class="border border-light-outline-variant rounded-sm p-gutter-sm font-body text-body-md"></textarea></label>
+<p id="repSt" class="font-body text-label-sm text-light-on-surface-variant" role="status"></p>
+<button id="repGo" value="go" class="h-11 bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg hover:bg-light-secondary">보내기</button></form></dialog>`;
+  document.body.append(...b.children);
+  const dlg = $('repDlg');
+  $('repBtn').onclick = () => { $('repSt').textContent = ''; dlg.showModal(); };
+  $('repForm').addEventListener('submit', e => {
+    if (e.submitter && e.submitter.value !== 'go') return;
+    e.preventDefault(); const msg = $('repMsg').value.trim(); if (!msg) return;
+    $('repSt').textContent = '보내는 중…';
+    fetch(ROOT + 'api/report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: $('repName').value.trim() || location.pathname, msg: msg + ' [' + location.pathname + location.search + ']' }) })
+      .then(r => { $('repSt').textContent = r.ok ? '고마워요. 확인 후 고칠게요.' : '지금은 신고를 받을 수 없어요. 문의 페이지로 알려 주세요.'; if (r.ok) { $('repMsg').value = ''; $('repName').value = ''; setTimeout(() => dlg.close(), 1200); } })
+      .catch(() => { $('repSt').textContent = '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.'; });
+  });
+})();
 
 /* ---------- 사진으로 전성분 읽기 ---------- */
 let TES = null;
@@ -199,11 +219,11 @@ const initDict = () => {
     const s = norm(q.value), sort = $('dsort').value;
     let L = D.filter(e => (cat === '전체' || e[2].includes(cat)) && (!s || norm(e[0]).includes(s) || norm(e[1]).includes(s)));
     L.sort((x, y) => sort === 'en' ? String(x[1]).localeCompare(String(y[1])) : sort === 'rev' ? y[0].localeCompare(x[0], 'ko') : x[0].localeCompare(y[0], 'ko'));
-    let html = L.slice(0, 300).map(e => row(e[0], e[1], e[2], e[3], e[4].map(esc).join(' '))).join('');
+    let html = L.slice(0, 300).map(e => row(e[0], e[1], e[2], e[3], roleTag(e[5]) + e[4].map(esc).join(' '))).join('');
     if (s && cat === '전체') {
       const seen = new Set(L.map(e => e[0])), more = [];
       for (const v of new Set(N.values())) { if (more.length >= 40) break; if (!seen.has(v[0]) && (norm(v[0]).includes(s) || norm(v[1]).includes(s))) more.push(v); }
-      html += more.map(v => { const g = gen(v[0]); return row(v[0], v[1], rb(v[0]), [], g ? esc(g) + ' <span class="text-light-outline">· 기본 설명</span>' : '<span class="text-light-outline">쉬운 설명 준비 중이에요.</span>', `<p class="mfdef mt-gutter-xs" data-k="${esc(v[0])}"></p>`); }).join('');
+      html += more.map(v => { return row(v[0], v[1], rb(v[0]), [], '<span class="text-light-outline">쉬운 설명 준비 중이에요.</span>', `<p class="mfdef mt-gutter-xs" data-k="${esc(v[0])}"></p>`); }).join('');
     }
     $('drows').innerHTML = html || '<tr><td class="p-gutter-md font-body text-body-md text-light-on-surface-variant" colspan="3">찾는 성분이 없어요. 철자를 바꿔 보거나 영문명으로 찾아보세요.</td></tr>';
     $('dcount').textContent = L.length + ' / ' + D.length + ' 쉬운 설명';
