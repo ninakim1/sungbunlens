@@ -40,8 +40,9 @@ const key = x => norm(x.n ? x.n[0] : x.raw);
 /* 제품 종류 자동 판단: 자외선 차단 성분 → 선크림 / 앞 5개 안에 세정 성분 → 세정 제품 / 그 외 기초 */
 const isSil = x => /실리콘/.test((x.e && x.e[5]) || '') || T(x).includes('실리콘');
 const isWash = x => /세정/.test((x.e && x.e[5]) || '');
-const kindOf = a => a.some(x => T(x).includes('유기자차') || T(x).includes('무기자차')) ? 'sun' : a.slice(0, 5).some(isWash) ? 'wash' : 'care';
-const KIND = { sun: '선크림', wash: '세정 제품', care: '기초 제품' };
+const isPig = x => /^색소/.test((x.e && x.e[5]) || '') || /산화철|^씨아이\d|^CI ?\d/.test(nm(x));
+const kindOf = a => a.filter(isPig).length >= 2 ? 'base' : a.some(x => T(x).includes('유기자차') || T(x).includes('무기자차')) ? 'sun' : a.slice(0, 5).some(isWash) ? 'wash' : 'care';
+const KIND = { base: '베이스 메이크업', sun: '선크림', wash: '세정 제품', care: '기초 제품' };
 const summary = (a, kind = kindOf(a)) => {
   const has = k => a.some(x => T(x).includes(k)), w = k => a.filter(x => W(x).includes(k)).length, n = f => (c => c ? c + '개' : '없음')(a.filter(f).length);
   const sun = has('무기자차') && has('유기자차') ? '혼합자차' : has('무기자차') ? '무기자차' : has('유기자차') ? '유기자차' : '없음';
@@ -54,7 +55,7 @@ const summary = (a, kind = kindOf(a)) => {
     wash: ['세정 성분', n(isWash)], acid: ['각질 케어 성분', acids.join('·') || '없음'], fn: ['기능성 원료', fn.join('·') || '없음'],
     frag: ['향료·알레르기 유발', cnt('향료·알레르기 유발')], eth: ['에탄올(알코올)', w('에탄올(알코올)') ? '있음' : '없음'],
     fer: ['발효 유래 성분', n(x => T(x).includes('발효 유래'))], mal: ['말라세지아 체크', cnt('말라세지아 체크')], desc: ['설명이 있는 성분', a.filter(x => x.e).length + ' / ' + a.length] };
-  const SET = { sun: ['sun', 'org', 'inorg', 'fn', 'frag', 'eth', 'mal', 'desc'], wash: ['wash', 'acid', 'frag', 'eth', 'mal', 'desc'], care: ['acid', 'fn', 'frag', 'eth', 'fer', 'mal', 'desc'] };
+  const SET = { base: ['sun', 'fn', 'frag', 'eth', 'mal', 'desc'], sun: ['sun', 'org', 'inorg', 'fn', 'frag', 'eth', 'mal', 'desc'], wash: ['wash', 'acid', 'frag', 'eth', 'mal', 'desc'], care: ['acid', 'fn', 'frag', 'eth', 'fer', 'mal', 'desc'] };
   return SET[kind].map(k => I[k]);
 };
 
@@ -178,7 +179,7 @@ const initCheck = () => {
   $('goA').onclick = () => ready.then(() => {
     const a = analyze(ta.value); if (!a.length) { $('ocrA').textContent = '전성분을 먼저 붙여넣어 주세요.'; return; }
     track(a); rows = a.map((x, i) => Object.assign(x, { i, c: cls(x) })); role = '전체';
-    $('cntA').textContent = KIND[kindOf(a)] + ' 기준 · ' + a.length + ' INGREDIENTS';
+    $('cntA').textContent = a.length + ' INGREDIENTS';
     $('sumA').innerHTML = summary(a).map(([k, v]) => `<div class="flex flex-col gap-gutter-xs"><dt class="font-label text-label-sm text-light-on-surface-variant">${k}</dt><dd class="font-title text-title-md ${v === '없음' ? 'text-light-on-surface-variant' : 'text-light-on-surface'} break-keep">${esc(v)}</dd></div>`).join('');
     $('outA').classList.remove('hidden'); tabs(); draw();
     $('outA').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
@@ -195,17 +196,14 @@ const initCompare = () => {
     track(a.concat(b));
     const ka = new Set(a.map(key)), kb = new Set(b.map(key));
     const kA = kindOf(a), kB = kindOf(b), kind = kA === kB ? kA : 'care';
-    const KS = { sun: ['유기자차', '무기자차', '보습', '유분', '향'], wash: ['세정', '보습', '유분', '향'], care: ['보습', '유분', '실리콘', '각질 케어', '기능성', '향'] };
-    const IN = { 유기자차: x => T(x).includes('유기자차'), 무기자차: x => T(x).includes('무기자차'), 세정: isWash, 실리콘: isSil, '각질 케어': x => ['AHA', 'BHA', 'PHA', 'LHA'].some(t => T(x).includes(t)), 기능성: x => T(x).includes('기능성 원료'),
-      보습: x => cls(x).includes('보습'), 유분: x => cls(x).includes('유분') && !(kind === 'care' && isSil(x)), 향: x => cls(x).includes('향') };
+    const KS = { base: ['자외선 차단', '보습', '유분', '실리콘', '색소', '향'], sun: ['유기자차', '무기자차', '보습', '유분', '향'], wash: ['세정', '보습', '유분', '향'], care: ['보습', '유분', '실리콘', '각질 케어', '기능성', '향'] };
+    const IN = { '자외선 차단': x => T(x).includes('유기자차') || T(x).includes('무기자차'), 색소: isPig, 유기자차: x => T(x).includes('유기자차'), 무기자차: x => T(x).includes('무기자차'), 세정: isWash, 실리콘: isSil, '각질 케어': x => ['AHA', 'BHA', 'PHA', 'LHA'].some(t => T(x).includes(t)), 기능성: x => T(x).includes('기능성 원료'),
+      보습: x => cls(x).includes('보습'), 유분: x => cls(x).includes('유분') && !((kind === 'care' || kind === 'base') && isSil(x)), 향: x => cls(x).includes('향') };
     const ks = KS[kind];
-    $('kindC').textContent = kA === kB ? KIND[kind] + '으로 보고 비교했어요.' : '두 제품 종류가 달라(' + KIND[kA] + ' · ' + KIND[kB] + ') 기초 제품 항목으로 비교했어요.';
     const P = arr => Object.fromEntries(ks.map(k => [k, arr.map((x, i) => [x, i + 1]).filter(([x]) => IN[k](x))]));
     const pa = P(a), pb = P(b), mx = Math.max(1, ...ks.map(k => Math.max(pa[k].length, pb[k].length)));
     const pos = xs => xs.map(([x]) => esc(nm(x))).join(', ') || '없음';
-    const dif = ks.filter(k => pa[k].length !== pb[k].length).map(k => `${k} 관련 성분은 ${pa[k].length > pb[k].length ? 'A' : 'B'}에 ${Math.abs(pa[k].length - pb[k].length)}개 더 있어요`);
-    $('conC').textContent = dif.length ? dif.slice(0, 2).join(', ') + '.' : '분류별 성분 개수는 같아요.';
-    const LBL = { 보습: '수분을 붙잡는 성분', 유분: kind === 'care' ? '오일·버터·왁스' : '오일·버터·실리콘 등', 실리콘: '매끄러운 사용감', '각질 케어': 'AHA·BHA·PHA·LHA', 기능성: '식약처 고시 기능성 원료', 향: '향료·알레르기 유발 향 성분', 유기자차: '자외선을 흡수하는 성분', 무기자차: '자외선을 막는 광물 성분', 세정: '씻어 내는 성분' };
+    const LBL = { 보습: '수분을 붙잡는 성분', '자외선 차단': '유기자차·무기자차 성분', 색소: '피부톤 색을 내는 성분', 유분: kind === 'care' || kind === 'base' ? '오일·버터·왁스' : '오일·버터·실리콘 등', 실리콘: '매끄러운 사용감', '각질 케어': 'AHA·BHA·PHA·LHA', 기능성: '식약처 고시 기능성 원료', 향: '향료·알레르기 유발 향 성분', 유기자차: '자외선을 흡수하는 성분', 무기자차: '자외선을 막는 광물 성분', 세정: '씻어 내는 성분' };
     $('barsC').innerHTML = ks.map(k => { const kb2 = new Set(pb[k].map(([x]) => key(x))), ka2 = new Set(pa[k].map(([x]) => key(x)));
       return `<details class="group border-b border-light-outline-variant"><summary class="grid grid-cols-[1fr_auto_1fr] items-center gap-gutter-md py-gutter-md cursor-pointer list-none">
 <div class="flex items-center justify-end gap-gutter-sm"><span class="font-mono text-mono-sm tabular-nums">${pa[k].length}개</span><div class="w-full max-w-[220px] h-2 bg-light-surface-container flex justify-end"><div class="h-2 bg-light-primary" style="width:${pa[k].length / mx * 100}%"></div></div></div>
