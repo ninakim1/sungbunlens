@@ -59,7 +59,8 @@ const badges = x => [...T(x).map(t => badge(t)), ...W(x).map(t => badge(t, 1))].
 /* 역할 한 줄: 태그(배지)와 겹치는 말은 빼고 글자로만 표시 (예: 태그 '유기자차' + 역할 '자외선 차단제(유기자차)' → '자외선 차단제') */
 const roleText = (r, shown = []) => {
   if (!r) return '';
-  const S = new Set(shown.map(norm));
+  const KEEP = /^(유기자차|무기자차|AHA|BHA|PHA|LHA)$/; // 성분렌즈 핵심 구분은 역할에서도 절대 빼지 않음
+  const S = new Set(shown.filter(t => !KEEP.test(t)).map(norm));
   const out = r.split('·').map(p => p.trim().replace(/\(([^)]*)\)/, (m, inner) => inner.split('/').every(z => S.has(norm(z))) ? '' : m).trim()).filter(p => p && !S.has(norm(p)));
   return out.length ? `<b class="font-label text-label-lg text-light-on-surface">${esc(out.join(' · '))}</b> · ` : '';
 };
