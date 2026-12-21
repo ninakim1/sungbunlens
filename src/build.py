@@ -16,6 +16,7 @@ def head(title, desc, root):
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{E(title)}</title>{NOINDEX}
 <meta name="description" content="{E(desc)}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
@@ -106,7 +107,7 @@ check = f'''<section class="border-b border-light-outline-variant bg-light-surfa
 {ph('INGREDIENT ANALYZER','전성분 분석','제품의 전성분 표기를 그대로 붙여넣으면, 성분마다 어떤 역할로 들어갔는지와 확인할 점을 쉬운 말로 정리해 드려요.')}
 {HOW.format(''.join(f'<li>{x}</li>' for x in ['<b>전성분 복사:</b> 쇼핑몰 상세페이지나 제품 뒷면의 전성분을 그대로 복사해요. 함량 표기(예: 30,000ppm)가 붙어 있어도 괜찮아요.','<b>사진으로 넣기:</b> 전성분 사진을 붙여넣거나 불러오면 글자를 읽어 입력칸에 채워 드려요. 틀린 글자는 고친 뒤 눌러 주세요.','<b>성분 해석하기:</b> 자외선 차단 방식, 각질 케어 성분, 기능성 원료, 향료·에탄올·말라세지아 체크가 한 번에 나와요.','<b>성분 눌러 보기:</b> 표의 성분을 누르면 식약처 공개 정보가 보이고, 틀린 정보는 그 자리에서 신고할 수 있어요.']))}
 <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
-<div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm"><label for="inA" class="font-label text-label-lg">전성분 텍스트 입력</label><span id="ocrA" role="status" class="font-mono text-mono-sm text-light-on-surface-variant">쉼표(,) 구분 · 사진 인식 지원</span></div>
+<div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm"><label for="inA" class="font-label text-label-lg">전성분 텍스트 입력</label><span id="ocrA" role="status" class="font-body text-label-sm text-light-on-surface-variant">쉼표(,) 구분 · 사진 인식 지원</span></div>
 <div class="flex flex-col sm:flex-row gap-gutter-md items-stretch"><textarea id="inA" rows="5" class="{TA}" placeholder="전성분을 쉼표로 구분해 붙여넣거나 사진을 불러오세요..."></textarea>{imgbox('A','inA')}</div>
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md"><div class="flex flex-wrap items-center gap-gutter-sm"><span class="font-label text-label-sm text-light-on-surface-variant">예시 불러오기:</span><button type="button" data-sample="serum" class="{SBTN}">장벽 세럼 예시</button><button type="button" data-sample="sun" class="{SBTN}">선크림 예시</button></div>
 <button id="goA" type="button" class="w-full sm:w-auto {BTN}">성분 해석하기 {ARROW}</button></div></div>
@@ -126,7 +127,7 @@ page('check.html', '전성분 분석 · 성분렌즈', '전성분을 붙여넣�
 # ---------------- 비교 ----------------
 def cbox(s, lab, col):
     return f'''<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
-<div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm"><label for="c{s}" class="font-label text-label-lg {col}">제품 {s} 전성분</label><span id="ocrC{s}" role="status" class="font-mono text-mono-sm text-light-on-surface-variant">PRODUCT {s}</span></div>
+<div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm"><label for="c{s}" class="font-label text-label-lg {col}">제품 {s} 전성분</label><span id="ocrC{s}" role="status" class="font-body text-label-sm text-light-on-surface-variant">제품 {s}</span></div>
 <div class="flex flex-col sm:flex-row gap-gutter-md items-stretch"><textarea id="c{s}" rows="5" class="{TA}" placeholder="{s}의 전성분"></textarea>{imgbox('C'+s,'c'+s)}</div></div>'''
 compare = f'''<section class="border-b border-light-outline-variant bg-light-surface"><div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-lg md:gap-gutter-xl">
 {ph('INGREDIENT COMPARISON','비교하기','비교할 두 화장품의 전성분을 A, B 칸에 각각 붙여넣고 비교하기를 누르면 분류별 성분 개수와 전성분별 쉬운 설명을 나란히 보여 드려요.')}
