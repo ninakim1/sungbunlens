@@ -56,8 +56,14 @@ const track = a => { try { const items = a.filter(x => !x.e).map(x => x.n ? { na
 /* ---------- 공통 조각 ---------- */
 const badge = (t, warn) => `<span class="inline-block px-gutter-sm py-gutter-xs border rounded-sm font-label text-label-sm ${warn ? 'border-light-error text-light-error bg-light-surface-container-lowest' : 'border-light-outline-variant text-light-on-surface bg-light-surface-container-low'}">${esc(t)}</span>`;
 const badges = x => [...T(x).map(t => badge(t)), ...W(x).map(t => badge(t, 1))].join(' ');
-const roleTag = r => r ? `<span class="inline-block mr-gutter-xs mb-1 px-1.5 py-0.5 bg-light-surface-container-low border border-light-outline-variant rounded-sm font-label text-label-sm text-light-on-surface">${esc(r)}</span>` : '';
-const easyText = x => x.e ? roleTag(x.e[5]) + x.e[4].map(esc).join(' ') : x.n ? '<span class="text-light-outline">쉬운 설명 준비 중이에요. 눌러서 식약처 정보를 볼 수 있어요.</span>' : '<span class="text-light-error">식약처 목록에 없는 표기예요. 오타나 다른 이름일 수 있어요.</span>';
+/* 역할 한 줄: 태그(배지)와 겹치는 말은 빼고 글자로만 표시 (예: 태그 '유기자차' + 역할 '자외선 차단제(유기자차)' → '자외선 차단제') */
+const roleText = (r, shown = []) => {
+  if (!r) return '';
+  const S = new Set(shown.map(norm));
+  const out = r.split('·').map(p => p.trim().replace(/\(([^)]*)\)/, (m, inner) => inner.split('/').every(z => S.has(norm(z))) ? '' : m).trim()).filter(p => p && !S.has(norm(p)));
+  return out.length ? `<b class="font-label text-label-lg text-light-on-surface">${esc(out.join(' · '))}</b> · ` : '';
+};
+const easyText = x => x.e ? roleText(x.e[5], [...T(x), ...W(x)]) + x.e[4].map(esc).join(' ') : x.n ? '<span class="text-light-outline">쉬운 설명 준비 중이에요. 눌러서 식약처 정보를 볼 수 있어요.</span>' : '<span class="text-light-error">식약처 목록에 없는 표기예요. 오타나 다른 이름일 수 있어요.</span>';
 const detail = x => `<div class="flex flex-col gap-gutter-sm">${x.n ? `<p class="font-body text-body-md text-light-on-surface-variant"><b class="text-light-on-surface">식약처 정보</b> · 표준명 ${esc(x.n[0])}${x.n[1] ? ' · ' + esc(x.n[1]) : ''}</p><p class="mfdef font-body text-body-md text-light-on-surface-variant" data-k="${esc(x.n[0])}">정의 불러오는 중…</p>` : ''}</div>`;
 const fillDefs = root => { const els = root.querySelectorAll('.mfdef:not([data-done])'); if (!els.length) return; loadDef().then(D2 => els.forEach(m => { m.dataset.done = 1; const d = D2[m.dataset.k] || ''; const ok = d && !/다음의 구조를 갖는|구조식/.test(d); m.textContent = ok ? '정의: ' + d.replace(/^이 원료는\s*/, '') : '식약처 정의가 따로 없어요.'; })); };
 /* 오류 신고: 사이트 전체에 버튼 하나 (화면 오른쪽 아래) */
@@ -219,7 +225,7 @@ const initDict = () => {
     const s = norm(q.value), sort = $('dsort').value;
     let L = D.filter(e => (cat === '전체' || e[2].includes(cat)) && (!s || norm(e[0]).includes(s) || norm(e[1]).includes(s)));
     L.sort((x, y) => sort === 'en' ? String(x[1]).localeCompare(String(y[1])) : sort === 'rev' ? y[0].localeCompare(x[0], 'ko') : x[0].localeCompare(y[0], 'ko'));
-    let html = L.slice(0, 300).map(e => row(e[0], e[1], e[2], e[3], roleTag(e[5]) + e[4].map(esc).join(' '))).join('');
+    let html = L.slice(0, 300).map(e => row(e[0], e[1], e[2], e[3], roleText(e[5], [...e[2], ...e[3]]) + e[4].map(esc).join(' '))).join('');
     if (s && cat === '전체') {
       const seen = new Set(L.map(e => e[0])), more = [];
       for (const v of new Set(N.values())) { if (more.length >= 40) break; if (!seen.has(v[0]) && (norm(v[0]).includes(s) || norm(v[1]).includes(s))) more.push(v); }
