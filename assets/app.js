@@ -54,7 +54,7 @@ const ROLE = { 수분: '보습·기제', 보습: '보습·기제', 유분: '유�
 const track = a => { try { const items = a.filter(x => !x.e).map(x => x.n ? { name: x.n[0], kind: 'none' } : { name: x.raw, kind: 'unknown' }); fetch(ROOT + 'api/miss', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items }) }).catch(() => {}); } catch (e) {} };
 
 /* ---------- 공통 조각 ---------- */
-const badge = (t, warn) => `<span class="inline-block px-gutter-sm py-gutter-xs border rounded-sm font-label text-label-sm ${warn ? 'border-light-error text-light-error bg-light-surface-container-lowest' : 'border-light-outline-variant text-light-on-surface bg-light-surface-container-low'}">${esc(t)}</span>`;
+const badge = (t, warn) => `<span class="inline-flex items-center h-6 px-gutter-sm border rounded-sm font-label text-[12px] leading-none whitespace-nowrap ${warn ? 'border-light-error text-light-error bg-light-surface-container-lowest' : 'border-light-outline-variant text-light-on-surface bg-light-surface-container-low'}">${esc(t)}</span>`;
 const badges = x => [...T(x).map(t => badge(t)), ...W(x).map(t => badge(t, 1))].join(' ');
 /* 역할 한 줄: 태그(배지)와 겹치는 말은 빼고 글자로만 표시 (예: 태그 '유기자차' + 역할 '자외선 차단제(유기자차)' → '자외선 차단제') */
 const roleText = (r, shown = []) => {
