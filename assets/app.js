@@ -102,7 +102,7 @@ const ocr = async (file, ta, st) => {
   try {
     const [T5, img] = await Promise.all([loadTes(), prep(file), ready]);
     const r = await T5.recognize(img, 'kor', { logger: m => { if (m.status === 'recognizing text') st.textContent = '사진 인식 중… ' + Math.round(m.progress * 100) + '%'; } });
-    const t = tidy(r.data.text || '').replace(/\s*[\(\[](?=[^가-힣]*\d)[\d\s,.A-Za-z%|\[\]]*[\)\]]?/g, '');
+    const t = tidy(r.data.text || '').replace(/\s*[\(\[](?=[^가-힣]*\d)(?:[\d.A-Za-z%|\[\] ]|,(?=\d))*[\)\]]?/g, '');
     if (!t) { st.textContent = '글자를 찾지 못했어요. 전성분 부분만 밝게 찍어 주세요.'; return; }
     const f = fix(t.split(/(?<!\d),|,(?!\d)/).map(x => x.trim()).filter(Boolean));
     ta.value = f.text; ta.focus();
