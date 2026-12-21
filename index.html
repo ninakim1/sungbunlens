@@ -26,7 +26,7 @@ button.p{background:var(--tea);color:#fff;border-color:var(--tea);font-weight:70
 <style>.cap{font-size:13px;color:var(--mut);margin-top:4px}.gimg{margin:18px 0}.gimg div{background:var(--card);border:1px dashed var(--line);border-radius:14px;aspect-ratio:16/9;display:grid;place-items:center;color:var(--mut);font-size:14px}.gimg figcaption{font-size:13px;color:var(--mut);margin-top:6px}
 .gwarn{background:var(--warbg);border-left:5px solid var(--war);border-radius:4px 12px 12px 4px;padding:14px 18px;margin:22px 0}.gwarn span{display:block;font-size:12px;font-weight:800;color:var(--war)}.gwarn b{display:block;margin:2px 0 4px}.gwarn p{margin:0}
 .gsum{background:var(--teabg);border-radius:12px;padding:14px 18px;margin:22px 0}.gtoc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.gtoc button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
-.grefs{border-top:1px solid var(--line);margin-top:32px;padding-top:12px;font-size:14px}.grefs summary{cursor:pointer;font-weight:600}.grefs ol{color:var(--mut)}sup{color:var(--tea);font-size:11px}.gdraft{display:inline-block;background:var(--warbg);color:var(--war);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}</style></head>
+.grefs{border-top:1px solid var(--line);margin-top:32px;padding-top:12px;font-size:14px}.grefs summary{cursor:pointer;font-weight:600}.grefs ol{color:var(--mut)}sup{color:var(--tea);font-size:11px}.gdraft{display:inline-block;background:var(--warbg);color:var(--war);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}</style><style>.ccon{background:var(--teabg);border-radius:12px;padding:14px 18px;font-weight:600;margin:16px 0}.cbars{display:grid;gap:10px;margin:10px 0}.cbar{display:grid;grid-template-columns:3em 1fr 1fr;gap:8px;align-items:center;font-size:14px}.cb{position:relative;height:26px;background:var(--card);border-radius:6px;overflow:hidden}.cb em{position:absolute;left:8px;top:3px;font-style:normal;font-size:13px}.ca{height:100%;background:color-mix(in srgb,var(--tea) 45%,transparent)}.cbb{height:100%;background:color-mix(in srgb,var(--war) 40%,transparent)}h3 small{font-weight:400;font-size:12px;color:var(--mut);margin-left:6px}.chow{font-size:14px;color:var(--mut);margin:6px 0 18px}.chow summary{cursor:pointer;color:var(--tea)}tr.diff td{font-weight:600}.cchips{display:flex;flex-wrap:wrap;gap:6px}.cchip{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px}.cchip i{font-style:normal;color:var(--tea);font-size:12px}</style></head>
 <body>
 
 <style>
@@ -212,13 +212,23 @@ const SB='정제수, 에칠헥실메톡시신나메이트, 에탄올, 부틸메�
 $('goA').onclick=()=>{const a=analyze($('inA').value);if(!a.length){$('outA').innerHTML='<p>전성분을 먼저 붙여넣어 주세요.</p>';return}
  $('outA').innerHTML=`<div class="sum">${summary(a).map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div><h3>전성분 ${a.length}개 · 눌러서 설명 보기</h3><div class="list">${a.map(item).join('')}</div>`};
 $('sampA').onclick=()=>{$('inA').value=SA;$('goA').click()};$('clrA').onclick=()=>{$('inA').value='';$('outA').innerHTML=''};
+const CLS=[['수분',/(^정제수$|수$|워터|수액)/],['보습',/(글리세린|글라이콜|다이올|하이알루로|베타인|판테놀|솔비톨|트레할|우레아|피씨에이|폴리글루타|자일리|알란토인|세라마이드|꿀|락테이트|이노시톨|에리스리톨|글루코오스|프룩토|수크로|베타-글루칸|엑토인|아미노산|세린|글라이신|알지닌)/],['유분',/(오일|버터|왁스|스쿠알|트라이글리세라이드|팔미테이트|미리스테이트|카보네이트|벤조에이트|헥사노에이트|헵타노에이트|헥사데칸|도데케인|도데칸|폴리데센|아이소부텐|폴리부텐|페트롤라|세틸알코올|스테아릴알코올|세테아릴알코올|베헤닐알코올|아라키딜알코올|실록세인|실록산|메티콘|세레신|라놀린|트라이에틸헥사노인|말레이트|도데칸올)/],['활성',/(펩타이드|레티|아스코|나이아신|아데노신|살리실|글라이콜릭|락틱애씨드|만델릭|글루코노락톤|락토바이오닉|병풀|마데카|아시아티|알부틴|트라넥사믹|토코페|바쿠치올|유비퀴논|레스베라|페룰릭|글루타티온)/]];
+const cls=x=>{const nm=x.n?x.n[0]:x.e?x.e[0]:x.raw;const t=x.e?[...x.e[2],...x.e[3]]:T(x);const out=CLS.filter(([,re])=>re.test(nm)).map(c=>c[0]);if(t.includes('기능성 원료')&&!out.includes('활성'))out.push('활성');if(t.includes('향료·알레르기 유발'))out.push('향');return out};
+const prof=a=>{const n=a.length,s={수분:0,보습:0,유분:0,활성:0,향:0};let tot=0;a.forEach((x,i)=>{const w=n-i;tot+=w;cls(x).forEach(c=>s[c]+=w)});Object.keys(s).forEach(k=>s[k]=tot?Math.round(s[k]/tot*100):0);return s};
+const chips=xs=>xs.length?xs.map(x=>`<span class="cchip">${esc(x.n?x.n[0]:x.e?x.e[0]:x.raw)}${(x.e?x.e[2]:T(x)).slice(0,2).map(t=>` <i>${esc(t)}</i>`).join('')}</span>`).join(''):'<p>없음</p>';
 $('goC').onclick=()=>{const a=analyze($('cA').value),b=analyze($('cB').value);if(!a.length||!b.length){$('outC').innerHTML='<p>두 제품의 전성분을 모두 넣어 주세요.</p>';return}
- const sa=summary(a),sb=summary(b),ka=new Set(a.map(x=>norm(x.raw))),kb=new Set(b.map(x=>norm(x.raw)));
- const both=a.filter(x=>kb.has(norm(x.raw))).map(x=>x.raw),oa=a.filter(x=>!kb.has(norm(x.raw))).map(x=>x.raw),ob=b.filter(x=>!ka.has(norm(x.raw))).map(x=>x.raw);
- $('outC').innerHTML=`<table class="cmp"><tr><th>항목</th><th>제품 A</th><th>제품 B</th></tr>${sa.map((r,i)=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(sb[i][1])}</td></tr>`).join('')}</table>
- <h3 style="margin-top:20px">공통 성분 ${both.length}개</h3><p>${both.map(esc).join(', ')||'없음'}</p>
- <div class="two"><div><h3>A에만 있는 성분 ${oa.length}개</h3><p>${oa.map(esc).join(', ')||'없음'}</p></div><div><h3>B에만 있는 성분 ${ob.length}개</h3><p>${ob.map(esc).join(', ')||'없음'}</p></div></div>
- <p style="font-size:13px;color:var(--mut)">비교는 성분 구성의 사실만 보여 줘요. 어느 제품이 더 좋다는 판단이 아니에요.</p>`};
+ const sa=summary(a),sb=summary(b),key=x=>norm(x.n?x.n[0]:x.raw),ka=new Set(a.map(key)),kb=new Set(b.map(key));
+ const both=a.filter(x=>kb.has(key(x))),oa=a.filter(x=>!kb.has(key(x))),ob=b.filter(x=>!ka.has(key(x)));
+ const pa=prof(a),pb=prof(b),ks=Object.keys(pa);let big=ks.map(k=>[k,pb[k]-pa[k]]).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]))[0];
+ const con=Math.abs(big[1])<10?'두 제품의 성분 구성은 비슷한 편으로 추정돼요.':`제품 ${big[1]>0?'B':'A'}가 ${big[0]} 성분 비중이 더 높게 추정돼요.`;
+ const bar=k=>`<div class="cbar"><span class="ck">${k}</span><div class="cb"><div class="ca" style="width:${pa[k]}%"></div><em>A ${pa[k]}</em></div><div class="cb"><div class="cbb" style="width:${pb[k]}%"></div><em>B ${pb[k]}</em></div></div>`;
+ $('outC').innerHTML=`<div class="ccon">${esc(con)}</div>
+ <h3>성분 구성 비교 <small>성분 구성 기준 추정치</small></h3><div class="cbars">${ks.map(bar).join('')}</div>
+ <details class="chow"><summary>계산 방법 보기</summary><p>전성분은 많이 들어간 순서로 적혀 있어서, 앞에 있는 성분일수록 높은 점수를 줘요(맨 앞 = 성분 개수만큼, 맨 끝 = 1점). 성분마다 수분·보습·유분·활성·향 중 해당하는 분류의 점수를 더하고, 전체 점수에서 차지하는 비율(%)로 보여 줘요. 한 성분이 두 분류에 들 수도 있어요.</p><p>1% 이하 성분은 순서가 섞일 수 있고 실제 함량은 알 수 없어서, 실제 사용감과 다를 수 있어요. 어느 제품이 더 좋다는 판단이 아니에요.</p></details>
+ <h3>예민 체크</h3><table class="cmp"><tr><th>항목</th><th>제품 A</th><th>제품 B</th></tr>${sa.map((r,i)=>`<tr${r[1]!==sb[i][1]?' class="diff"':''}><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(sb[i][1])}</td></tr>`).join('')}</table>
+ <h3>공통 성분 ${both.length}개</h3><div class="cchips">${chips(both)}</div>
+ <div class="two"><div><h3>A에만 있는 성분 ${oa.length}개</h3><div class="cchips">${chips(oa)}</div></div><div><h3>B에만 있는 성분 ${ob.length}개</h3><div class="cchips">${chips(ob)}</div></div></div>
+ <p style="font-size:13px;color:var(--mut)">비교는 성분 구성의 사실과 추정치만 보여 줘요. 어느 제품이 더 좋다는 판단이 아니에요.</p>`};
 $('sampC').onclick=()=>{$('cA').value=SA;$('cB').value=SB;$('goC').click()};
 const CATS=['전체','무기자차','유기자차','AHA','BHA','PHA','LHA','보습','진정','발효','향'];let cat='전체';
 const drawD=()=>{const q=norm($('q').value);$('chips').innerHTML=CATS.map(c=>`<button class="${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');
