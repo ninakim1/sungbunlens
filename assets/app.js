@@ -27,7 +27,7 @@ const loadDef = () => DEF || (DEF = fetch(ROOT + 'data/defs.json').then(r => r.j
 /* ---------- 분석 ---------- */
 const clean = r => r.replace(/[\(（\[]\s*[\d.,]+\s*(ppm|ppb|%|mg|g|ml|iu)?\s*[\)）\]]/gi, '').replace(/\s*[\d.,]+\s*(ppm|ppb|%)\s*$/i, '').replace(/^[\s*·\-]+|[\s*]+$/g, '').replace(/^(전성분|성분)\s*[:：]\s*/, '').trim();
 const split = t => t.split(/(?<!\d),|,(?!\d)|[\n，]/).map(clean).filter(Boolean);
-const RULES = [[/하이알루로/, '히알루론산 계열'], [/발효/, '발효 유래'], [/(실록세인|실록산|메티콘)/, '실리콘'], [/세라마이드/, '세라마이드'], [/펩타이드/, '펩타이드'], [/(병풀|센텔라|마데카|아시아티)/, '시카'], [/파라벤/, '보존제'], [/콜라겐/, '콜라겐'], [/레티닐|레티날/, '비타민A'], [/토코페/, '비타민E'], [/아스코빅|아스코빌/, '비타민C']];
+const RULES = [[/하이알루로/, '히알루론산 계열'], [/발효/, '발효 유래'], [/(실록세인|실록산|메티콘)/, '실리콘'], [/세라마이드/, '세라마이드'], [/펩타이드/, '펩타이드'], [/(병풀|센텔라|마데카|아시아티)/, '시카'], [/콜라겐/, '콜라겐'], [/레티닐|레티날/, '비타민A'], [/토코페/, '비타민E'], [/아스코빅|아스코빌/, '비타민C']];
 const rb = k => RULES.filter(([re]) => re.test(k)).map(r => r[1]);
 const resolve = r => { const k = norm(r); const a = A.get(k); return a ? norm(a) : k; };
 const analyze = t => split(t).map(raw => { const k = resolve(raw); const n = N.get(k); const e = M.get(k) || (n && M.get(norm(n[0]))); return { raw, e, n, r: !e && n ? rb(n[0]) : null }; });
@@ -225,7 +225,7 @@ const initCompare = () => {
 const initDict = () => {
   const q = $('dq'); if (!q) return;
   let cat = '전체';
-  const CATS = ['전체', '무기자차', '유기자차', 'AHA', 'BHA', 'PHA', 'LHA', '히알루론산 계열', '세라마이드', '시카', '실리콘', '보존제', '발효 유래', '기능성 원료'];
+  const CATS = ['전체', '무기자차', '유기자차', 'AHA', 'BHA', 'PHA', 'LHA', '히알루론산 계열', '세라마이드', '시카', '실리콘', '발효 유래', '기능성 원료'];
   const tabs = () => $('dtabs').innerHTML = CATS.map(c => `<button role="tab" data-c="${c}" aria-selected="${c === cat}" class="pb-gutter-sm border-b-2 ${c === cat ? 'border-light-primary text-light-primary' : 'border-transparent text-light-on-surface-variant hover:text-light-on-surface'} font-label text-label-lg whitespace-nowrap">${c}</button>`).join('');
   const row = (n, e, tags, warn, text, extra) => `<tr class="block md:table-row p-gutter-md md:p-0 border-b border-light-outline-variant hover:bg-light-surface-container-low">
 <td class="block md:table-cell md:py-gutter-md md:px-gutter-md align-top"><div class="flex flex-col"><span class="font-title text-title-md">${esc(n)}</span><span class="font-mono text-mono-sm text-light-on-surface-variant uppercase">${esc(e)}</span></div></td>

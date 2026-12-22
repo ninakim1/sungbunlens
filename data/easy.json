@@ -193,9 +193,7 @@
 {
 "name": "페녹시에탄올",
 "eng": "Phenoxyethanol",
-"tags": [
-"보존제"
-],
+"tags": [],
 "warn": [],
 "notes": [
 "제품이 상하지 않게 막아 주는 보존제예요."
@@ -324,8 +322,7 @@
 "name": "부틸메톡시디벤조일메탄",
 "eng": "Butyl Methoxydibenzoylmethane",
 "tags": [
-"유기자차",
-"아보벤존"
+"유기자차"
 ],
 "warn": [],
 "notes": [
@@ -1483,9 +1480,7 @@
 {
 "name": "소듐벤조에이트",
 "eng": "Sodium Benzoate",
-"tags": [
-"보존제"
-],
+"tags": [],
 "warn": [],
 "notes": [
 "제품이 상하지 않게 하는 보존제예요. 식품에도 쓰여요."
@@ -1495,9 +1490,7 @@
 {
 "name": "포타슘솔베이트",
 "eng": "Potassium Sorbate",
-"tags": [
-"보존제"
-],
+"tags": [],
 "warn": [],
 "notes": [
 "제품이 상하지 않게 하는 보존제예요. 식품에도 쓰여요."
@@ -1507,9 +1500,7 @@
 {
 "name": "클로페네신",
 "eng": "Chlorphenesin",
-"tags": [
-"보존제"
-],
+"tags": [],
 "warn": [],
 "notes": [
 "제품이 상하지 않게 하는 보존제예요."
@@ -1519,9 +1510,7 @@
 {
 "name": "메틸파라벤",
 "eng": "Methylparaben",
-"tags": [
-"보존제"
-],
+"tags": [],
 "warn": [],
 "notes": [
 "오래 써 온 보존제예요. 식약처가 정한 함량 기준 안에서 써요."
@@ -2024,9 +2013,7 @@
 {
 "name": "벤질알코올",
 "eng": "Benzyl Alcohol",
-"tags": [
-"보존제"
-],
+"tags": [],
 "warn": [
 "향료·알레르기 유발"
 ],
@@ -3741,9 +3728,7 @@
 {
 "name": "에틸파라벤",
 "eng": "Ethylparaben",
-"tags": [
-"보존제"
-],
+"tags": [],
 "warn": [],
 "notes": [
 "파라벤 계열 보존제예요. 식약처가 정한 함량 기준 안에서 써요."
@@ -3753,9 +3738,7 @@
 {
 "name": "프로필파라벤",
 "eng": "Propylparaben",
-"tags": [
-"보존제"
-],
+"tags": [],
 "warn": [],
 "notes": [
 "파라벤 계열 보존제예요. 식약처가 정한 함량 기준 안에서 써요."
@@ -3765,9 +3748,7 @@
 {
 "name": "부틸파라벤",
 "eng": "Butylparaben",
-"tags": [
-"보존제"
-],
+"tags": [],
 "warn": [],
 "notes": [
 "파라벤 계열 보존제예요. 식약처가 정한 함량 기준 안에서 써요."
@@ -3777,9 +3758,7 @@
 {
 "name": "메칠이소치아졸리논",
 "eng": "Methylisothiazolinone",
-"tags": [
-"보존제"
-],
+"tags": [],
 "warn": [
 "자극 가능"
 ],
@@ -3791,9 +3770,7 @@
 {
 "name": "메칠클로로이소치아졸리논",
 "eng": "Methylchloroisothiazolinone",
-"tags": [
-"보존제"
-],
+"tags": [],
 "warn": [
 "자극 가능"
 ],
@@ -3805,9 +3782,7 @@
 {
 "name": "디엠디엠하이단토인",
 "eng": "DMDM Hydantoin",
-"tags": [
-"보존제"
-],
+"tags": [],
 "warn": [],
 "notes": [
 "샴푸 등에 쓰이는 보존제예요."
@@ -3817,9 +3792,7 @@
 {
 "name": "소듐데하이드로아세테이트",
 "eng": "Sodium Dehydroacetate",
-"tags": [
-"보존제"
-],
+"tags": [],
 "warn": [],
 "notes": [
 "제품이 상하지 않게 하는 보존제예요."
@@ -3829,9 +3802,7 @@
 {
 "name": "데하이드로아세틱애씨드",
 "eng": "Dehydroacetic Acid",
-"tags": [
-"보존제"
-],
+"tags": [],
 "warn": [],
 "notes": [
 "제품이 상하지 않게 하는 보존제예요."
@@ -3861,9 +3832,7 @@
 {
 "name": "아이오도프로피닐부틸카바메이트",
 "eng": "Iodopropynyl Butylcarbamate",
-"tags": [
-"보존제"
-],
+"tags": [],
 "warn": [],
 "notes": [
 "곰팡이를 막는 보존제예요."
