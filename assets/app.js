@@ -76,8 +76,17 @@ const sub = t => /^비타민(.+)/.test(t) ? t.replace('비타민', '') : /^[ABPL
 const tagB = t => sub(t) ? `<span class="inline-flex items-center gap-1 h-6 px-gutter-sm border border-light-outline-variant rounded-sm bg-light-surface-container-low font-label text-[12px] leading-none text-light-on-surface whitespace-nowrap">${esc(grp(t))}<span class="font-mono text-[10px] text-light-on-surface-variant">${esc(sub(t))}</span></span>` : badge(t);
 const badges = x => { const tt = T(x); return [...tt.filter(t => !(t.endsWith(' 계열') && tt.some(o => o !== t && o.includes(t.replace(' 계열', ''))))).map(tagB)].join(' '); };
 /* 역할 한 줄(굵은 글자). 같은 말이 태그에도 있으면 태그 쪽을 숨겨 한 번만 보이게 함 */
-const WARN = { '알레르기 유발 성분': '식약처가 정한 알레르기 유발 성분이에요. 일정 함량을 넘으면 전성분에 따로 적어야 해요.' };
-const warnText = x => W(x).filter(k => WARN[k]).map(k => `<span class="block mt-1 font-body text-label-sm text-light-error">※ ${WARN[k]}</span>`).join(''); // 주의 안내: 태그 대신 설명 아래 ※ 한 줄
+const WARN = { '알레르기 유발 성분': 1 };
+/* 주의(식약처 고시 근거) / 참고(공개 연구 근거) 안내 */
+const FA = /(라우릭|미리스틱|팔미틱|스테아릭|올레익|리놀레익|리놀레닉|아라키딕|베헤닉|아이소스테아릭)애씨드|(라우레이트|미리스테이트|팔미테이트|스테아레이트|올리에이트|리놀리에이트|베헤네이트|아이소스테아레이트|코코에이트|올리베이트)$|폴리솔베이트|(오일|버터|왁스|밀납|라놀린)$/;
+const FA_NOT = /카프릴|카프릭|스쿠알|미네랄오일|유동파라핀|페트롤라|하이드록시|하이드로제네이티드캐스터|메티콘|실록|향|에센셜/;
+const malCheck = x => { const n = nm(x); return FA.test(n) && !FA_NOT.test(n) && !/착향/.test((x.e && x.e[5]) || ''); };
+const NOTE_LINE = (lv, t) => `<span class="block mt-1 font-body text-label-sm ${lv === '주의' ? 'text-light-error' : 'text-light-secondary'}"><b class="font-label">${lv}</b> · ${t}</span>`;
+const warnText = x => { const o = [];
+  if (W(x).includes('알레르기 유발 성분')) o.push(NOTE_LINE('주의', '식약처가 정한 알레르기 유발 성분이에요. 일정 함량을 넘으면 전성분에 따로 적어야 해요.'));
+  if (T(x).includes('AHA')) o.push(NOTE_LINE('주의', 'AHA가 든 제품은 자외선 차단제를 함께 쓰도록 식약처 사용 주의사항에 정해져 있어요. 씻어 내는 제품은 제외예요.'));
+  if (malCheck(x)) o.push(NOTE_LINE('참고', '탄소 12~24개 지방산 계열이라 말라세지아의 먹이가 될 수 있다고 알려진 성분이에요. 근거는 실험실 연구 수준이에요.'));
+  return o.join(''); };
 const roleText = r => r ? `<span class="block mb-0.5 font-body text-[12px] leading-tight font-normal text-light-outline">${esc(r)}</span>` : ''; // 역할: 이름·설명과 구분되게 작고 연한 글자로 한 줄
 const inRole = (t, r) => !!r && norm(r).includes(norm(t));
 const easyText = x => x.e ? roleText(x.e[5]) + x.e[4].map(esc).join(' ') + warnText(x) : x.n ? '<span class="text-light-outline">쉬운 설명 준비 중이에요. 눌러서 식약처 정보를 볼 수 있어요.</span>' : '<span class="text-light-error">식약처 목록에 없는 표기예요. 오타나 다른 이름일 수 있어요.</span>';
