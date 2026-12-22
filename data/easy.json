@@ -212,9 +212,7 @@
 "name": "향료",
 "eng": "Fragrance",
 "tags": [],
-"warn": [
-"향료·알레르기 유발"
-],
+"warn": [],
 "notes": [
 "여러 향 성분을 한 단어로 묶어 적은 거예요."
 ],
@@ -225,7 +223,7 @@
 "eng": "Limonene",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "상큼한 시트러스 향을 내는 성분이에요. 알레르기 유발 표시 대상이라 이름이 따로 적혀요."
@@ -237,7 +235,7 @@
 "eng": "Linalool",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "라벤더 같은 꽃향을 내는 성분이에요. 알레르기 유발 표시 대상이라 이름이 따로 적혀요."
@@ -346,9 +344,7 @@
 "tags": [
 "AHA"
 ],
-"warn": [
-"햇빛 민감"
-],
+"warn": [],
 "notes": [
 "피부 결 정리에 쓰여요."
 ],
@@ -360,9 +356,7 @@
 "tags": [
 "AHA"
 ],
-"warn": [
-"햇빛 민감"
-],
+"warn": [],
 "notes": [
 "글라이콜릭애씨드보다 순하다고 알려진 AHA예요. 자외선 차단제를 꼭 함께 쓰세요."
 ],
@@ -374,9 +368,7 @@
 "tags": [
 "AHA"
 ],
-"warn": [
-"햇빛 민감"
-],
+"warn": [],
 "notes": [
 "아몬드에서 처음 얻은 AHA 계열 산이에요."
 ],
@@ -437,9 +429,7 @@
 "tags": [
 "발효 유래"
 ],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "'갈락토미세스'로 알려진 효모 발효 성분이에요."
 ],
@@ -449,9 +439,7 @@
 "name": "폴리솔베이트80",
 "eng": "Polysorbate 80",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "물과 오일을 섞어 주는 유화제예요."
 ],
@@ -461,9 +449,7 @@
 "name": "올리브오일",
 "eng": "Olea Europaea (Olive) Fruit Oil",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "보습감이 묵직한 식물성 오일이에요."
 ],
@@ -831,9 +817,7 @@
 "name": "아이소프로필미리스테이트",
 "eng": "Isopropyl Myristate",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "가볍게 퍼지는 합성 오일이에요. 모공이 잘 막히는 사람은 체크하기도 해요."
 ],
@@ -843,9 +827,7 @@
 "name": "아이소프로필팔미테이트",
 "eng": "Isopropyl Palmitate",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "매끄러운 사용감을 주는 합성 오일이에요."
 ],
@@ -855,9 +837,7 @@
 "name": "에틸헥실팔미테이트",
 "eng": "Ethylhexyl Palmitate",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "가볍고 매끄럽게 발리게 하는 합성 오일이에요."
 ],
@@ -907,9 +887,7 @@
 "name": "마카다미아씨오일",
 "eng": "Macadamia Ternifolia Seed Oil",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "부드럽고 고소한 사용감의 식물성 오일이에요."
 ],
@@ -919,9 +897,7 @@
 "name": "해바라기씨오일",
 "eng": "Helianthus Annuus (Sunflower) Seed Oil",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "가볍게 흡수되는 식물성 오일이에요."
 ],
@@ -931,9 +907,7 @@
 "name": "아르간커넬오일",
 "eng": "Argania Spinosa Kernel Oil",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "식물성 오일이에요."
 ],
@@ -943,9 +917,7 @@
 "name": "시어버터",
 "eng": "Butyrospermum Parkii (Shea) Butter",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "시어나무 열매에서 얻은 고체 버터예요. 크림을 진하게 만들어요."
 ],
@@ -1067,9 +1039,7 @@
 "name": "세테아릴알코올",
 "eng": "Cetearyl Alcohol",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "크림을 부드럽고 되직하게 만드는 지방 알코올이에요. 에탄올과는 성질이 달라요."
 ],
@@ -1079,9 +1049,7 @@
 "name": "스테아릴알코올",
 "eng": "Stearyl Alcohol",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "크림의 질감을 만드는 지방 알코올이에요. 에탄올과는 달라요."
 ],
@@ -1091,9 +1059,7 @@
 "name": "베헤닐알코올",
 "eng": "Behenyl Alcohol",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "크림을 단단하게 잡아 주는 지방 알코올이에요."
 ],
@@ -1103,9 +1069,7 @@
 "name": "글리세릴스테아레이트",
 "eng": "Glyceryl Stearate",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "물과 기름을 섞어 크림을 만드는 유화제예요."
 ],
@@ -1115,9 +1079,7 @@
 "name": "글리세릴스테아레이트에스이",
 "eng": "Glyceryl Stearate SE",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "물과 기름을 섞어 주는 유화제예요."
 ],
@@ -1167,9 +1129,7 @@
 "name": "스테아릭애씨드",
 "eng": "Stearic Acid",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "크림의 질감을 만드는 지방산이에요. 세안제 거품을 만드는 데도 쓰여요."
 ],
@@ -1179,9 +1139,7 @@
 "name": "팔미틱애씨드",
 "eng": "Palmitic Acid",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "세안제와 크림에 쓰이는 지방산이에요."
 ],
@@ -1191,9 +1149,7 @@
 "name": "미리스틱애씨드",
 "eng": "Myristic Acid",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "세안제 거품을 만드는 지방산이에요."
 ],
@@ -1333,9 +1289,7 @@
 "name": "폴리솔베이트20",
 "eng": "Polysorbate 20",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "향이나 오일을 물에 잘 섞이게 하는 성분이에요."
 ],
@@ -1688,9 +1642,7 @@
 "name": "티트리잎오일",
 "eng": "Melaleuca Alternifolia (Tea Tree) Leaf Oil",
 "tags": [],
-"warn": [
-"향료·알레르기 유발"
-],
+"warn": [],
 "notes": [
 "티트리 잎에서 얻은 오일이에요. 향이 강하고 사람에 따라 자극을 느낄 수 있어요."
 ],
@@ -1963,7 +1915,7 @@
 "eng": "Citronellol",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "장미 향이 나는 향 성분이에요."
@@ -1975,7 +1927,7 @@
 "eng": "Geraniol",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "꽃 향이 나는 향 성분이에요."
@@ -1987,7 +1939,7 @@
 "eng": "Citral",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "레몬 향이 나는 향 성분이에요."
@@ -1999,7 +1951,7 @@
 "eng": "Hexyl Cinnamal",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "꽃 향이 나는 향 성분이에요."
@@ -2011,7 +1963,7 @@
 "eng": "Benzyl Alcohol",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "보존제나 향 성분으로 쓰여요."
@@ -2023,7 +1975,7 @@
 "eng": "Eugenol",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "정향 향이 나는 향 성분이에요."
@@ -2035,7 +1987,7 @@
 "eng": "Coumarin",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "달콤한 향이 나는 향 성분이에요."
@@ -2046,9 +1998,7 @@
 "name": "라벤더오일",
 "eng": "Lavandula Angustifolia (Lavender) Oil",
 "tags": [],
-"warn": [
-"향료·알레르기 유발"
-],
+"warn": [],
 "notes": [
 "라벤더에서 얻은 향 오일이에요."
 ],
@@ -2058,9 +2008,7 @@
 "name": "페퍼민트오일",
 "eng": "Mentha Piperita (Peppermint) Oil",
 "tags": [],
-"warn": [
-"향료·알레르기 유발"
-],
+"warn": [],
 "notes": [
 "시원한 향의 오일이에요. 화한 느낌을 줘요."
 ],
@@ -2308,9 +2256,7 @@
 "name": "리놀레익애씨드",
 "eng": "Linoleic Acid",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "식물성 오일에 많은 지방산이에요. 피부 지질에도 있어요."
 ],
@@ -2320,9 +2266,7 @@
 "name": "리놀레닉애씨드",
 "eng": "Linolenic Acid",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "식물성 오일에 있는 지방산이에요."
 ],
@@ -2332,9 +2276,7 @@
 "name": "올레익애씨드",
 "eng": "Oleic Acid",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "올리브오일에 많은 지방산이에요."
 ],
@@ -2384,9 +2326,7 @@
 "name": "마트리카리아꽃추출물",
 "eng": "Chamomilla Recutita (Matricaria) Flower Extract",
 "tags": [],
-"warn": [
-"향료·알레르기 유발"
-],
+"warn": [],
 "notes": [
 "카모마일 꽃에서 얻은 추출물이에요."
 ],
@@ -2674,9 +2614,7 @@
 "name": "녹차씨오일",
 "eng": "Camellia Sinensis Seed Oil",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "녹차 씨앗에서 얻은 오일이에요."
 ],
@@ -2770,9 +2708,7 @@
 "tags": [
 "AHA"
 ],
-"warn": [
-"햇빛 민감"
-],
+"warn": [],
 "notes": [
 "사과 등에 있는 AHA 계열 산이에요."
 ],
@@ -2784,9 +2720,7 @@
 "tags": [
 "AHA"
 ],
-"warn": [
-"햇빛 민감"
-],
+"warn": [],
 "notes": [
 "포도 등에 있는 AHA 계열 산이에요."
 ],
@@ -2992,9 +2926,7 @@
 "name": "동백나무씨오일",
 "eng": "Camellia Japonica Seed Oil",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "동백나무 씨앗에서 얻은 오일이에요."
 ],
@@ -3004,9 +2936,7 @@
 "name": "로즈힙열매오일",
 "eng": "Rosa Canina Fruit Oil",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "들장미 열매에서 얻은 오일이에요."
 ],
@@ -3016,9 +2946,7 @@
 "name": "포도씨오일",
 "eng": "Vitis Vinifera (Grape) Seed Oil",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "포도씨에서 얻은 가벼운 오일이에요."
 ],
@@ -3028,9 +2956,7 @@
 "name": "스위트아몬드오일",
 "eng": "Prunus Amygdalus Dulcis (Sweet Almond) Oil",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "아몬드에서 얻은 오일이에요. 견과류 알레르기가 있으면 확인해 보세요."
 ],
@@ -3040,9 +2966,7 @@
 "name": "아보카도오일",
 "eng": "Persea Gratissima (Avocado) Oil",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "아보카도에서 얻은 진한 오일이에요."
 ],
@@ -3062,9 +2986,7 @@
 "name": "피마자씨오일",
 "eng": "Ricinus Communis (Castor) Seed Oil",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "피마자에서 얻은 끈적하고 윤기 있는 오일이에요."
 ],
@@ -3084,9 +3006,7 @@
 "name": "양구슬냉이씨오일",
 "eng": "Camelina Sativa Seed Oil",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "카멜리나 씨앗에서 얻은 오일이에요."
 ],
@@ -3096,9 +3016,7 @@
 "name": "망고씨버터",
 "eng": "Mangifera Indica (Mango) Seed Butter",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "망고 씨에서 얻은 고체 버터예요."
 ],
@@ -3108,9 +3026,7 @@
 "name": "카카오씨버터",
 "eng": "Theobroma Cacao (Cocoa) Seed Butter",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "카카오에서 얻은 고체 버터예요."
 ],
@@ -3300,9 +3216,7 @@
 "name": "솔비탄스테아레이트",
 "eng": "Sorbitan Stearate",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "물과 기름을 섞어 주는 유화제예요."
 ],
@@ -3342,9 +3256,7 @@
 "name": "아라키딜알코올",
 "eng": "Arachidyl Alcohol",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "크림을 되직하게 만드는 지방 알코올이에요."
 ],
@@ -3484,9 +3396,7 @@
 "name": "폴리솔베이트60",
 "eng": "Polysorbate 60",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "물과 기름을 섞어 주는 성분이에요."
 ],
@@ -3970,10 +3880,7 @@
 "name": "자몽껍질오일",
 "eng": "Citrus Paradisi (Grapefruit) Peel Oil",
 "tags": [],
-"warn": [
-"향료·알레르기 유발",
-"햇빛 민감"
-],
+"warn": [],
 "notes": [
 "자몽 껍질에서 얻은 향 오일이에요. 감귤류 오일은 햇빛에 민감해질 수 있다고 알려져 있어요."
 ],
@@ -3983,10 +3890,7 @@
 "name": "베르가모트오일",
 "eng": "Citrus Aurantium Bergamia (Bergamot) Fruit Oil",
 "tags": [],
-"warn": [
-"향료·알레르기 유발",
-"햇빛 민감"
-],
+"warn": [],
 "notes": [
 "베르가못에서 얻은 향 오일이에요. 감귤류 오일은 햇빛에 민감해질 수 있다고 알려져 있어요."
 ],
@@ -3996,9 +3900,7 @@
 "name": "오렌지껍질오일",
 "eng": "Citrus Aurantium Dulcis (Orange) Peel Oil,Citrus Aurantium Dulcis (Orange) Peel Oil Expressed",
 "tags": [],
-"warn": [
-"향료·알레르기 유발"
-],
+"warn": [],
 "notes": [
 "오렌지 껍질에서 얻은 향 오일이에요."
 ],
@@ -4008,9 +3910,7 @@
 "name": "유칼립투스잎오일",
 "eng": "Eucalyptus Globulus Leaf Oil",
 "tags": [],
-"warn": [
-"향료·알레르기 유발"
-],
+"warn": [],
 "notes": [
 "유칼립투스에서 얻은 시원한 향의 오일이에요."
 ],
@@ -4020,9 +3920,7 @@
 "name": "로즈마리잎오일",
 "eng": "Rosmarinus Officinalis (Rosemary) Leaf Oil",
 "tags": [],
-"warn": [
-"향료·알레르기 유발"
-],
+"warn": [],
 "notes": [
 "로즈마리 잎에서 얻은 향 오일이에요."
 ],
@@ -4183,7 +4081,7 @@
 "eng": "Benzyl Benzoate",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "향 성분이에요."
@@ -4195,7 +4093,7 @@
 "eng": "Benzyl Salicylate",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "꽃 향이 나는 향 성분이에요."
@@ -4207,7 +4105,7 @@
 "eng": "Benzyl Cinnamate",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "달콤한 향 성분이에요."
@@ -4219,7 +4117,7 @@
 "eng": "Cinnamal",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "계피 향이 나는 향 성분이에요."
@@ -4231,7 +4129,7 @@
 "eng": "Cinnamyl Alcohol",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "향 성분이에요."
@@ -4243,7 +4141,7 @@
 "eng": "Isoeugenol",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "향 성분이에요."
@@ -4255,7 +4153,7 @@
 "eng": "Farnesol",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "꽃 향 성분이에요."
@@ -4267,7 +4165,7 @@
 "eng": "Amyl Cinnamal",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "재스민 향 성분이에요."
@@ -4279,7 +4177,7 @@
 "eng": "Butylphenyl Methylpropional",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "꽃 향 성분이에요."
@@ -4291,7 +4189,7 @@
 "eng": "Hydroxycitronellal",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "꽃 향 성분이에요."
@@ -4303,7 +4201,7 @@
 "eng": "Anise Alcohol",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "향 성분이에요."
@@ -4315,7 +4213,7 @@
 "eng": "Alpha-Isomethyl Ionone",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "제비꽃 향 성분이에요."
@@ -4327,7 +4225,7 @@
 "eng": "Methyl 2-Octynoate",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "향 성분이에요."
@@ -4339,7 +4237,7 @@
 "eng": "Evernia Prunastri (Oakmoss) Extract",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "이끼에서 얻은 향 원료예요."
@@ -4351,7 +4249,7 @@
 "eng": "Evernia Furfuracea (Treemoss) Extract",
 "tags": [],
 "warn": [
-"향료·알레르기 유발"
+"알레르기 유발 성분"
 ],
 "notes": [
 "이끼에서 얻은 향 원료예요."
@@ -4362,9 +4260,7 @@
 "name": "일랑일랑꽃오일",
 "eng": "Cananga Odorata Flower Oil",
 "tags": [],
-"warn": [
-"향료·알레르기 유발"
-],
+"warn": [],
 "notes": [
 "일랑일랑 꽃에서 얻은 향 오일이에요."
 ],
@@ -4374,9 +4270,7 @@
 "name": "센티드제라늄오일",
 "eng": "Pelargonium Graveolens Oil",
 "tags": [],
-"warn": [
-"향료·알레르기 유발"
-],
+"warn": [],
 "notes": [
 "제라늄에서 얻은 향 오일이에요."
 ],
@@ -4386,9 +4280,7 @@
 "name": "아틀라스시다나무껍질오일",
 "eng": "Cedrus Atlantica Bark Oil",
 "tags": [],
-"warn": [
-"향료·알레르기 유발"
-],
+"warn": [],
 "notes": [
 "삼나무에서 얻은 향 오일이에요."
 ],
@@ -4752,9 +4644,7 @@
 "name": "올레일알코올",
 "eng": "Oleyl Alcohol",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "올리브 등에서 얻은 지방 알코올이에요. 에탄올과 달리 부드럽게 하는 성분이에요."
 ],
@@ -4888,9 +4778,7 @@
 "name": "C14-22알코올",
 "eng": "C14-22 Alcohols",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "크림의 질감을 잡는 지방 알코올이에요. 에탄올과는 달라요."
 ],
@@ -4932,9 +4820,7 @@
 "name": "아라키딕애씨드",
 "eng": "Arachidic Acid",
 "tags": [],
-"warn": [
-"말라세지아 체크"
-],
+"warn": [],
 "notes": [
 "크림 질감을 만드는 지방산이에요."
 ],
@@ -9939,5 +9825,17 @@
 "산화철 계열의 검은 색소예요."
 ],
 "role": "색소"
+},
+{
+"name": "아밀신나밀알코올",
+"eng": "Amylcinnamyl Alcohol",
+"tags": [],
+"warn": [
+"알레르기 유발 성분"
+],
+"notes": [
+"꽃향기를 내는 향 성분이에요."
+],
+"role": "착향제"
 }
 ]

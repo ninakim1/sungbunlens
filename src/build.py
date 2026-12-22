@@ -110,7 +110,7 @@ def HOW(steps, key):
 
 check = f'''<section class="border-b border-light-outline-variant bg-light-surface"><div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-lg md:gap-gutter-xl">
 {ph('INGREDIENT ANALYZER','전성분 분석','제품의 전성분 표기를 그대로 붙여넣으면, 성분마다 어떤 역할로 들어갔는지와 확인할 점을 쉬운 말로 정리해&nbsp;드려요.')}
-{HOW([(x, 0) for x in ['<b>전성분 복사:</b> 쇼핑몰 상세페이지나 제품 뒷면의 전성분을 그대로 복사해요. 함량 표기(예: 30,000ppm)가 붙어 있어도 괜찮아요.','<b>사진으로 넣기:</b> 전성분 사진을 붙여넣거나 불러오면 글자를 읽어 입력칸에 채워&nbsp;드려요. 틀린 글자는 고친 뒤 눌러&nbsp;주세요.','<b>성분 해석하기:</b> 자외선 차단 방식, 각질 케어 성분, 기능성 원료, 향료·에탄올·말라세지아 체크가 한 번에 나와요.','<b>성분 눌러 보기:</b> 표의 성분을 누르면 식약처 공개 정보가 보여요. 틀린 정보는 화면 오른쪽 아래 오류 신고로 알려&nbsp;주세요.']], 'check')}
+{HOW([(x, 0) for x in ['<b>전성분 복사:</b> 쇼핑몰 상세페이지나 제품 뒷면의 전성분을 그대로 복사해요. 함량 표기(예: 30,000ppm)가 붙어 있어도 괜찮아요.','<b>사진으로 넣기:</b> 전성분 사진을 붙여넣거나 불러오면 글자를 읽어 입력칸에 채워&nbsp;드려요. 틀린 글자는 고친 뒤 눌러&nbsp;주세요.','<b>성분 해석하기:</b> 자외선 차단 방식, 각질 케어 성분, 기능성 원료, 알레르기 유발 성분·에탄올이 한 번에 나와요.','<b>성분 눌러 보기:</b> 표의 성분을 누르면 식약처 공개 정보가 보여요. 틀린 정보는 화면 오른쪽 아래 오류 신고로 알려&nbsp;주세요.']], 'check')}
 <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
 <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm"><label for="inA" class="font-label text-label-lg">전성분 텍스트 입력</label><span id="ocrA" role="status" class="font-body text-label-sm text-light-on-surface-variant">쉼표(,) 구분 · 사진 인식 지원</span></div>
 <div class="flex flex-col sm:flex-row gap-gutter-md items-stretch"><div class="flex-1 flex flex-col gap-gutter-md"><textarea id="inA" rows="5" class="{TA}" placeholder="전성분을 쉼표로 구분해 붙여넣거나 사진을 불러오세요..."></textarea>

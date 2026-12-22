@@ -53,14 +53,14 @@ const summary = (a, kind = kindOf(a)) => {
   const I = {
     sun: ['자외선 차단 방식', sun], org: ['유기자차 성분', n(x => T(x).includes('유기자차'))], inorg: ['무기자차 성분', n(x => T(x).includes('무기자차'))],
     wash: ['세정 성분', n(isWash)], acid: ['각질 케어 성분', acids.join('·') || '없음'], fn: ['기능성 원료', fn.join('·') || '없음'],
-    frag: ['향료·알레르기 유발', cnt('향료·알레르기 유발')], eth: ['에탄올(알코올)', w('에탄올(알코올)') ? '있음' : '없음'],
-    fer: ['발효 유래 성분', n(x => T(x).includes('발효 유래'))], mal: ['말라세지아 체크', cnt('말라세지아 체크')], desc: ['설명이 있는 성분', a.filter(x => x.e).length + ' / ' + a.length] };
-  const SET = { base: ['sun', 'fn', 'frag', 'eth', 'mal', 'desc'], sun: ['sun', 'org', 'inorg', 'fn', 'frag', 'eth', 'mal', 'desc'], wash: ['wash', 'acid', 'frag', 'eth', 'mal', 'desc'], care: ['acid', 'fn', 'frag', 'eth', 'fer', 'mal', 'desc'] };
+    frag: ['알레르기 유발 성분', cnt('알레르기 유발 성분')], eth: ['에탄올(알코올)', w('에탄올(알코올)') ? '있음' : '없음'],
+    fer: ['발효 유래 성분', n(x => T(x).includes('발효 유래'))], desc: ['설명이 있는 성분', a.filter(x => x.e).length + ' / ' + a.length] };
+  const SET = { base: ['sun', 'fn', 'frag', 'eth', 'desc'], sun: ['sun', 'org', 'inorg', 'fn', 'frag', 'eth', 'desc'], wash: ['wash', 'acid', 'frag', 'eth', 'desc'], care: ['acid', 'fn', 'frag', 'eth', 'fer', 'desc'] };
   return SET[kind].map(k => I[k]);
 };
 
 const CLS = [['보습', /(글리세린|글라이콜|다이올|하이알루로|베타인|판테놀|솔비톨|트레할|우레아|피씨에이|폴리글루타|자일리|알란토인|세라마이드|꿀|락테이트|이노시톨|에리스리톨|글루코오스|프룩토|수크로|베타-글루칸|엑토인|세린|글라이신|알지닌|만니톨|라피노오스|사카라이드)/], ['유분', /(오일|버터|왁스|스쿠알|트라이글리세라이드|팔미테이트|미리스테이트|카보네이트|벤조에이트|헥사노에이트|헵타노에이트|헥사데칸|도데케인|도데칸|폴리데센|다이데센|아이소부텐|폴리부텐|페트롤라|세틸알코올|스테아릴알코올|세테아릴알코올|베헤닐알코올|아라키딜알코올|올레일알코올|실록세인|실록산|메티콘|세레신|라놀린|트라이에틸헥사노인|말레이트|도데칸올)/], ['활성', /(펩타이드|레티|아스코|나이아신|아데노신|살리실|글라이콜릭|락틱애씨드|만델릭|글루코노락톤|락토바이오닉|병풀|마데카|아시아티|알부틴|트라넥사믹|토코페|바쿠치올|유비퀴논|레스베라|페룰릭|글루타티온|디엔에이)/]];
-const cls = x => { const n = nm(x), t = [...T(x), ...W(x)]; const o = CLS.filter(([, re]) => re.test(n)).map(c => c[0]); if (t.includes('기능성 원료') && !o.includes('활성')) o.push('활성'); if (t.includes('향료·알레르기 유발')) o.push('향'); return o; };
+const cls = x => { const n = nm(x), t = [...T(x), ...W(x)]; const o = CLS.filter(([, re]) => re.test(n)).map(c => c[0]); if (t.includes('기능성 원료') && !o.includes('활성')) o.push('활성'); if ((t.includes('알레르기 유발 성분') || /착향/.test((x.e && x.e[5]) || '')) && !o.includes('향')) o.push('향'); return o; };
 const ROLE = { 수분: '보습·기제', 보습: '보습·기제', 유분: '유분·실리콘', 활성: '기능·활성', 향: '향' };
 
 const track = a => { try { const items = a.filter(x => !x.e).map(x => x.n ? { name: x.n[0], kind: 'none' } : { name: x.raw, kind: 'unknown' }); fetch(ROOT + 'api/miss', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items }) }).catch(() => {}); } catch (e) {} };
@@ -69,8 +69,8 @@ const track = a => { try { const items = a.filter(x => !x.e).map(x => x.n ? { na
 const badge = (t, warn) => `<span class="inline-flex items-center h-6 px-gutter-sm border rounded-sm font-label text-[12px] leading-none whitespace-nowrap ${warn ? 'border-light-error text-light-error bg-light-surface-container-lowest' : 'border-light-outline-variant text-light-on-surface bg-light-surface-container-low'}">${esc(t)}</span>`;
 const badges = x => { const r = x.e && x.e[5]; const tt = T(x); return [...tt.filter(t => !inRole(t, r) && !(t.endsWith(' 계열') && tt.some(o => o !== t && o.includes(t.replace(' 계열', ''))))).map(t => badge(t))].join(' '); };
 /* 역할 한 줄(굵은 글자). 같은 말이 태그에도 있으면 태그 쪽을 숨겨 한 번만 보이게 함 */
-const WARN = { '향료·알레르기 유발': '식약처가 정한 알레르기 유발 향료 성분이에요.', '햇빛 민감': '사용하는 동안 자외선 차단제를 함께 쓰는 게 좋아요.', '말라세지아 체크': '말라세지아 관련 체크 목록에 자주 오르는 성분이에요. 근거는 아직 충분하지 않아요.' };
-const warnText = x => W(x).filter(k => WARN[k]).map(k => `<span class="block mt-1 font-body text-label-sm text-light-on-surface-variant">※ ${WARN[k]}</span>`).join(''); // 주의 안내: 태그 대신 설명 아래 ※ 한 줄
+const WARN = { '알레르기 유발 성분': '식약처가 정한 알레르기 유발 성분이에요. 일정 함량을 넘으면 전성분에 따로 적어야 해요.' };
+const warnText = x => W(x).filter(k => WARN[k]).map(k => `<span class="block mt-1 font-body text-label-sm text-light-error">※ ${WARN[k]}</span>`).join(''); // 주의 안내: 태그 대신 설명 아래 ※ 한 줄
 const roleText = r => r ? `<span class="block mb-0.5 font-body text-[12px] leading-tight font-normal text-light-outline">${esc(r)}</span>` : ''; // 역할: 이름·설명과 구분되게 작고 연한 글자로 한 줄
 const inRole = (t, r) => !!r && norm(r).includes(norm(t));
 const easyText = x => x.e ? roleText(x.e[5]) + x.e[4].map(esc).join(' ') + warnText(x) : x.n ? '<span class="text-light-outline">쉬운 설명 준비 중이에요. 눌러서 식약처 정보를 볼 수 있어요.</span>' : '<span class="text-light-error">식약처 목록에 없는 표기예요. 오타나 다른 이름일 수 있어요.</span>';
@@ -166,7 +166,7 @@ const initCheck = () => {
   document.querySelectorAll('[data-sample]').forEach(b => b.onclick = () => { ta.value = SAMPLES[b.dataset.sample]; $('goA').click(); });
   let rows = [], role = '전체';
   const draw = () => {
-    const vis = rows.filter(x => role === '전체' || (role === '체크 필요' ? W(x).length : x.c.map(c => ROLE[c]).includes(role)));
+    const vis = rows.filter(x => role === '전체' || (role === '체크 필요' ? W(x).some(k => WARN[k]) : x.c.map(c => ROLE[c]).includes(role)));
     $('rowsA').innerHTML = vis.map(x => `<tr class="block md:table-row p-gutter-md md:p-0 hover:bg-light-surface-container-low cursor-pointer" data-i="${x.i}">
 <td class="block md:table-cell pb-gutter-xs md:py-gutter-md md:px-0 md:text-center font-mono text-mono-sm text-light-secondary md:text-light-on-surface-variant tabular-nums align-top"><span class="md:hidden mr-1">NO.</span><span class="md:leading-6 md:inline-block">${pad(x.i + 1)}</span></td>
 <td class="block md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md align-top"><div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface">${esc(nm(x))}</span><span class="font-mono text-mono-sm text-light-on-surface-variant uppercase">${esc(en(x))}</span></div></td>
@@ -176,7 +176,7 @@ const initCheck = () => {
   };
   $('rowsA').addEventListener('click', e => { const tr = e.target.closest('tr[data-i]'); if (!tr) return; const d = $('rowsA').querySelector(`tr[data-d="${tr.dataset.i}"]`); d.classList.toggle('hidden'); fillDefs(d); });
   $('tabsA').addEventListener('click', e => { const b = e.target.closest('[data-role]'); if (!b) return; role = b.dataset.role; tabs(); draw(); });
-  const tabs = () => { const cnt = r => rows.filter(x => r === '전체' || (r === '체크 필요' ? W(x).length : x.c.map(c => ROLE[c]).includes(r))).length;
+  const tabs = () => { const cnt = r => rows.filter(x => r === '전체' || (r === '체크 필요' ? W(x).some(k => WARN[k]) : x.c.map(c => ROLE[c]).includes(r))).length;
     $('tabsA').innerHTML = ['전체', '기능·활성', '보습·기제', '유분·실리콘', '체크 필요'].map(r => `<button role="tab" data-role="${r}" aria-selected="${r === role}" class="pb-gutter-sm border-b-2 ${r === role ? 'border-light-primary text-light-primary' : 'border-transparent text-light-on-surface-variant hover:text-light-on-surface'} font-label text-label-lg whitespace-nowrap">${r} (${cnt(r)})</button>`).join(''); };
   $('goA').onclick = () => ready.then(() => {
     const a = analyze(ta.value); if (!a.length) { $('ocrA').textContent = '전성분을 먼저 붙여넣어 주세요.'; return; }
