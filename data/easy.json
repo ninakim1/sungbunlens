@@ -2016,7 +2016,9 @@
 "name": "멘톨",
 "eng": "Menthol",
 "tags": [],
-"warn": [],
+"warn": [
+"EU 알레르기 표시 성분"
+],
 "notes": [
 "시원한 느낌을 주는 성분이에요."
 ],
@@ -3906,7 +3908,9 @@
 "name": "유칼립투스잎오일",
 "eng": "Eucalyptus Globulus Leaf Oil",
 "tags": [],
-"warn": [],
+"warn": [
+"EU 알레르기 표시 성분"
+],
 "notes": [
 "유칼립투스에서 얻은 시원한 향의 오일이에요."
 ],
@@ -4256,7 +4260,9 @@
 "name": "일랑일랑꽃오일",
 "eng": "Cananga Odorata Flower Oil",
 "tags": [],
-"warn": [],
+"warn": [
+"EU 알레르기 표시 성분"
+],
 "notes": [
 "일랑일랑 꽃에서 얻은 향 오일이에요."
 ],
@@ -4286,7 +4292,9 @@
 "name": "바닐린",
 "eng": "Vanillin",
 "tags": [],
-"warn": [],
+"warn": [
+"EU 알레르기 표시 성분"
+],
 "notes": [
 "바닐라 향 성분이에요."
 ],
@@ -5942,7 +5950,9 @@
 "name": "캠퍼",
 "eng": "Camphor",
 "tags": [],
-"warn": [],
+"warn": [
+"EU 알레르기 표시 성분"
+],
 "notes": [
 "시원한 느낌을 주는 성분이에요."
 ],
@@ -8768,7 +8778,9 @@
 "name": "다마스크장미꽃추출물",
 "eng": "Rosa Damascena Flower Extract",
 "tags": [],
-"warn": [],
+"warn": [
+"EU 알레르기 표시 성분"
+],
 "notes": [
 "다마스크 장미꽃에서 얻은 추출물이에요."
 ],
@@ -8778,7 +8790,9 @@
 "name": "프로방스장미꽃추출물",
 "eng": "Rosa Centifolia Flower Extract",
 "tags": [],
-"warn": [],
+"warn": [
+"EU 알레르기 표시 성분"
+],
 "notes": [
 "센티폴리아 장미꽃에서 얻은 추출물이에요."
 ],

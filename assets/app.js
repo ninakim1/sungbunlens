@@ -85,6 +85,7 @@ const NOTE_LINE = (lv, t) => `<span class="block mt-1 font-body text-label-sm ${
 const warnText = x => { const o = [];
   if (W(x).includes('알레르기 유발 성분')) o.push(NOTE_LINE('주의', '식약처가 정한 알레르기 유발 성분이에요. 일정 함량을 넘으면 전성분에 따로 적어야 해요.'));
   if (T(x).includes('AHA')) o.push(NOTE_LINE('주의', 'AHA가 든 제품은 자외선 차단제를 함께 쓰도록 식약처 사용 주의사항에 정해져 있어요. 씻어 내는 제품은 제외예요.'));
+  if (W(x).includes('EU 알레르기 표시 성분')) o.push(NOTE_LINE('참고', 'EU에서 알레르기 표시 대상으로 정한 향료 성분이에요. 일정 함량을 넘으면 전성분에 따로 적어야 해요.'));
   if (malCheck(x)) o.push(NOTE_LINE('참고', '탄소 12~24개 지방산 계열이라 말라세지아의 먹이가 될 수 있다고 알려진 성분이에요. 근거는 실험실 연구 수준이에요.'));
   return o.join(''); };
 const roleText = r => r ? `<span class="block mb-0.5 font-body text-[12px] leading-tight font-normal text-light-outline">${esc(r)}</span>` : ''; // 역할: 이름·설명과 구분되게 작고 연한 글자로 한 줄
