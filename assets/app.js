@@ -47,15 +47,15 @@ const summary = (a, kind = kindOf(a)) => {
   const has = k => a.some(x => T(x).includes(k)), w = k => a.filter(x => W(x).includes(k)).length, n = f => (c => c ? c + '개' : '없음')(a.filter(f).length);
   const sun = has('무기자차') && has('유기자차') ? '혼합자차' : has('무기자차') ? '무기자차' : has('유기자차') ? '유기자차' : '없음';
   const acids = ['AHA', 'BHA', 'PHA', 'LHA'].filter(has);
-  /* 기능성 원료: 식약처 고시 원료 기준. 여드름은 세정 제품에서만 표시 */
+  /* 기능성 원료: 식약처 고시 원료 기준 (주름 개선·미백·자외선 차단) */
   const WH = ['나이아신아마이드', '알부틴', '닥나무추출물', '유용성감초추출물', '에칠아스코빌에텔', '3-O-에틸아스코빅애씨드', '마그네슘아스코빌포스페이트', '아스코빌글루코사이드', '아스코빌테트라이소팔미테이트', '알파-비사보롤', '비사보롤', '나이아신아마이드'];
   const WR = ['아데노신', '레티놀', '레티닐팔미테이트', '폴리에톡실레이티드레틴아마이드'];
   const has1 = L => a.some(x => L.includes(nm(x))), wash = kindOf(a) === 'wash';
-  const fn = [has1(WH) && '미백', has1(WR) && '주름 개선', sun !== '없음' && '자외선 차단', wash && has1(['살리실릭애씨드']) && '여드름성 피부 완화에 도움'].filter(Boolean);
+  const fn = [has1(WR) && '주름 개선', has1(WH) && '미백', sun !== '없음' && '자외선 차단'].filter(Boolean);
   const cnt = k => w(k) ? w(k) + '개' : '없음';
   const I = {
     sun: ['자외선 차단 방식', sun], org: ['유기자차 성분', n(x => T(x).includes('유기자차'))], inorg: ['무기자차 성분', n(x => T(x).includes('무기자차'))],
-    wash: ['세정 성분', n(isWash)], acid: ['각질 케어 성분', acids.join('·') || '없음'], fn: ['기능성 원료', fn.join(' · ') || '없음'],
+    wash: ['세정 성분', n(isWash)], acid: ['각질 케어 성분', acids.join('·') || '없음'], fn: ['기능성 원료', fn.join('·') || '없음'],
     frag: ['알레르기 유발 성분', cnt('알레르기 유발 성분')], eth: ['에탄올(알코올)', w('에탄올(알코올)') ? '있음' : '없음'],
     fer: ['발효 유래 성분', n(x => T(x).includes('발효 유래'))], desc: ['설명이 있는 성분', a.filter(x => x.e).length + ' / ' + a.length] };
   const SET = ['sun', 'acid', 'fn', 'frag', 'fer']; // 모든 제품에 같은 칸
