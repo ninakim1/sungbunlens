@@ -67,7 +67,11 @@ const track = a => { try { const items = a.filter(x => !x.e).map(x => x.n ? { na
 
 /* ---------- 공통 조각 ---------- */
 const badge = (t, warn) => `<span class="inline-flex items-center h-6 px-gutter-sm border rounded-sm font-label text-[12px] leading-none whitespace-nowrap ${warn ? 'border-light-error text-light-error bg-light-surface-container-lowest' : 'border-light-outline-variant text-light-on-surface bg-light-surface-container-low'}">${esc(t)}</span>`;
-const badges = x => { const tt = T(x); return [...tt.filter(t => !(t.endsWith(' 계열') && tt.some(o => o !== t && o.includes(t.replace(' 계열', ''))))).map(t => badge(t))].join(' '); };
+/* 태그 묶음: 비타민A·B5·C·E → 비타민, AHA·BHA·PHA·LHA → 각질 케어, 히알루론산 두 종류 → 히알루론산 (성분사전 탭 기준) */
+const grp = t => /^비타민/.test(t) ? '비타민' : /^[ABPL]HA$/.test(t) ? '각질 케어' : /히알루론산/.test(t) ? '히알루론산' : t;
+const sub = t => /^비타민(.+)/.test(t) ? t.replace('비타민', '') : /^[ABPL]HA$/.test(t) ? t : t === '저분자 히알루론산' ? '저분자' : '';
+const tagB = t => sub(t) ? `<span class="inline-flex items-center gap-1 h-6 px-gutter-sm border border-light-outline-variant rounded-sm bg-light-surface-container-low font-label text-[12px] leading-none text-light-on-surface whitespace-nowrap">${esc(grp(t))}<span class="font-mono text-[10px] text-light-on-surface-variant">${esc(sub(t))}</span></span>` : badge(t);
+const badges = x => { const tt = T(x); return [...tt.filter(t => !(t.endsWith(' 계열') && tt.some(o => o !== t && o.includes(t.replace(' 계열', ''))))).map(tagB)].join(' '); };
 /* 역할 한 줄(굵은 글자). 같은 말이 태그에도 있으면 태그 쪽을 숨겨 한 번만 보이게 함 */
 const WARN = { '알레르기 유발 성분': '식약처가 정한 알레르기 유발 성분이에요. 일정 함량을 넘으면 전성분에 따로 적어야 해요.' };
 const warnText = x => W(x).filter(k => WARN[k]).map(k => `<span class="block mt-1 font-body text-label-sm text-light-error">※ ${WARN[k]}</span>`).join(''); // 주의 안내: 태그 대신 설명 아래 ※ 한 줄
@@ -227,15 +231,15 @@ const initCompare = () => {
 const initDict = () => {
   const q = $('dq'); if (!q) return;
   let cat = '전체';
-  const CATS = ['전체', '무기자차', '유기자차', 'AHA', 'BHA', 'PHA', 'LHA', '히알루론산 계열', '세라마이드', '시카', '실리콘', '발효 유래', '기능성 원료'];
+  const CATS = ['전체', '유기자차', '무기자차', '각질 케어', '기능성 원료', '비타민', '히알루론산', '세라마이드', '펩타이드', '시카', '발효 유래', '콜라겐', '실리콘'];
   const tabs = () => $('dtabs').innerHTML = CATS.map(c => `<button role="tab" data-c="${c}" aria-selected="${c === cat}" class="pb-gutter-sm border-b-2 ${c === cat ? 'border-light-primary text-light-primary' : 'border-transparent text-light-on-surface-variant hover:text-light-on-surface'} font-label text-label-lg whitespace-nowrap">${c}</button>`).join('');
   const row = (n, e, tags, warn, text, extra) => `<tr class="block md:table-row p-gutter-md md:p-0 border-b border-light-outline-variant hover:bg-light-surface-container-low">
 <td class="block md:table-cell md:py-gutter-md md:px-gutter-md align-top"><div class="flex flex-col"><span class="font-title text-title-md">${esc(n)}</span><span class="font-mono text-mono-sm text-light-on-surface-variant uppercase">${esc(e)}</span></div></td>
-<td class="block md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md align-top"><div class="flex flex-wrap gap-gutter-xs">${tags.map(t => badge(t)).join(' ')} ${warn.map(t => badge(t, 1)).join(' ')}</div></td>
+<td class="block md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md align-top"><div class="flex flex-wrap gap-gutter-xs">${tags.filter(t => !(t.endsWith(' 계열') && tags.some(o => o !== t && o.includes(t.replace(' 계열', ''))))).map(tagB).join(' ')} ${warn.map(t => badge(t, 1)).join(' ')}</div></td>
 <td class="block md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md font-body text-body-md text-light-on-surface-variant break-keep align-top">${text}${extra || ''}</td></tr>`;
   const draw = () => ready.then(() => {
     const s = norm(q.value), sort = $('dsort').value;
-    let L = D.filter(e => (cat === '전체' || e[2].includes(cat)) && (!s || norm(e[0]).includes(s) || norm(e[1]).includes(s)));
+    let L = D.filter(e => (cat === '전체' || e[2].some(t => grp(t) === cat)) && (!s || norm(e[0]).includes(s) || norm(e[1]).includes(s)));
     L.sort((x, y) => sort === 'en' ? String(x[1]).localeCompare(String(y[1])) : sort === 'rev' ? y[0].localeCompare(x[0], 'ko') : x[0].localeCompare(y[0], 'ko'));
     let html = L.slice(0, 300).map(e => row(e[0], e[1], e[2], [], roleText(e[5]) + e[4].map(esc).join(' ') + warnText({ e }))).join('');
     if (s && cat === '전체') {
