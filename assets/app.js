@@ -48,14 +48,14 @@ const summary = (a, kind = kindOf(a)) => {
   const sun = has('무기자차') && has('유기자차') ? '혼합자차' : has('무기자차') ? '무기자차' : has('유기자차') ? '유기자차' : '없음';
   const acids = ['AHA', 'BHA', 'PHA', 'LHA'].filter(has);
   const FN = { '나이아신아마이드': '미백', '아데노신': '주름', '레티놀': '주름', '알부틴': '미백', '닥나무추출물': '미백', '유용성감초추출물': '미백', '폴리에톡실레이티드레틴아마이드': '주름', '에칠아스코빌에텔': '미백', '마그네슘아스코빌포스페이트': '미백' };
-  const fn = [...new Set(a.filter(x => T(x).includes('기능성 원료')).map(x => FN[nm(x)]).filter(Boolean))]; if (sun !== '없음') fn.push('자외선');
+  const fn = [...new Set(a.filter(x => T(x).includes('기능성 원료')).map(x => FN[nm(x)]).filter(Boolean))];
   const cnt = k => w(k) ? w(k) + '개' : '없음';
   const I = {
     sun: ['자외선 차단 방식', sun], org: ['유기자차 성분', n(x => T(x).includes('유기자차'))], inorg: ['무기자차 성분', n(x => T(x).includes('무기자차'))],
     wash: ['세정 성분', n(isWash)], acid: ['각질 케어 성분', acids.join('·') || '없음'], fn: ['기능성 원료', fn.join('·') || '없음'],
     frag: ['알레르기 유발 성분', cnt('알레르기 유발 성분')], eth: ['에탄올(알코올)', w('에탄올(알코올)') ? '있음' : '없음'],
     fer: ['발효 유래 성분', n(x => T(x).includes('발효 유래'))], desc: ['설명이 있는 성분', a.filter(x => x.e).length + ' / ' + a.length] };
-  const SET = ['sun', 'acid', 'fn', 'frag', 'eth', 'wash', 'fer', 'desc']; // 모든 제품에 같은 8칸 (4×2)
+  const SET = ['sun', 'acid', 'fn', 'frag', 'fer']; // 모든 제품에 같은 칸
   return SET.map(k => I[k]);
 };
 
