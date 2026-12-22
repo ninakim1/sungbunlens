@@ -67,11 +67,13 @@ const track = a => { try { const items = a.filter(x => !x.e).map(x => x.n ? { na
 
 /* ---------- 공통 조각 ---------- */
 const badge = (t, warn) => `<span class="inline-flex items-center h-6 px-gutter-sm border rounded-sm font-label text-[12px] leading-none whitespace-nowrap ${warn ? 'border-light-error text-light-error bg-light-surface-container-lowest' : 'border-light-outline-variant text-light-on-surface bg-light-surface-container-low'}">${esc(t)}</span>`;
-const badges = x => { const r = x.e && x.e[5]; const tt = T(x); return [...tt.filter(t => !inRole(t, r) && !(t.endsWith(' 계열') && tt.some(o => o !== t && o.includes(t.replace(' 계열', ''))))).map(t => badge(t)), ...W(x).map(t => badge(t, 1))].join(' '); };
+const badges = x => { const r = x.e && x.e[5]; const tt = T(x); return [...tt.filter(t => !inRole(t, r) && !(t.endsWith(' 계열') && tt.some(o => o !== t && o.includes(t.replace(' 계열', ''))))).map(t => badge(t))].join(' '); };
 /* 역할 한 줄(굵은 글자). 같은 말이 태그에도 있으면 태그 쪽을 숨겨 한 번만 보이게 함 */
+const WARN = { '향료·알레르기 유발': '식약처가 정한 알레르기 유발 향료 성분이에요.', '햇빛 민감': '사용하는 동안 자외선 차단제를 함께 쓰는 게 좋아요.', '말라세지아 체크': '말라세지아 관련 체크 목록에 자주 오르는 성분이에요. 근거는 아직 충분하지 않아요.' };
+const warnText = x => W(x).filter(k => WARN[k]).map(k => `<span class="block mt-1 font-body text-label-sm text-light-on-surface-variant">※ ${WARN[k]}</span>`).join(''); // 주의 안내: 태그 대신 설명 아래 ※ 한 줄
 const roleText = r => r ? `<span class="block mb-0.5 font-body text-[12px] leading-tight font-normal text-light-outline">${esc(r)}</span>` : ''; // 역할: 이름·설명과 구분되게 작고 연한 글자로 한 줄
 const inRole = (t, r) => !!r && norm(r).includes(norm(t));
-const easyText = x => x.e ? roleText(x.e[5]) + x.e[4].map(esc).join(' ') : x.n ? '<span class="text-light-outline">쉬운 설명 준비 중이에요. 눌러서 식약처 정보를 볼 수 있어요.</span>' : '<span class="text-light-error">식약처 목록에 없는 표기예요. 오타나 다른 이름일 수 있어요.</span>';
+const easyText = x => x.e ? roleText(x.e[5]) + x.e[4].map(esc).join(' ') + warnText(x) : x.n ? '<span class="text-light-outline">쉬운 설명 준비 중이에요. 눌러서 식약처 정보를 볼 수 있어요.</span>' : '<span class="text-light-error">식약처 목록에 없는 표기예요. 오타나 다른 이름일 수 있어요.</span>';
 const detail = x => `<div class="flex flex-col gap-gutter-sm">${x.n ? `<p class="font-body text-body-md text-light-on-surface-variant"><b class="text-light-on-surface">식약처 정보</b> · 표준명 ${esc(x.n[0])}${x.n[1] ? ' · ' + esc(x.n[1]) : ''}</p><p class="mfdef font-body text-body-md text-light-on-surface-variant" data-k="${esc(x.n[0])}">정의 불러오는 중…</p>` : ''}</div>`;
 const fillDefs = root => { const els = root.querySelectorAll('.mfdef:not([data-done])'); if (!els.length) return; loadDef().then(D2 => els.forEach(m => { m.dataset.done = 1; const d = D2[m.dataset.k] || ''; const ok = d && !/다음의 구조를 갖는|구조식/.test(d); m.textContent = ok ? '정의: ' + d.replace(/^이 원료는\s*/, '') : '식약처 정의가 따로 없어요.'; })); };
 /* 오류 신고: 사이트 전체에 버튼 하나 (화면 오른쪽 아래) */
@@ -213,7 +215,7 @@ const initCompare = () => {
     const sa = summary(a, kind), sb = summary(b, kind);
     $('chkC').innerHTML = sa.map((r, i) => `<tr class="border-b border-light-outline-variant ${r[1] !== sb[i][1] ? 'font-bold' : ''}"><td class="py-gutter-sm px-gutter-md font-body text-body-md text-light-on-surface-variant">${r[0]}</td><td class="py-gutter-sm px-gutter-md font-body text-body-md">${esc(r[1])}</td><td class="py-gutter-sm px-gutter-md font-body text-body-md">${esc(sb[i][1])}</td></tr>`).join('');
     /* 상세 비교 칸: 성분명 + 오른쪽 태그 하나(비교 분류) + 쉬운 설명 한 줄. */
-    const cell = (x, side) => x ? `<div class="flex flex-col gap-1"><div class="flex items-start justify-between gap-gutter-sm"><span class="font-title text-title-md text-light-on-surface break-keep">${esc(nm(x))}</span><span class="shrink-0 flex flex-wrap justify-end gap-1">${badges(x)}</span></div><span class="font-body text-body-md text-light-on-surface-variant break-keep">${x.e ? roleText(x.e[5]) + x.e[4].map(esc).join(' ') : x.n ? '쉬운 설명 준비 중이에요.' : '식약처 목록에 없는 표기예요.'}</span></div>` : '';
+    const cell = (x, side) => x ? `<div class="flex flex-col gap-1"><div class="flex items-start justify-between gap-gutter-sm"><span class="font-title text-title-md text-light-on-surface break-keep">${esc(nm(x))}</span><span class="shrink-0 flex flex-wrap justify-end gap-1">${badges(x)}</span></div><span class="font-body text-body-md text-light-on-surface-variant break-keep">${x.e ? roleText(x.e[5]) + x.e[4].map(esc).join(' ') + warnText(x) : x.n ? '쉬운 설명 준비 중이에요.' : '식약처 목록에 없는 표기예요.'}</span></div>` : '';
     const n = Math.max(a.length, b.length);
     $('rowsC').innerHTML = Array.from({ length: n }, (_, i) => `<tr class="block md:table-row border-b border-light-outline-variant"><td class="block md:table-cell md:w-14 px-gutter-md pt-gutter-md md:px-0 md:text-center md:py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums align-top"><span class="md:leading-6 md:inline-block">${pad(i + 1)}</span></td><td class="block md:table-cell px-gutter-md py-gutter-sm md:py-gutter-md align-top md:border-l md:border-light-outline-variant"><span class="md:hidden font-label text-label-sm text-light-on-surface-variant">제품 A · </span>${cell(a[i], kb)}</td><td class="block md:table-cell px-gutter-md py-gutter-sm md:py-gutter-md align-top md:border-l md:border-light-outline-variant"><span class="md:hidden font-label text-label-sm text-light-on-surface-variant">제품 B · </span>${cell(b[i], ka)}</td></tr>`).join('');
     $('nA').textContent = a.length + ' INGREDIENTS'; $('nB').textContent = b.length + ' INGREDIENTS';
@@ -235,7 +237,7 @@ const initDict = () => {
     const s = norm(q.value), sort = $('dsort').value;
     let L = D.filter(e => (cat === '전체' || e[2].includes(cat)) && (!s || norm(e[0]).includes(s) || norm(e[1]).includes(s)));
     L.sort((x, y) => sort === 'en' ? String(x[1]).localeCompare(String(y[1])) : sort === 'rev' ? y[0].localeCompare(x[0], 'ko') : x[0].localeCompare(y[0], 'ko'));
-    let html = L.slice(0, 300).map(e => row(e[0], e[1], e[2].filter(t => !inRole(t, e[5])), e[3], roleText(e[5]) + e[4].map(esc).join(' '))).join('');
+    let html = L.slice(0, 300).map(e => row(e[0], e[1], e[2].filter(t => !inRole(t, e[5])), [], roleText(e[5]) + e[4].map(esc).join(' ') + warnText({ e }))).join('');
     if (s && cat === '전체') {
       const seen = new Set(L.map(e => e[0])), more = [];
       for (const v of new Set(N.values())) { if (more.length >= 40) break; if (!seen.has(v[0]) && (norm(v[0]).includes(s) || norm(v[1]).includes(s))) more.push(v); }

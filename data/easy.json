@@ -128,9 +128,7 @@
 "기능성 원료",
 "비타민A"
 ],
-"warn": [
-"자극 가능"
-],
+"warn": [],
 "notes": [
 "비타민A 계열로, 주름 개선 기능성 원료예요."
 ],
@@ -438,8 +436,7 @@
 "name": "갈락토미세스발효여과물",
 "eng": "Galactomyces Ferment Filtrate",
 "tags": [
-"발효 유래",
-"갈락토미세스"
+"발효 유래"
 ],
 "warn": [
 "말라세지아 체크"
@@ -1267,9 +1264,7 @@
 "name": "소듐라우릴설페이트",
 "eng": "Sodium Lauryl Sulfate",
 "tags": [],
-"warn": [
-"자극 가능"
-],
+"warn": [],
 "notes": [
 "거품이 많이 나는 세정 성분이에요."
 ],
@@ -1535,9 +1530,7 @@
 "tags": [
 "비타민C"
 ],
-"warn": [
-"자극 가능"
-],
+"warn": [],
 "notes": [
 "순수 비타민C예요. 빛과 공기에 쉽게 변하고, 농도가 높으면 따갑게 느낄 수 있어요."
 ],
@@ -1559,7 +1552,8 @@
 "name": "에칠아스코빌에텔",
 "eng": "Ethyl Ascorbyl Ether",
 "tags": [
-"비타민C"
+"비타민C",
+"기능성 원료"
 ],
 "warn": [],
 "notes": [
@@ -1849,7 +1843,9 @@
 {
 "name": "트라넥사믹애씨드",
 "eng": "Tranexamic Acid",
-"tags": [],
+"tags": [
+"기능성 원료"
+],
 "warn": [],
 "notes": [
 "미백 기능성 원료로 고시된 성분이에요."
@@ -1870,7 +1866,8 @@
 "name": "드로메트리졸트리실록산",
 "eng": "Drometrizole Trisiloxane",
 "tags": [
-"유기자차"
+"유기자차",
+"실리콘"
 ],
 "warn": [],
 "notes": [
@@ -2074,9 +2071,7 @@
 "name": "멘톨",
 "eng": "Menthol",
 "tags": [],
-"warn": [
-"자극 가능"
-],
+"warn": [],
 "notes": [
 "시원한 느낌을 주는 성분이에요. 예민하면 따갑게 느낄 수 있어요."
 ],
@@ -2514,7 +2509,8 @@
 "name": "3-O-에틸아스코빅애씨드",
 "eng": "3-O-Ethyl Ascorbic Acid",
 "tags": [
-"비타민C"
+"비타민C",
+"기능성 원료"
 ],
 "warn": [],
 "notes": [
@@ -2586,9 +2582,7 @@
 "tags": [
 "비타민A"
 ],
-"warn": [
-"자극 가능"
-],
+"warn": [],
 "notes": [
 "비타민A 계열 성분이에요. 레티놀처럼 처음엔 낮은 빈도로 써 보는 경우가 많아요."
 ],
@@ -3759,9 +3753,7 @@
 "name": "메칠이소치아졸리논",
 "eng": "Methylisothiazolinone",
 "tags": [],
-"warn": [
-"자극 가능"
-],
+"warn": [],
 "notes": [
 "씻어 내는 제품에만 쓸 수 있도록 제한된 보존제예요. 접촉 알레르기 사례가 알려져 있어요."
 ],
@@ -3771,9 +3763,7 @@
 "name": "메칠클로로이소치아졸리논",
 "eng": "Methylchloroisothiazolinone",
 "tags": [],
-"warn": [
-"자극 가능"
-],
+"warn": [],
 "notes": [
 "씻어 내는 제품에만 쓸 수 있도록 제한된 보존제예요."
 ],
@@ -5216,7 +5206,9 @@
 {
 "name": "아스코빌팔미테이트",
 "eng": "Ascorbyl Palmitate",
-"tags": [],
+"tags": [
+"비타민C"
+],
 "warn": [],
 "notes": [
 "비타민 C를 기름에 녹게 바꾼 형태예요."
@@ -5966,7 +5958,9 @@
 {
 "name": "비닐다이메티콘/메티콘실세스퀴옥세인크로스폴리머",
 "eng": "Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer",
-"tags": [],
+"tags": [
+"실리콘"
+],
 "warn": [],
 "notes": [
 "보송하게 마무리하는 실리콘 가루예요."
@@ -5976,7 +5970,9 @@
 {
 "name": "카프릴릴메티콘",
 "eng": "Caprylyl Methicone",
-"tags": [],
+"tags": [
+"실리콘"
+],
 "warn": [],
 "notes": [
 "가볍게 펴 발리는 실리콘이에요."
@@ -5986,7 +5982,9 @@
 {
 "name": "피이지-9폴리다이메틸실록시에틸다이메티콘",
 "eng": "PEG-9 Polydimethylsiloxyethyl Dimethicone",
-"tags": [],
+"tags": [
+"실리콘"
+],
 "warn": [],
 "notes": [
 "실리콘 제형에서 물과 기름을 섞어 줘요."
@@ -5996,7 +5994,9 @@
 {
 "name": "피이지/피피지-18/18다이메티콘",
 "eng": "PEG/PPG-18/18 Dimethicone",
-"tags": [],
+"tags": [
+"실리콘"
+],
 "warn": [],
 "notes": [
 "실리콘 제형에서 물과 기름을 섞어 줘요."
@@ -6006,7 +6006,9 @@
 {
 "name": "비스-피이지/피피지-14/14다이메티콘",
 "eng": "Bis-PEG/PPG-14/14 Dimethicone",
-"tags": [],
+"tags": [
+"실리콘"
+],
 "warn": [],
 "notes": [
 "실리콘 제형에서 물과 기름을 섞어 줘요."
@@ -6016,7 +6018,9 @@
 {
 "name": "디에칠헥실부타미도트리아존",
 "eng": "Diethylhexyl Butamido Triazone",
-"tags": [],
+"tags": [
+"유기자차"
+],
 "warn": [],
 "notes": [
 "UVB를 흡수하는 유기자차 성분이에요."
@@ -6246,7 +6250,9 @@
 {
 "name": "락토바실러스발효용해물",
 "eng": "Lactobacillus Ferment Lysate",
-"tags": [],
+"tags": [
+"발효 유래"
+],
 "warn": [],
 "notes": [
 "유산균 발효물을 분해한 성분이에요."
@@ -6296,7 +6302,9 @@
 {
 "name": "콜라겐",
 "eng": "Collagen",
-"tags": [],
+"tags": [
+"콜라겐"
+],
 "warn": [],
 "notes": [
 "단백질 성분인 콜라겐이에요. 바르면 피부 표면에서 보습 역할을 해요."
@@ -6326,7 +6334,9 @@
 {
 "name": "팔미토일트라이펩타이드-5",
 "eng": "Palmitoyl Tripeptide-5",
-"tags": [],
+"tags": [
+"펩타이드"
+],
 "warn": [],
 "notes": [
 "아미노산 세 개로 이루어진 펩타이드예요."
@@ -6336,7 +6346,9 @@
 {
 "name": "트라이펩타이드-1",
 "eng": "Tripeptide-1",
-"tags": [],
+"tags": [
+"펩타이드"
+],
 "warn": [],
 "notes": [
 "아미노산 세 개로 이루어진 펩타이드예요."
@@ -6346,7 +6358,9 @@
 {
 "name": "올리고펩타이드-1",
 "eng": "Oligopeptide-1",
-"tags": [],
+"tags": [
+"펩타이드"
+],
 "warn": [],
 "notes": [
 "짧은 펩타이드 성분이에요."
@@ -6746,7 +6760,9 @@
 {
 "name": "피이지-12다이메티콘",
 "eng": "PEG-12 Dimethicone",
-"tags": [],
+"tags": [
+"실리콘"
+],
 "warn": [],
 "notes": [
 "실리콘 제형에서 물과 기름을 섞어 줘요."
@@ -7396,7 +7412,9 @@
 {
 "name": "덱스판테놀",
 "eng": "Dexpanthenol",
-"tags": [],
+"tags": [
+"비타민B5"
+],
 "warn": [],
 "notes": [
 "판테놀과 같은 비타민 B5 전구체예요."
@@ -7406,7 +7424,9 @@
 {
 "name": "토코페릴글루코사이드",
 "eng": "Tocopheryl Glucoside",
-"tags": [],
+"tags": [
+"비타민E"
+],
 "warn": [],
 "notes": [
 "비타민 E에 포도당을 붙인 형태예요."
@@ -7426,7 +7446,9 @@
 {
 "name": "아스코빌메틸실란올펙티네이트",
 "eng": "Ascorbyl Methylsilanol Pectinate",
-"tags": [],
+"tags": [
+"비타민C"
+],
 "warn": [],
 "notes": [
 "비타민 C 유도체예요."
@@ -7436,7 +7458,9 @@
 {
 "name": "아스코빌다이팔미테이트",
 "eng": "Ascorbyl Dipalmitate",
-"tags": [],
+"tags": [
+"비타민C"
+],
 "warn": [],
 "notes": [
 "비타민 C를 기름에 녹게 바꾼 형태예요."
@@ -7446,7 +7470,9 @@
 {
 "name": "레티닐레티노에이트",
 "eng": "Retinyl Retinoate",
-"tags": [],
+"tags": [
+"비타민A"
+],
 "warn": [],
 "notes": [
 "비타민 A 계열 성분이에요."
@@ -7456,7 +7482,9 @@
 {
 "name": "레티닐아세테이트",
 "eng": "Retinyl Acetate",
-"tags": [],
+"tags": [
+"비타민A"
+],
 "warn": [],
 "notes": [
 "비타민 A를 안정하게 바꾼 형태예요."
@@ -8096,7 +8124,9 @@
 {
 "name": "수용성콜라겐",
 "eng": "Soluble Collagen",
-"tags": [],
+"tags": [
+"콜라겐"
+],
 "warn": [],
 "notes": [
 "물에 녹는 콜라겐이에요."
@@ -9376,7 +9406,9 @@
 {
 "name": "효모/쌀발효여과물",
 "eng": "Saccharomyces/Rice Ferment Filtrate",
-"tags": [],
+"tags": [
+"발효 유래"
+],
 "warn": [],
 "notes": [
 "쌀을 효모로 발효한 뒤 거른 액이에요."
@@ -9386,7 +9418,9 @@
 {
 "name": "락토바실러스/쌀발효물",
 "eng": "Lactobacillus/Rice Ferment",
-"tags": [],
+"tags": [
+"발효 유래"
+],
 "warn": [],
 "notes": [
 "쌀을 유산균으로 발효한 성분이에요."
@@ -9396,7 +9430,9 @@
 {
 "name": "락토코쿠스발효용해물",
 "eng": "Lactococcus Ferment Lysate",
-"tags": [],
+"tags": [
+"발효 유래"
+],
 "warn": [],
 "notes": [
 "유산균 발효물을 분해한 성분이에요."
@@ -9406,7 +9442,9 @@
 {
 "name": "스트렙토코쿠스 테르모필루스발효물",
 "eng": "Streptococcus Thermophilus Ferment",
-"tags": [],
+"tags": [
+"발효 유래"
+],
 "warn": [],
 "notes": [
 "유산균 발효물이에요."
@@ -9416,7 +9454,9 @@
 {
 "name": "아스퍼질러스발효물",
 "eng": "Aspergillus Ferment",
-"tags": [],
+"tags": [
+"발효 유래"
+],
 "warn": [],
 "notes": [
 "누룩곰팡이 발효물이에요."
@@ -9436,7 +9476,9 @@
 {
 "name": "류코노스톡/무발효여과물",
 "eng": "Leuconostoc/Radish Root Ferment Filtrate",
-"tags": [],
+"tags": [
+"발효 유래"
+],
 "warn": [],
 "notes": [
 "무를 유산균으로 발효해 얻은 성분이에요."
@@ -9776,7 +9818,9 @@
 {
 "name": "메티콘",
 "eng": "Methicone",
-"tags": [],
+"tags": [
+"실리콘"
+],
 "warn": [],
 "notes": [
 "가루 성분을 코팅해 매끄럽게 펴 발리게 하는 실리콘이에요."
@@ -9786,7 +9830,9 @@
 {
 "name": "비닐다이메티콘/라우릴다이메티콘크로스폴리머",
 "eng": "Vinyl Dimethicone/Lauryl Dimethicone Crosspolymer",
-"tags": [],
+"tags": [
+"실리콘"
+],
 "warn": [],
 "notes": [
 "보송하고 매끄럽게 마무리하는 실리콘 고분자예요."
@@ -9796,7 +9842,9 @@
 {
 "name": "아크릴레이트/다이메티콘코폴리머",
 "eng": "Acrylates/Dimethicone Copolymer",
-"tags": [],
+"tags": [
+"실리콘"
+],
 "warn": [],
 "notes": [
 "얇은 막을 만들어 지속력을 높이는 실리콘 고분자예요."
@@ -9806,7 +9854,9 @@
 {
 "name": "라우릴피이지-10트리스(트라이메틸실록시)실릴에틸다이메티콘",
 "eng": "Lauryl PEG-10 Tris(Trimethylsiloxy)silylethyl Dimethicone",
-"tags": [],
+"tags": [
+"실리콘"
+],
 "warn": [],
 "notes": [
 "실리콘 제형에서 물과 기름을 섞어 줘요."
@@ -9816,7 +9866,9 @@
 {
 "name": "다이메티콘/피이지-10/15크로스폴리머",
 "eng": "Dimethicone/PEG-10/15 Crosspolymer",
-"tags": [],
+"tags": [
+"실리콘"
+],
 "warn": [],
 "notes": [
 "실리콘 제형에서 물과 기름을 섞어 줘요."
@@ -9826,7 +9878,9 @@
 {
 "name": "폴리글리세릴-3폴리다이메틸실록시에틸다이메티콘",
 "eng": "Polyglyceryl-3 Polydimethylsiloxyethyl Dimethicone",
-"tags": [],
+"tags": [
+"실리콘"
+],
 "warn": [],
 "notes": [
 "실리콘 제형에서 물과 기름을 섞어 줘요."
@@ -9836,7 +9890,9 @@
 {
 "name": "다이페닐실록시페닐트라이메티콘",
 "eng": "Diphenylsiloxy Phenyl Trimethicone",
-"tags": [],
+"tags": [
+"실리콘"
+],
 "warn": [],
 "notes": [
 "윤기를 더하는 실리콘이에요."
@@ -9846,7 +9902,9 @@
 {
 "name": "다이메티콘/폴리글리세린-3크로스폴리머",
 "eng": "Dimethicone/Polyglycerin-3 Crosspolymer",
-"tags": [],
+"tags": [
+"실리콘"
+],
 "warn": [],
 "notes": [
 "매끄럽게 마무리하는 실리콘 고분자예요."
