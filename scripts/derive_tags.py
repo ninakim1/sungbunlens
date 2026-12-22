@@ -17,3 +17,7 @@ for x in e:
   x['tags']=t
 json.dump(e,open('data/easy.json','w'),ensure_ascii=False,indent=0)
 import collections;print('바뀐 성분',ch);print(collections.Counter(k for x in e for k in x['tags']).most_common())
+
+# EU 알레르기 표시 성분도 같이 갱신
+import subprocess as _sp, sys as _sys
+_sp.run([_sys.executable, "scripts/eu_allergen.py"], check=True)
