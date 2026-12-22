@@ -67,7 +67,7 @@ const track = a => { try { const items = a.filter(x => !x.e).map(x => x.n ? { na
 
 /* ---------- 공통 조각 ---------- */
 const badge = (t, warn) => `<span class="inline-flex items-center h-6 px-gutter-sm border rounded-sm font-label text-[12px] leading-none whitespace-nowrap ${warn ? 'border-light-error text-light-error bg-light-surface-container-lowest' : 'border-light-outline-variant text-light-on-surface bg-light-surface-container-low'}">${esc(t)}</span>`;
-const badges = x => { const r = x.e && x.e[5]; const tt = T(x); return [...tt.filter(t => !inRole(t, r) && !(t.endsWith(' 계열') && tt.some(o => o !== t && o.includes(t.replace(' 계열', ''))))).map(t => badge(t))].join(' '); };
+const badges = x => { const tt = T(x); return [...tt.filter(t => !(t.endsWith(' 계열') && tt.some(o => o !== t && o.includes(t.replace(' 계열', ''))))).map(t => badge(t))].join(' '); };
 /* 역할 한 줄(굵은 글자). 같은 말이 태그에도 있으면 태그 쪽을 숨겨 한 번만 보이게 함 */
 const WARN = { '알레르기 유발 성분': '식약처가 정한 알레르기 유발 성분이에요. 일정 함량을 넘으면 전성분에 따로 적어야 해요.' };
 const warnText = x => W(x).filter(k => WARN[k]).map(k => `<span class="block mt-1 font-body text-label-sm text-light-error">※ ${WARN[k]}</span>`).join(''); // 주의 안내: 태그 대신 설명 아래 ※ 한 줄
@@ -237,7 +237,7 @@ const initDict = () => {
     const s = norm(q.value), sort = $('dsort').value;
     let L = D.filter(e => (cat === '전체' || e[2].includes(cat)) && (!s || norm(e[0]).includes(s) || norm(e[1]).includes(s)));
     L.sort((x, y) => sort === 'en' ? String(x[1]).localeCompare(String(y[1])) : sort === 'rev' ? y[0].localeCompare(x[0], 'ko') : x[0].localeCompare(y[0], 'ko'));
-    let html = L.slice(0, 300).map(e => row(e[0], e[1], e[2].filter(t => !inRole(t, e[5])), [], roleText(e[5]) + e[4].map(esc).join(' ') + warnText({ e }))).join('');
+    let html = L.slice(0, 300).map(e => row(e[0], e[1], e[2], [], roleText(e[5]) + e[4].map(esc).join(' ') + warnText({ e }))).join('');
     if (s && cat === '전체') {
       const seen = new Set(L.map(e => e[0])), more = [];
       for (const v of new Set(N.values())) { if (more.length >= 40) break; if (!seen.has(v[0]) && (norm(v[0]).includes(s) || norm(v[1]).includes(s))) more.push(v); }
