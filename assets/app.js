@@ -82,9 +82,9 @@ const noteHtml = (n, el = 'span') => `<${el} class="nt${n[0] === '주의' ? ' w'
 const DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>';
 /* id: 펼침 칸 id, no: 순서 번호, eng: 영문명을 이름 아래에 표시(사전) */
 const row = (x, id, { no, eng } = {}) => {
-  const tags = T(x).map(tagOf), role = (x.e && x.e[5]) || '', same = tags.some(([a, b]) => a === role || (b && `${a}(${b})` === role));
+  const tags = T(x).map(tagOf), role = (x.e && x.e[5]) || '';
   const desc = x.e ? x.e[4].join(' ') : x.n ? '쉬운 설명을 준비하고 있어요.' : '식약처 목록에 없는 표기예요. 오타나 다른 이름일 수 있어요.';
-  const body = `${no == null ? '' : `<span class="no">${String(no).padStart(2, '0')}</span>`}<span class="nm"><b>${esc(nm(x))}</b>${eng && en(x) ? `<span class="en">${esc(en(x))}</span>` : ''}</span><span class="tg${tags.length ? '' : ' z'}">${tags.map(tagHtml).join('') || '<span aria-hidden="true">—</span>'}</span><span class="bd">${role && !same ? `<span class="rl">${esc(role)}</span>` : ''}<span class="ds">${esc(desc)}</span>${notesOf(x).map(n => noteHtml(n)).join('')}</span>`;
+  const body = `${no == null ? '' : `<span class="no">${String(no).padStart(2, '0')}</span>`}<span class="nm"><b>${esc(nm(x))}</b>${eng && en(x) ? `<span class="en">${esc(en(x))}</span>` : ''}</span><span class="tg${tags.length ? '' : ' z'}">${tags.map(tagHtml).join('') || '<span aria-hidden="true">—</span>'}</span><span class="bd">${role ? `<span class="rl">${esc(role)}</span>` : ''}<span class="ds">${esc(desc)}</span>${notesOf(x).map(n => noteHtml(n)).join('')}</span>`;
   if (!x.n) return `<div class="rw">${body}</div>`;
   return `<button type="button" class="rw" aria-expanded="false" aria-controls="${id}">${body}<span class="mo"><span class="mt">식약처 정보</span>${DOWN}</span></button><div class="inf" id="${id}" hidden><p>식약처 정보</p><dl><div><dt>표준명</dt><dd>${esc(x.n[0])}</dd></div>${x.n[1] ? `<div><dt>영문명</dt><dd>${esc(x.n[1])}</dd></div>` : ''}<div><dt>정의</dt><dd class="mfdef" data-k="${esc(x.n[0])}">불러오는 중…</dd></div></dl></div>`;
 };
