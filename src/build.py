@@ -4,7 +4,7 @@ import json, re, html, os, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = lambda s: html.escape(str(s), quote=True)
 G = json.load(open(f'{R}/data/guides.json'))
-THUMB = json.load(open(f'{R}/src/thumbs.json'))
+THUMB = {}  # 사진 사용 안 함 (디자인 기준)
 NAMES = len({r[0] for r in json.load(open(f'{R}/data/names.json'))})
 NOINDEX = '<meta name="robots" content="noindex, nofollow">'  # 12/25 공개 때 지움
 
@@ -63,7 +63,7 @@ def page(fn, title, desc, active, body, root=''):
     open(f'{R}/{fn}', 'w').write(head(title, desc, root) + header(active, root) + body + footer(root))
 
 def ph(kicker, title, lede):
-    return f'''<div class="flex flex-col gap-gutter-xs"><span class="font-mono text-mono-sm text-light-secondary uppercase">{kicker}</span><h1 class="font-headline text-headline-lg text-light-on-surface break-keep">{title}</h1><p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant break-keep [text-wrap:pretty]">{lede}</p></div>'''
+    return f'''<div class="flex flex-col gap-gutter-xs"><h1 class="font-headline text-headline-lg text-light-on-surface break-keep">{title}</h1><p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant break-keep [text-wrap:pretty]">{lede}</p></div>'''
 
 BTN = 'inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded-sm font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2'
 SBTN = 'px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-sm font-label text-label-sm text-light-on-surface hover:border-light-primary'
@@ -83,7 +83,7 @@ def imgbox(sfx, ta):
 POP = [('나이아신아마이드', 'NIACINAMIDE', '기능성 원료'), ('징크옥사이드', 'ZINC OXIDE', '무기자차'), ('소듐하이알루로네이트', 'SODIUM HYALURONATE', '히알루론산 계열'), ('살리실릭애씨드', 'SALICYLIC ACID', 'BHA')]
 home = f'''<section class="border-b border-light-primary bg-light-surface-container-lowest"><div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin"><div class="grid grid-cols-1 lg:grid-cols-12 border-x border-light-outline-variant">
 <div class="lg:col-span-8 p-gutter-lg md:p-section lg:border-r border-b lg:border-b-0 border-light-outline-variant flex flex-col justify-between gap-gutter-lg md:gap-gutter-xl">
-<div class="flex flex-col gap-gutter-md"><span class="font-mono text-mono-sm text-light-secondary uppercase">SUNGBUN LENS / COSMETIC INGREDIENT INDEX</span>
+<div class="flex flex-col gap-gutter-md">
 <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-primary break-keep text-balance">보기 어려운 화장품 성분,<br>검색만 하면 쉬운 말로 볼 수 있어요.</h1>
 <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl break-keep">복잡한 영문 표기와 화학 명칭을 일상 언어로 풀어&nbsp;드려요. 전성분을 붙여넣거나 성분명을 검색해 성분의 역할과 확인할 점을 바로 살펴보세요.</p></div>
 <div class="flex flex-col gap-gutter-md"><form id="homeSearch" class="flex flex-col sm:flex-row gap-gutter-sm" role="search"><label class="relative flex-1 flex items-center"><span class="sr-only">성분 검색</span><span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3.5 pointer-events-none">search</span>
@@ -96,9 +96,9 @@ home = f'''<section class="border-b border-light-primary bg-light-surface-contai
 <div class="px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between"><span class="font-body text-body-md text-light-on-surface-variant">두 제품 전성분 대조</span><a href="compare.html" class="font-label text-label-sm text-light-primary hover:text-light-secondary underline">비교하기 열기</a></div></div>
 </div></div></section>
 <section class="bg-light-surface py-gutter-xl md:py-section-lg"><div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-lg md:gap-gutter-xl">
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-light-primary pb-gutter-md"><div class="flex flex-col gap-1"><span class="font-mono text-mono-sm text-light-secondary uppercase">INGREDIENT GUIDE</span><h2 class="font-headline text-headline-lg text-light-primary">성분 가이드</h2></div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-light-primary pb-gutter-md"><div class="flex flex-col gap-1"><h2 class="font-headline text-headline-lg text-light-primary">성분 가이드</h2></div>
 <div class="flex items-center justify-between gap-gutter-md md:gap-gutter-lg"><div id="guideTabs" role="tablist" aria-label="가이드 카테고리" class="flex items-center gap-gutter-md md:gap-gutter-lg overflow-x-auto"></div><a href="guide.html" class="hidden sm:inline-flex items-center gap-1 font-label text-label-sm text-light-primary hover:text-light-secondary whitespace-nowrap">전체보기 {ARROW}</a></div></div>
-<div id="guideCards" data-limit="6" class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-light-outline-variant bg-light-surface-container-lowest"></div></div></section>'''
+<div id="guideCards" data-limit="6" class="flex flex-col border-t border-light-outline-variant"></div></div></section>'''
 page('index.html', '성분렌즈 · 화장품 전성분 쉬운 해석', '화장품 전성분을 붙여넣거나 성분을 검색하면 쉬운 말로 풀어 주는 무료 성분 해석 사이트', 'index.html', home)
 
 # ---------------- 전성분 분석 ----------------
@@ -170,7 +170,7 @@ guide = f'''<section class="border-b border-light-outline-variant bg-light-surfa
 </div></section>
 <section class="bg-light-surface"><div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-lg">
 <div id="guideTabs" role="tablist" aria-label="가이드 카테고리" class="flex items-center gap-gutter-lg border-b border-light-outline-variant overflow-x-auto"></div>
-<div id="guideCards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-light-outline-variant"></div></div></section>'''
+<div id="guideCards" class="flex flex-col border-t border-light-outline-variant"></div></div></section>'''
 page('guide.html', '성분 가이드 · 성분렌즈', '선크림, 각질 케어, 히알루론산 등 성분표를 읽는 기준을 정리한 가이드 글', 'guide.html', guide)
 
 # ---------------- 가이드 글 ----------------
@@ -204,7 +204,7 @@ for gi, g in enumerate(G):
     body = ''.join(out)
     intro_end = body.find('</div><div id="s1"')
     intro, rest = (body[:intro_end], body[intro_end:]) if intro_end >= 0 else (body, '')
-    tk = f'<div class="bg-light-surface-container-lowest border border-light-outline-variant border-l-4 border-l-light-primary p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm"><span class="font-mono text-mono-sm text-light-primary uppercase">KEY TAKEAWAYS</span><ul class="flex flex-col gap-gutter-xs list-disc pl-5 font-body text-body-md break-keep">' + ''.join(f'<li>{im(x)}</li>' for x in take) + '</ul></div>' if take else ''
+    tk = f'<div class="bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm"><span class="font-label text-label-lg">핵심 요약</span><ul class="flex flex-col gap-gutter-xs list-disc pl-5 font-body text-body-md break-keep">' + ''.join(f'<li>{im(x)}</li>' for x in take) + '</ul></div>' if take else ''
     rf = f'<details class="border-t border-light-outline-variant pt-gutter-md"><summary class="cursor-pointer list-none font-label text-label-lg">참고자료 · {len(refs)}건</summary><ol class="mt-gutter-sm list-decimal pl-5 flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">' + ''.join(f'<li><a href="{E(u)}" target="_blank" rel="noopener" class="hover:text-light-secondary underline-offset-2 hover:underline break-keep">{E(t)}</a></li>' for t, u in refs) + '</ol></details>' if refs else ''
     toc = ''.join(f'<li><a href="#s{i+1}" class="block py-gutter-sm border-b border-light-outline-variant last:border-0 font-label text-label-lg hover:text-light-secondary break-keep">{i+1:02d}. {E(h)}</a></li>' for i, h in enumerate(heads))
     img = THUMB.get(g['id'])
@@ -215,8 +215,8 @@ for gi, g in enumerate(G):
     art = f'''{hero}<section class="bg-light-surface"><div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section"><div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
 <article class="lg:col-span-8 flex flex-col gap-gutter-xl md:gap-section"><div class="flex flex-col gap-gutter-lg">{intro}{tk}{rest}</div>{rf}
 <p class="font-body text-label-sm text-light-on-surface-variant border-t border-light-outline-variant pt-gutter-md break-keep">제품의 사용감에는 개인차가 있어요. 이 글은 일반적인 정보로, 의학적 진단이나 치료를 대신하지 않아요.</p></article>
-<aside class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-gutter-lg">{f'<nav aria-label="목차" class="bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md md:p-gutter-lg"><span class="font-mono text-mono-sm text-light-on-surface-variant uppercase">TABLE OF CONTENTS</span><ol class="mt-gutter-sm">{toc}</ol></nav>' if heads else ''}
-<div class="bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm"><span class="font-mono text-mono-sm text-light-secondary uppercase">CHECK INGREDIENTS</span><span class="font-title text-title-md break-keep">내 제품 전성분으로 확인하기</span><p class="font-body text-body-md text-light-on-surface-variant break-keep">전성분을 붙여넣으면 이 글에서 다룬 성분이 몇 번째에 들어 있는지 바로 볼 수 있어요.</p><a href="../check.html" class="{BTN}">{E(g.get('cta') or '전성분 붙여넣어 분석하기')} {ARROW}</a></div></aside>
+<aside class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-gutter-lg">{f'<nav aria-label="목차" class="bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md md:p-gutter-lg"><span class="font-label text-label-lg">목차</span><ol class="mt-gutter-sm">{toc}</ol></nav>' if heads else ''}
+<div class="bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm"><span class="font-title text-title-md break-keep">내 제품 전성분으로 확인하기</span><p class="font-body text-body-md text-light-on-surface-variant break-keep">전성분을 붙여넣으면 이 글에서 다룬 성분이 몇 번째에 들어 있는지 바로 볼 수 있어요.</p><a href="../check.html" class="{BTN}">{E(g.get('cta') or '전성분 붙여넣어 분석하기')} {ARROW}</a></div></aside>
 </div></div></section>'''
     page(f'guide/{g["id"]}.html', f'{g["title"]} · 성분렌즈', g['sum'], 'guide.html', art, '../')
 

@@ -69,11 +69,11 @@ const ROLE = { 수분: '보습·기제', 보습: '보습·기제', 유분: '유�
 const track = a => { try { const items = a.filter(x => !x.e).map(x => x.n ? { name: x.n[0], kind: 'none' } : { name: x.raw, kind: 'unknown' }); fetch(ROOT + 'api/miss', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items }) }).catch(() => {}); } catch (e) {} };
 
 /* ---------- 공통 조각 ---------- */
-const badge = (t, warn) => `<span class="inline-flex items-center h-6 px-gutter-sm border rounded-sm font-label text-[12px] leading-none whitespace-nowrap ${warn ? 'border-light-error text-light-error bg-light-surface-container-lowest' : 'border-light-outline-variant text-light-on-surface bg-light-surface-container-low'}">${esc(t)}</span>`;
+const badge = (t, warn) => `<span class="inline-flex items-center h-6 px-gutter-sm border rounded-sm font-label text-label-sm leading-none whitespace-nowrap ${warn ? 'border-light-error text-light-error bg-light-surface-container-lowest' : 'border-light-outline-variant text-light-on-surface bg-light-surface-container-low'}">${esc(t)}</span>`;
 /* 태그 묶음: 비타민A·B5·C·E → 비타민, AHA·BHA·PHA·LHA → 각질 케어, 히알루론산 두 종류 → 히알루론산 (성분사전 탭 기준) */
 const grp = t => /^비타민/.test(t) ? '비타민' : /^[ABPL]HA$/.test(t) ? '각질 케어' : /히알루론산/.test(t) ? '히알루론산' : t;
 const sub = t => /^비타민(.+)/.test(t) ? t.replace('비타민', '') : /^[ABPL]HA$/.test(t) ? t : t === '저분자 히알루론산' ? '저분자' : '';
-const tagB = t => sub(t) ? `<span class="inline-flex items-center gap-1 h-6 px-gutter-sm border border-light-outline-variant rounded-sm bg-light-surface-container-low font-label text-[12px] leading-none text-light-on-surface whitespace-nowrap">${esc(grp(t))}<span class="font-mono text-[10px] text-light-on-surface-variant">${esc(sub(t))}</span></span>` : badge(t);
+const tagB = t => sub(t) ? `<span class="inline-flex items-center gap-1 h-6 px-gutter-sm border border-light-outline-variant rounded-sm bg-light-surface-container-low font-label text-label-sm leading-none text-light-on-surface whitespace-nowrap">${esc(grp(t))}<span class="font-mono text-label-sm text-light-on-surface-variant">${esc(sub(t))}</span></span>` : badge(t);
 const badges = x => { const tt = T(x); return [...tt.filter(t => !(t.endsWith(' 계열') && tt.some(o => o !== t && o.includes(t.replace(' 계열', ''))))).map(tagB)].join(' '); };
 /* 역할 한 줄(굵은 글자). 같은 말이 태그에도 있으면 태그 쪽을 숨겨 한 번만 보이게 함 */
 const WARN = { '알레르기 유발 성분': 1 };
@@ -88,7 +88,7 @@ const warnText = x => { const o = [];
   if (W(x).includes('EU 알레르기 표시 성분')) o.push(NOTE_LINE('참고', 'EU에서 알레르기 표시 대상으로 정한 향료 성분이에요. 일정 함량을 넘으면 전성분에 따로 적어야 해요.'));
   if (malCheck(x)) o.push(NOTE_LINE('참고', '탄소 12~24개 지방산 계열이라 말라세지아의 먹이가 될 수 있다고 알려진 성분이에요. 근거는 실험실 연구 수준이에요.'));
   return o.join(''); };
-const roleText = r => r ? `<span class="block mb-0.5 font-body text-[12px] leading-tight font-normal text-light-outline">${esc(r)}</span>` : ''; // 역할: 이름·설명과 구분되게 작고 연한 글자로 한 줄
+const roleText = r => r ? `<span class="block mb-0.5 font-body text-label-sm leading-tight font-normal text-light-outline">${esc(r)}</span>` : ''; // 역할: 이름·설명과 구분되게 작고 연한 글자로 한 줄
 const inRole = (t, r) => !!r && norm(r).includes(norm(t));
 const easyText = x => x.e ? roleText(x.e[5]) + x.e[4].map(esc).join(' ') + warnText(x) : x.n ? '<span class="text-light-outline">쉬운 설명 준비 중이에요. 눌러서 식약처 정보를 볼 수 있어요.</span>' : '<span class="text-light-error">식약처 목록에 없는 표기예요. 오타나 다른 이름일 수 있어요.</span>';
 const detail = x => `<div class="flex flex-col gap-gutter-sm">${x.n ? `<p class="font-body text-body-md text-light-on-surface-variant"><b class="text-light-on-surface">식약처 정보</b> · 표준명 ${esc(x.n[0])}${x.n[1] ? ' · ' + esc(x.n[1]) : ''}</p><p class="mfdef font-body text-body-md text-light-on-surface-variant" data-k="${esc(x.n[0])}">정의 불러오는 중…</p>` : ''}</div>`;
@@ -186,7 +186,7 @@ const initCheck = () => {
     const vis = rows.filter(x => role === '전체' || (role === '체크 필요' ? W(x).some(k => WARN[k]) : x.c.map(c => ROLE[c]).includes(role)));
     $('rowsA').innerHTML = vis.map(x => `<tr class="block md:table-row p-gutter-md md:p-0 hover:bg-light-surface-container-low cursor-pointer" data-i="${x.i}">
 <td class="block md:table-cell pb-gutter-xs md:py-gutter-md md:px-0 md:text-center font-mono text-mono-sm text-light-secondary md:text-light-on-surface-variant tabular-nums align-top"><span class="md:hidden mr-1">NO.</span><span class="md:leading-6 md:inline-block">${pad(x.i + 1)}</span></td>
-<td class="block md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md align-top"><div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface">${esc(nm(x))}</span><span class="font-mono text-mono-sm text-light-on-surface-variant uppercase">${esc(en(x))}</span></div></td>
+<td class="block md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md align-top"><div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface">${esc(nm(x))}</span><span class="font-mono text-mono-sm text-light-on-surface-variant">${esc(en(x))}</span></div></td>
 <td class="block md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md align-top"><div class="flex flex-wrap gap-gutter-xs">${badges(x) || '<span class="font-label text-label-sm text-light-outline">—</span>'}</div></td>
 <td class="block md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md font-body text-body-md text-light-on-surface-variant break-keep align-top">${easyText(x)}</td></tr>
 <tr class="hidden bg-light-surface-container-low" data-d="${x.i}"><td colspan="4" class="block md:table-cell p-gutter-md">${detail(x)}</td></tr>`).join('') || '<tr><td colspan="4" class="p-gutter-md font-body text-body-md text-light-on-surface-variant">해당하는 성분이 없어요.</td></tr>';
@@ -230,7 +230,7 @@ const initCompare = () => {
 <div class="flex items-center gap-gutter-sm"><div class="w-full max-w-[220px] h-2 bg-light-surface-container"><div class="h-2 bg-light-secondary" style="width:${pb[k].length / mx * 100}%"></div></div><span class="font-mono text-mono-sm tabular-nums">${pb[k].length}개</span></div></summary>
 <div class="pb-gutter-md grid gap-gutter-xs font-body text-body-md text-light-on-surface-variant break-keep"><p><b class="text-light-on-surface">공통</b> · ${pos(pa[k].filter(([x]) => kb2.has(key(x))))}</p><p><b class="text-light-on-surface">A에만</b> · ${pos(pa[k].filter(([x]) => !kb2.has(key(x))))}</p><p><b class="text-light-on-surface">B에만</b> · ${pos(pb[k].filter(([x]) => !ka2.has(key(x))))}</p></div></details>`; }).join('');
     const sa = summary(a, kind), sb = summary(b, kind);
-    $('chkC').innerHTML = sa.map((r, i) => `<tr class="border-b border-light-outline-variant ${r[1] !== sb[i][1] ? 'font-bold' : ''}"><td class="py-gutter-sm px-gutter-md font-body text-body-md text-light-on-surface-variant">${r[0]}</td><td class="py-gutter-sm px-gutter-md font-body text-body-md">${esc(r[1])}</td><td class="py-gutter-sm px-gutter-md font-body text-body-md">${esc(sb[i][1])}</td></tr>`).join('');
+    $('chkC').innerHTML = sa.map((r, i) => `<tr class="border-b border-light-outline-variant ${r[1] !== sb[i][1] ? 'font-semibold' : ''}"><td class="py-gutter-sm px-gutter-md font-body text-body-md text-light-on-surface-variant">${r[0]}</td><td class="py-gutter-sm px-gutter-md font-body text-body-md">${esc(r[1])}</td><td class="py-gutter-sm px-gutter-md font-body text-body-md">${esc(sb[i][1])}</td></tr>`).join('');
     /* 상세 비교 칸: 성분명 + 오른쪽 태그 하나(비교 분류) + 쉬운 설명 한 줄. */
     const cell = (x, side) => x ? `<div class="flex flex-col gap-1"><div class="flex items-start justify-between gap-gutter-sm"><span class="font-title text-title-md text-light-on-surface break-keep">${esc(nm(x))}</span><span class="shrink-0 flex flex-wrap justify-end gap-1">${badges(x)}</span></div><span class="font-body text-body-md text-light-on-surface-variant break-keep">${x.e ? roleText(x.e[5]) + x.e[4].map(esc).join(' ') + warnText(x) : x.n ? '쉬운 설명 준비 중이에요.' : '식약처 목록에 없는 표기예요.'}</span></div>` : '';
     const n = Math.max(a.length, b.length);
@@ -247,7 +247,7 @@ const initDict = () => {
   const CATS = ['전체', '유기자차', '무기자차', '각질 케어', '기능성 원료', '비타민', '히알루론산', '세라마이드', '펩타이드', '시카', '발효 유래', '콜라겐', '실리콘'];
   const tabs = () => $('dtabs').innerHTML = CATS.map(c => `<button role="tab" data-c="${c}" aria-selected="${c === cat}" class="pb-gutter-sm border-b-2 ${c === cat ? 'border-light-primary text-light-primary' : 'border-transparent text-light-on-surface-variant hover:text-light-on-surface'} font-label text-label-lg whitespace-nowrap">${c}</button>`).join('');
   const row = (n, e, tags, warn, text, extra) => `<tr class="block md:table-row p-gutter-md md:p-0 border-b border-light-outline-variant hover:bg-light-surface-container-low">
-<td class="block md:table-cell md:py-gutter-md md:px-gutter-md align-top"><div class="flex flex-col"><span class="font-title text-title-md">${esc(n)}</span><span class="font-mono text-mono-sm text-light-on-surface-variant uppercase">${esc(e)}</span></div></td>
+<td class="block md:table-cell md:py-gutter-md md:px-gutter-md align-top"><div class="flex flex-col"><span class="font-title text-title-md">${esc(n)}</span><span class="font-mono text-mono-sm text-light-on-surface-variant">${esc(e)}</span></div></td>
 <td class="block md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md align-top"><div class="flex flex-wrap gap-gutter-xs">${tags.filter(t => !(t.endsWith(' 계열') && tags.some(o => o !== t && o.includes(t.replace(' 계열', ''))))).map(tagB).join(' ')} ${warn.map(t => badge(t, 1)).join(' ')}</div></td>
 <td class="block md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md font-body text-body-md text-light-on-surface-variant break-keep align-top">${text}${extra || ''}</td></tr>`;
   const draw = () => ready.then(() => {
@@ -279,14 +279,14 @@ const initGuides = () => {
     const limit = +box.dataset.limit || 99;
     const draw = () => {
       const L = G.filter(g => cat === '전체' || g.tag === cat).slice(0, limit);
-      box.innerHTML = L.map((g, i) => `<a href="${ROOT}guide/${g.id}.html" class="group bg-light-surface-container-lowest p-gutter-md md:p-gutter-lg border-r border-b border-light-outline-variant flex flex-col gap-gutter-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
-<span class="font-mono text-mono-sm text-light-secondary">G-${pad(G.indexOf(g) + 1)} · ${esc(g.tag)}${g.draft ? ' · 초안' : ''}</span>
+      box.innerHTML = L.map((g, i) => `<a href="${ROOT}guide/${g.id}.html" class="group py-gutter-md md:py-gutter-lg border-b border-light-outline-variant flex flex-col gap-gutter-xs hover:bg-light-surface-container transition-colors duration-state-change">
+<span class="font-label text-label-sm text-light-on-surface-variant">${esc(g.tag)}${g.draft ? ' · 초안' : ''}</span>
 <h3 class="font-title text-title-md text-light-primary group-hover:text-light-secondary transition-colors break-keep">${esc(g.title)}</h3>
 <p class="font-body text-body-md text-light-on-surface-variant break-keep">${esc(g.sum)}</p></a>`).join('');
       const t = $('guideTabs'); if (t) t.innerHTML = cats.map(c => `<button role="tab" data-c="${esc(c)}" aria-selected="${c === cat}" class="font-label text-label-sm border-b-2 pb-1 whitespace-nowrap ${c === cat ? 'text-light-secondary border-light-secondary' : 'text-light-on-surface-variant hover:text-light-primary border-transparent'}">${esc(c)}${c === '전체' ? ` (${G.length})` : ''}</button>`).join('');
     };
     const t = $('guideTabs'); t && t.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { cat = b.dataset.c; draw(); } });
-    const f = $('guideFeat'); if (f && G[0]) { const g = G[0]; f.innerHTML = `<span class="font-mono text-mono-sm text-light-secondary uppercase">${esc(g.tag)} · 추천 아티클</span><h2 class="font-headline text-headline-lg text-light-primary break-keep">${esc(g.title)}</h2><p class="font-body text-body-lg text-light-on-surface-variant break-keep">${esc(g.sum)}</p><a href="${ROOT}guide/${g.id}.html" class="self-start inline-flex items-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded-sm font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change">아티클 읽기 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>`; }
+    const f = $('guideFeat'); if (f && G[0]) { const g = G[0]; f.innerHTML = `<span class="font-label text-label-sm text-light-on-surface-variant">${esc(g.tag)} · 추천 아티클</span><h2 class="font-headline text-headline-lg text-light-primary break-keep">${esc(g.title)}</h2><p class="font-body text-body-lg text-light-on-surface-variant break-keep">${esc(g.sum)}</p><a href="${ROOT}guide/${g.id}.html" class="self-start inline-flex items-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded-sm font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change">아티클 읽기 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>`; }
     draw();
   }).catch(() => {});
 };
