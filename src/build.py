@@ -110,7 +110,7 @@ page('compare.html', '비교하기 · 성분렌즈', '두 화장품의 전성분
 
 # ---------------- 성분사전 ----------------
 dct = f'''<section class="res dc"><h1>성분사전</h1><p class="lead">한글명이나 영문 INCI 이름으로 검색해 성분이 무엇이고 화장품에 왜 들어가는지 찾아보세요.</p>
-<div class="disc-d"><p class="tot">성분사전에 등록된 성분 : <b><span id="dtotal">{len(EASY):,}</span>개</b></p><p class="fine">쉬운 설명이 있는 성분을 먼저 보여 줘요. 검색하면 식약처 목록 {NAMES:,}개 중 이름이 맞는 성분도 함께 나와요.</p><p class="fine">쉬운 설명이 아직 없는 성분은 검색하시면 보통 1주일 안에 설명을 추가해요. 식약처 목록에 없는 이름은 추가되지 않을 수 있어요.</p></div>
+<div class="disc-d"><p class="tot">쉬운 설명이 있는 성분 : <b><span id="dtotal">{len(EASY):,}</span>개</b></p><p class="fine">식약처에 등록된 성분 {NAMES:,}개를 검색할 수 있어요.</p><p class="fine">아직 쉬운 설명이 없는 성분은 검색해 주시면 보통 1주일 안에 등록돼요.</p></div>
 <form class="find" id="dform" role="search">{I_FIND}<input id="dq" type="search" aria-label="성분 검색" placeholder="성분명 검색 (예: 나이아신아마이드)"><button>성분 찾기</button></form>
 <div class="bar"><div class="tabs" id="dtabs" role="group" aria-label="성분 분류로 골라 보기"></div><label class="fine">정렬 <select id="dsort"><option value="ko">가나다순</option><option value="rev">가나다 역순</option><option value="en">영문 이름순</option></select></label></div>
 <div class="hd" aria-hidden="true"><span>성분명</span><span>분류</span><span>쉬운 설명</span><span></span></div><ul class="rows" id="drows"></ul></section>'''
