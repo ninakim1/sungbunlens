@@ -101,7 +101,8 @@ export default function Guides({path, guides}: {path: string; guides: GuideMeta[
   if (ALT === 2) {
     return (
       <Site path={path}>
-        <Band white><VStack gap={10}><PageTitle title="성분 가이드">{intro}</PageTitle><LeadAndList guides={guides.slice(0, 5)} /><Divider /><GuideList guides={guides.slice(5)} /></VStack></Band>
+        <Band white><VStack gap={10}><PageTitle title="성분 가이드">{intro}</PageTitle><LeadAndList guides={guides.slice(0, 5)} /></VStack></Band>
+        <Band><GuideList guides={guides.slice(5)} /></Band>
       </Site>
     );
   }
