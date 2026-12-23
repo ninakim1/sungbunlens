@@ -76,7 +76,10 @@ const sub = t => /^비타민(.+)/.test(t) ? t.replace('비타민', '') : /^[ABPL
 const tagName = t => sub(t) ? grp(t) + ' ' + sub(t) : t;
 const tagsOf = tt => tt.filter(t => !(t.endsWith(' 계열') && tt.some(o => o !== t && o.includes(t.replace(' 계열', ''))))).map(tagName);
 /* 분류 칸에는 분류 태그만. 역할(보습제·피부컨디셔닝제 등)은 태그로 쓰지 않고 쉬운 설명 위에 작은 회색 글자로 */
-const badges = x => tagsOf(T(x)).map(t => chip(t, 1)).join('');
+const badge = (t, warn) => `<span class="inline-flex items-center h-6 px-gutter-sm border rounded-sm font-label text-[12px] leading-none whitespace-nowrap ${warn ? 'border-light-error text-light-error bg-light-surface-container-lowest' : 'border-light-outline-variant text-light-on-surface bg-light-surface-container-low'}">${esc(t)}</span>`;
+const tagB = t => sub(t) ? `<span class="inline-flex items-center gap-1 h-6 px-gutter-sm border border-light-outline-variant rounded-sm bg-light-surface-container-low font-label text-[12px] leading-none text-light-on-surface whitespace-nowrap">${esc(grp(t))}<span class="font-mono text-[10px] text-light-on-surface-variant">${esc(sub(t))}</span></span>` : badge(t);
+const tagRow = tt => tt.filter(t => !(t.endsWith(' 계열') && tt.some(o => o !== t && o.includes(t.replace(' 계열', ''))))).map(tagB).join(' ');
+const badges = x => tagRow(T(x));
 const roleText = r => r ? `<span class="block mb-0.5 font-body text-label-sm font-medium text-light-on-surface-variant">${esc(r)}</span>` : '';
 const WARN = { '알레르기 유발 성분': 1 };
 /* 주의(식약처 고시 근거) / 참고(공개 연구 근거) 안내 */
@@ -248,7 +251,7 @@ const initDict = () => {
   const tabs = () => $('dtabs').innerHTML = CATS.map(c => `<button role="tab" data-c="${c}" aria-selected="${c === cat}" class="pb-gutter-sm border-b-2 ${c === cat ? 'border-light-primary text-light-primary' : 'border-transparent text-light-on-surface-variant hover:text-light-on-surface'} font-label text-label-lg whitespace-nowrap">${c}</button>`).join('');
   const row = (n, e, tags, role, text, extra) => { const tt = tagsOf(tags); return `<tr class="block md:table-row p-gutter-md md:p-0 hover:bg-light-surface-container-low transition-colors duration-state-change">
 <td class="block md:table-cell md:py-gutter-md md:px-gutter-md"><div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface">${esc(n)}</span><span class="font-mono text-mono-sm text-light-on-surface-variant uppercase [overflow-wrap:anywhere]">${esc(e)}</span></div></td>
-<td class="${tt.length ? 'block' : 'hidden'} md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md md:border-l md:border-light-outline-variant"><div class="flex flex-wrap md:flex-col gap-x-gutter-sm gap-y-0.5">${tt.map(t => `<span class="font-label text-label-sm text-light-secondary">${esc(t)}</span>`).join('')}</div></td>
+<td class="${tt.length ? 'block' : 'hidden'} md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md md:border-l md:border-light-outline-variant"><div class="flex flex-wrap gap-gutter-xs">${tagRow(tags)}</div></td>
 <td class="block md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md md:border-l md:border-light-outline-variant font-body text-body-md text-light-on-surface-variant break-keep">${roleText(role)}${text}${extra || ''}</td></tr>`; };
   const draw = () => ready.then(() => {
     const s = norm(q.value), sort = $('dsort').value;
