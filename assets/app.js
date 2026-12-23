@@ -43,7 +43,7 @@ const ACT = /(펩타이드|레티|아스코|나이아신|아데노신|살리실|
 const roleOf = x => (x.e && x.e[5]) || '';
 const TAB = {
   '기능·활성': x => T(x).some(k => k.startsWith('기능성 원료')) || (ACT.test(nm(x)) && !/자외선|착향제|유연제|보습제/.test(roleOf(x))),
-  '보습': x => /보습제/.test(roleOf(x)),
+  '보습': x => /보습제/.test(roleOf(x)) || T(x).includes('세라마이드') || /판테놀$/.test(nm(x)),
   '유분·실리콘': x => /유연제|실리콘/.test(roleOf(x)) || T(x).includes('실리콘') || /왁스$|^세레신$/.test(nm(x)),
   '체크 필요': x => W(x).includes('알레르기 유발 성분')
 };
