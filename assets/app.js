@@ -75,9 +75,9 @@ const grp = t => /^비타민/.test(t) ? '비타민' : /^[ABPL]HA$/.test(t) ? '�
 const sub = t => /^비타민(.+)/.test(t) ? t.replace('비타민', '') : /^[ABPL]HA$/.test(t) ? t : t === '저분자 히알루론산' ? '저분자' : '';
 const tagName = t => sub(t) ? grp(t) + ' ' + sub(t) : t;
 const tagsOf = tt => tt.filter(t => !(t.endsWith(' 계열') && tt.some(o => o !== t && o.includes(t.replace(' 계열', ''))))).map(tagName);
-/* 역할(연한 칩) + 분류 태그(테두리 칩). 역할과 태그가 같은 말이면 태그만 한 번 보여 줌 */
-const sameWord = (x, r) => T(x).some(t => [grp(t), sub(t), t.replace(' 계열', '')].some(w => w && norm(r).includes(norm(w))));
-const badges = x => { const r = (x.e && x.e[5]) || ''; return [r && !sameWord(x, r) ? chip(r) : '', ...tagsOf(T(x)).map(t => chip(t, 1))].join(''); };
+/* 분류 칸에는 분류 태그만. 역할(보습제·피부컨디셔닝제 등)은 태그로 쓰지 않고 쉬운 설명 위에 작은 회색 글자로 */
+const badges = x => tagsOf(T(x)).map(t => chip(t, 1)).join('');
+const roleText = r => r ? `<span class="block mb-0.5 font-body text-label-sm font-medium text-light-on-surface-variant">${esc(r)}</span>` : '';
 const WARN = { '알레르기 유발 성분': 1 };
 /* 주의(식약처 고시 근거) / 참고(공개 연구 근거) 안내 */
 const FA = /(라우릭|미리스틱|팔미틱|스테아릭|올레익|리놀레익|리놀레닉|아라키딕|베헤닉|아이소스테아릭)애씨드|(라우레이트|미리스테이트|팔미테이트|스테아레이트|올리에이트|리놀리에이트|베헤네이트|아이소스테아레이트|코코에이트|올리베이트)$|폴리솔베이트|(오일|버터|왁스|밀납|라놀린)$/;
@@ -90,7 +90,7 @@ const warnText = x => { const o = [];
   if (W(x).includes('EU 알레르기 표시 성분')) o.push(NOTE_LINE('참고', 'EU에서 알레르기 표시 대상으로 정한 향료 성분이에요. 일정 함량을 넘으면 전성분에 따로 적어야 해요.'));
   if (malCheck(x)) o.push(NOTE_LINE('참고', '탄소 12~24개 지방산 계열이라 말라세지아의 먹이가 될 수 있다고 알려진 성분이에요. 근거는 실험실 연구 수준이에요.'));
   return o.join(''); };
-const easyText = x => x.e ? x.e[4].map(esc).join(' ') + warnText(x) : x.n ? '<span class="text-light-outline">쉬운 설명 준비 중이에요. 눌러서 식약처 정보를 볼 수 있어요.</span>' : '<span class="text-light-error">식약처 목록에 없는 표기예요. 오타나 다른 이름일 수 있어요.</span>';
+const easyText = x => x.e ? roleText(x.e[5]) + x.e[4].map(esc).join(' ') + warnText(x) : x.n ? '<span class="text-light-outline">쉬운 설명 준비 중이에요. 눌러서 식약처 정보를 볼 수 있어요.</span>' : '<span class="text-light-error">식약처 목록에 없는 표기예요. 오타나 다른 이름일 수 있어요.</span>';
 const detail = x => `<div class="flex flex-col gap-gutter-sm">${x.n ? `<p class="font-body text-body-md text-light-on-surface-variant"><b class="text-light-on-surface">식약처 정보</b> · 표준명 ${esc(x.n[0])}${x.n[1] ? ' · ' + esc(x.n[1]) : ''}</p><p class="mfdef font-body text-body-md text-light-on-surface-variant" data-k="${esc(x.n[0])}">정의 불러오는 중…</p>` : ''}</div>`;
 const fillDefs = root => { const els = root.querySelectorAll('.mfdef:not([data-done])'); if (!els.length) return; loadDef().then(D2 => els.forEach(m => { m.dataset.done = 1; const d = D2[m.dataset.k] || ''; const ok = d && !/다음의 구조를 갖는|구조식/.test(d); m.textContent = ok ? '정의: ' + d.replace(/^이 원료는\s*/, '') : '식약처 정의가 따로 없어요.'; })); };
 /* 오류 신고: 사이트 전체에 버튼 하나 (화면 오른쪽 아래) */
@@ -246,10 +246,10 @@ const initDict = () => {
   let cat = '전체';
   const CATS = ['전체', '유기자차', '무기자차', '각질 케어', '기능성 원료', '비타민', '히알루론산', '세라마이드', '펩타이드', '시카', '발효 유래', '콜라겐', '실리콘'];
   const tabs = () => $('dtabs').innerHTML = CATS.map(c => `<button role="tab" data-c="${c}" aria-selected="${c === cat}" class="pb-gutter-sm border-b-2 ${c === cat ? 'border-light-primary text-light-primary' : 'border-transparent text-light-on-surface-variant hover:text-light-on-surface'} font-label text-label-lg whitespace-nowrap">${c}</button>`).join('');
-  const row = (n, e, tags, role, text, extra) => { const tt = tagsOf(tags), dup = role && sameWord({ e: [n, e, tags] }, role); return `<tr class="block md:table-row p-gutter-md md:p-0 hover:bg-light-surface-container-low transition-colors duration-state-change">
+  const row = (n, e, tags, role, text, extra) => { const tt = tagsOf(tags); return `<tr class="block md:table-row p-gutter-md md:p-0 hover:bg-light-surface-container-low transition-colors duration-state-change">
 <td class="block md:table-cell md:py-gutter-md md:px-gutter-md"><div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface">${esc(n)}</span><span class="font-mono text-mono-sm text-light-on-surface-variant uppercase [overflow-wrap:anywhere]">${esc(e)}</span></div></td>
-<td class="${tt.length || role ? 'block' : 'hidden'} md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md md:border-l md:border-light-outline-variant"><div class="flex flex-wrap md:flex-col gap-x-gutter-sm gap-y-0.5">${tt.map(t => `<span class="font-label text-label-sm text-light-secondary">${esc(t)}</span>`).join('')}${role && !dup ? `<span class="font-body text-label-sm font-medium text-light-on-surface-variant">${esc(role)}</span>` : ''}</div></td>
-<td class="block md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md md:border-l md:border-light-outline-variant font-body text-body-md text-light-on-surface-variant break-keep">${text}${extra || ''}</td></tr>`; };
+<td class="${tt.length ? 'block' : 'hidden'} md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md md:border-l md:border-light-outline-variant"><div class="flex flex-wrap md:flex-col gap-x-gutter-sm gap-y-0.5">${tt.map(t => `<span class="font-label text-label-sm text-light-secondary">${esc(t)}</span>`).join('')}</div></td>
+<td class="block md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md md:border-l md:border-light-outline-variant font-body text-body-md text-light-on-surface-variant break-keep">${roleText(role)}${text}${extra || ''}</td></tr>`; };
   const draw = () => ready.then(() => {
     const s = norm(q.value), sort = $('dsort').value;
     let L = D.filter(e => (cat === '전체' || e[2].some(t => grp(t) === cat)) && (!s || norm(e[0]).includes(s) || norm(e[1]).includes(s)));
@@ -286,7 +286,7 @@ const initGuides = () => {
       box.innerHTML = L.map((g, i) => photo
         ? `<a href="${ROOT}guide/${g.id}.html" class="${base} flex flex-col overflow-hidden hover:bg-light-surface-container-low">${pic(g) ? `<div class="aspect-[16/10] w-full bg-light-surface-container-low overflow-hidden border-b border-light-outline-variant"><img src="${pic(g)}" alt="" loading="lazy" class="w-full h-full object-cover"></div>` : ''}
 <div class="p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm flex-1"><div class="flex flex-col gap-1.5"><span class="font-mono text-mono-sm text-light-secondary">G-${pad(i + 1)} · ${meta(g)}</span><h3 class="font-title text-title-md text-light-primary group-hover:text-light-secondary transition-colors break-keep">${esc(g.title)}</h3></div><p class="font-body text-body-md text-light-on-surface-variant break-keep">${esc(g.sum)}</p></div></a>`
-        : `<a href="${ROOT}guide/${g.id}.html" class="${base} h-full p-gutter-lg flex items-start justify-between gap-gutter-md"><div class="flex flex-col gap-gutter-sm min-w-0 flex-1"><div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-secondary">${meta(g)}</span><h3 class="font-title text-title-md text-light-on-surface text-balance break-keep">${esc(g.title)}</h3></div><p class="font-body text-body-md text-light-on-surface-variant break-keep">${esc(g.sum)}</p></div>${pic(g) ? `<div class="w-20 h-20 shrink-0 bg-light-surface-container-low overflow-hidden"><img src="${pic(g)}" alt="" loading="lazy" class="w-full h-full object-cover"></div>` : ''}</a>`).join('');
+        : `<a href="${ROOT}guide/${g.id}.html" class="${base} h-full p-gutter-lg flex items-start justify-between gap-gutter-md"><div class="flex flex-col gap-gutter-sm min-w-0 flex-1"><div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-secondary">${meta(g)}</span><h3 class="font-title text-title-md text-light-on-surface text-balance break-keep">${esc(g.title)}</h3></div><p class="font-body text-body-md text-light-on-surface-variant break-keep">${esc(g.sum)}</p></div></a>`).join('');
       const t = $('guideTabs'); if (t) { const blue = t.dataset.tone === 'blue'; t.innerHTML = cats.map(c => `<button role="tab" data-c="${esc(c)}" aria-selected="${c === cat}" class="${blue ? 'font-label text-label-sm pb-1' : 'font-label text-label-lg pb-gutter-sm'} border-b-2 whitespace-nowrap ${c === cat ? (blue ? 'text-light-secondary border-light-secondary' : 'text-light-primary border-light-primary') : 'text-light-on-surface-variant hover:text-light-primary border-transparent'}">${esc(c)}${c === '전체' && !blue ? ` (${G.length})` : ''}</button>`).join(''); }
     };
     const t = $('guideTabs'); t && t.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { cat = b.dataset.c; draw(); } });
