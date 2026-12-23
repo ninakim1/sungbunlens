@@ -30,12 +30,14 @@ def head(title, desc, root):
 <meta name="description" content="{E(desc)}">
 <link rel="stylesheet" href="{root}assets/fonts/pretendard.css">
 <link rel="stylesheet" href="{root}assets/app.css">
+<link rel="expect" href="#end" blocking="render">
+<style>@view-transition{{navigation:auto}}</style>
 </head>
 <body class="font-body antialiased">
 <div class="min-h-screen flex flex-col">'''
 
 def header(active, root):
-    links = ''.join(f'''<a href="{root}{h}"{' aria-current="page"' if h == active else ''} class="h-11 md:h-16 inline-flex items-center border-b-2 {'border-light-primary text-light-primary' if h == active else 'border-transparent text-light-on-surface-variant hover:text-light-primary'} font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">{t}</a>''' for h, t in NAV)
+    links = ''.join(f'''<a href="{root}{h}"{' aria-current="page"' if h == active else ''} class="h-11 md:h-16 inline-flex items-center border-b-2 {'border-light-primary text-light-primary' if h == active else 'border-transparent text-light-on-surface-variant hover:text-light-primary'} font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">{t}{'<i class="ul"></i>' if h == active else ''}</a>''' for h, t in NAV)
     return f'''<header class="sticky -top-12 md:top-0 z-30 bg-light-surface-container-lowest border-b border-light-primary">
 <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin md:h-16 flex flex-col md:flex-row md:items-center justify-between md:gap-gutter-lg">
 <div class="h-12 md:h-auto flex items-center justify-between">
@@ -52,6 +54,7 @@ def footer(root):
     li = lambda L: ''.join(f'<li><a href="{root}{h}">{t}</a></li>' for h, t in L)
     return f'''</main>
 <footer class="ft"><div class="ft-g"><div class="ft-b"><p class="ft-n">성분렌즈</p><p class="ft-d">화장품 전성분 분석 및 성분 가이드. 복잡한 원료 표기를 쉬운 일상 언어로 풀어냅니다.</p></div><nav aria-label="주요 메뉴"><p class="ft-h">주요 메뉴</p><ul>{li(NAV)}</ul></nav><nav aria-label="이용 안내"><p class="ft-h">이용 안내</p><ul>{li(LEGAL)}</ul></nav><div><p class="ft-h">데이터 출처</p><p class="ft-s">식품의약품안전처 화장품 원료성분정보(공공데이터포털). 쉬운 설명은 성분렌즈가 직접 풀어 쓴 것이며, 의학적 진단이나 치료를 대신하지 않아요.</p></div></div><p class="ft-c">© 2026 성분렌즈 · sungbunlens.com</p></footer></div>
+<script>try{{if(sessionStorage.getItem('nav')&&!location.hash&&innerWidth<768)scrollTo({{top:48,behavior:'instant'}});sessionStorage.removeItem('nav')}}catch(e){{}}</script><i id="end" hidden></i>
 <script src="{root}assets/app.js" defer></script>
 </body></html>'''
 
