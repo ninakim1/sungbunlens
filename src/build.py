@@ -36,7 +36,7 @@ def head(title, desc, root):
 
 def header(active, root):
     links = ''.join(f'''<a href="{root}{h}"{' aria-current="page"' if h == active else ''} class="h-11 md:h-16 inline-flex items-center border-b-2 {'border-light-primary text-light-primary' if h == active else 'border-transparent text-light-on-surface-variant hover:text-light-primary'} font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">{t}</a>''' for h, t in NAV)
-    return f'''<header class="bg-light-surface-container-lowest border-b border-light-primary">
+    return f'''<header class="sticky -top-12 md:top-0 z-30 bg-light-surface-container-lowest border-b border-light-primary">
 <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin md:h-16 flex flex-col md:flex-row md:items-center justify-between md:gap-gutter-lg">
 <div class="h-12 md:h-auto flex items-center justify-between">
 <a href="{root}index.html" class="inline-flex items-baseline gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">

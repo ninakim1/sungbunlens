@@ -1,5 +1,7 @@
 /* 디자인 아티팩트에 없는 화면(성분사전, 안내 페이지, 관리자)과 사이트에서만 필요한 상태. 글자·색·여백은 design.css와 같은 값 */
 b,strong{font-weight:600}
+/* 상단 메뉴 고정(PC 65px, 모바일은 메뉴 줄 45px만 남음)에 맞춘 위치 */
+.as{top:97px}.res{scroll-margin-top:64px}
 .ost{margin-top:8px;font-size:14px;line-height:1.5;color:var(--sub)}.ost:empty{display:none}
 .nx>b{color:var(--blue)}.bdy>h2:first-child{margin-top:0}
 .gK .ph,.gr .ph{width:100%}.hero .ph{aspect-ratio:8/5;background:var(--tile)}
@@ -23,3 +25,7 @@ b,strong{font-weight:600}
 /* 관리자 */
 .adm input{height:var(--button-lg);padding:0 16px;border:1px solid var(--field);font-size:16px}.adm .stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:40px}.adm .stat div{padding:18px 20px;background:var(--tile)}.adm dt{font-size:14px;color:var(--sub)}.adm dd{font-size:20px;font-weight:600}
 @media (max-width:860px){.dc{padding-top:32px}.doc{padding:32px 20px 56px}.doc h2{margin-top:40px}.dc .tabs{margin-top:28px}.dc .bar{padding:12px 0 0}.dc select{height:44px}.dc .rw{grid-template-columns:1fr}.dc .rw>*{grid-column:1}.dc .inf{padding-left:12px}.adm .stat{grid-template-columns:1fr}}
+@media (max-width:860px){.bdy h2{scroll-margin-top:72px}}
+@media (max-width:767px){.res{scroll-margin-top:44px}}
+/* 요약 칸이 좁을 때: 결과 글자가 그림과 겹치지 않게 그림을 줄여 아래로 */
+@media (max-width:1240px){.res .sum div{min-height:156px}.res .sum .v{padding-right:0}.res .sum img{width:48px;height:48px;right:10px;bottom:38px}}

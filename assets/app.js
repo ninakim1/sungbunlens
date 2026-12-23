@@ -57,8 +57,8 @@ const summary = a => {
   return [
     cell('자외선 차단 방식', [[org.length && ino.length ? '혼합자차' : ino.length ? '무기자차' : '유기자차', sun]]),
     cell('각질 케어 성분', ['AHA', 'BHA', 'PHA', 'LHA'].map(k => [k, tag(k)])),
-    /* 식약처 고시 원료 기준. 미백·주름 개선은 easy.json 태그(scripts/derive_tags.py의 고시 목록) */
-    cell(FN, [['주름 개선', tag(FN + ' 주름 개선')], ['미백', tag(FN + ' 미백')], ['자외선 차단', sun]]),
+    /* 식약처 고시 원료 기준. 미백·주름 개선은 easy.json 태그(scripts/derive_tags.py의 고시 목록). 자외선 차단은 첫 칸에 나오므로 넣지 않음 */
+    cell(FN, [['주름 개선', tag(FN + ' 주름 개선')], ['미백', tag(FN + ' 미백')]]),
     cell('알레르기 유발 성분', [['있음', by(x => W(x).includes('알레르기 유발 성분'))]]),
     cell('발효 유래 성분', [['있음', tag('발효 유래')]])
   ];
@@ -202,7 +202,7 @@ const initCheck = () => {
   $('goA').onclick = () => ready().then(() => {
     const a = analyze(ta.value); if (!a.length) { msg.textContent = '전성분을 먼저 넣어 주세요.'; return; }
     msg.textContent = ''; track(a); rows = a; tab = '전체';
-    q('.sum').innerHTML = summary(a).map(([k, v, h], i) => { const z = !h.length; return `<div class="${z ? 'z' : ''}">${sumImg(i, z, 72)}<dt>${k}</dt><dd class="v">${sumVal(v)}</dd><dd class="h">${z ? '해당 성분이 없어요' : esc(h[0]) + (h.length > 1 ? ` 외 ${h.length - 1}개` : '')}</dd></div>`; }).join('');
+    q('.sum').innerHTML = summary(a).map(([k, v, h], i) => { const z = !h.length; return `<div class="${z ? 'z' : ''}">${sumImg(i, z, 72)}<dt>${k}</dt><dd class="v">${esc(v).replace(/ /g, '\u00a0').replace(/·/g, '·<br>')}</dd><dd class="h">${z ? '해당 성분이 없어요' : esc(h[0]) + (h.length > 1 ? ` 외 ${h.length - 1}개` : '')}</dd></div>`; }).join('');
     draw(); reveal(res);
   });
   const p = new URLSearchParams(location.search).get('i'); if (p) { ta.value = p; ta.dispatchEvent(new Event('input')); $('goA').click(); }
