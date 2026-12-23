@@ -98,6 +98,10 @@ home = f'''<section class="border-b border-light-primary bg-light-surface-contai
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-light-primary pb-gutter-md"><div class="flex flex-col gap-1"><h2 class="font-headline text-headline-md text-light-primary">성분 가이드</h2></div>
 <div class="flex items-center justify-between gap-gutter-md md:gap-gutter-lg"><div id="guideTabs" role="tablist" aria-label="가이드 카테고리" class="flex items-center gap-x-gutter-lg gap-y-gutter-xs flex-wrap"></div><a href="guide.html" class="hidden sm:inline-flex items-center gap-1 font-label text-label-sm text-light-primary hover:text-light-secondary whitespace-nowrap">전체보기 {ARROW}</a></div></div>
 <div id="guideCards" data-limit="6" class="flex flex-col"></div></div></section>'''
+VF = f'{R}/src/home/variant.txt'
+if os.path.exists(VF):
+    import sys; sys.path.insert(0, f'{R}/src/home'); sys.dont_write_bytecode = True
+    import home as HM; home = HM.build(open(VF).read().strip(), R, G, E)
 page('index.html', '성분렌즈 · 화장품 전성분 쉬운 해석', '화장품 전성분을 붙여넣거나 성분을 검색하면 쉬운 말로 풀어 주는 무료 성분 해석 사이트', 'index.html', home)
 
 # ---------------- 전성분 분석 ----------------

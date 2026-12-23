@@ -294,10 +294,35 @@ const initGuides = () => {
 /* ---------- 홈 검색 ---------- */
 const initHome = () => { const f = $('homeSearch'); if (f) f.addEventListener('submit', e => { e.preventDefault(); const v = $('homeQ').value.trim(); location.href = ROOT + 'dict.html' + (v ? '?q=' + encodeURIComponent(v) : ''); }); ready.then(() => { const n = new Set([...N.values()].map(v => v[0])).size; document.querySelectorAll('.idx-count').forEach(e => e.textContent = n.toLocaleString('ko-KR')); }); };
 
+/* ---------- 홈 시안 A·B·C ---------- */
+const plain = x => x.e ? x.e[4].join(' ') : x.n ? '쉬운 설명을 준비하고 있어요.' : '';
+const hNotes = x => { const o = [];
+  if (W(x).includes('알레르기 유발 성분')) o.push(['주의', '식약처가 정한 알레르기 유발 성분이에요. 일정 함량을 넘으면 전성분에 따로 적어야 해요.']);
+  if (T(x).includes('AHA')) o.push(['주의', 'AHA가 든 제품은 자외선 차단제를 함께 쓰도록 식약처 사용 주의사항에 정해져 있어요. 씻어 내는 제품은 제외예요.']);
+  return o.map(([l, t]) => `<p class="nt w">${l} · ${t}</p>`).join(''); };
+const initHomeV = () => {
+  const A1 = $('homeA'), B1 = $('homeB'), C1 = $('homeC');
+  if (A1) A1.querySelector('.names').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (!b) return; ready.then(() => {
+    A1.querySelectorAll('[data-n]').forEach(k => k.setAttribute('aria-pressed', k === b)); const x = analyze(b.dataset.n)[0];
+    $('hOut').innerHTML = `<p class="n">${esc(nm(x))}</p><p class="t">${esc(plain(x))}</p><p class="role">${esc((x.e && x.e[5]) || '')}</p>${hNotes(x)}`; }); });
+  if (B1) { const inp = $('hIn'), ans = $('hAns'); ready.then(() => { $('hList').innerHTML = D.map(e => `<option value="${esc(e[0])}">`).join(''); });
+    const show = () => ready.then(() => { const v = inp.value.trim(), x = v ? analyze(v)[0] : null; let t = x ? plain(x) : ''; if (!t) t = v ? '아직 찾는 이름이 없어요. 끝까지 적어 주세요.' : '이름을 적어 주세요.';
+      ans.textContent = t; ans.classList.toggle('long', t.length > 26); $('hMore').innerHTML = x && x.e ? `<p class="role">${esc(x.e[5])}</p>${hNotes(x)}` : '';
+      $('hEx').querySelectorAll('[data-n]').forEach(k => k.setAttribute('aria-pressed', k.dataset.n === v)); });
+    let tm; inp.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(show, 180); }); inp.addEventListener('focus', () => inp.select());
+    $('hEx').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) { inp.value = b.dataset.n; show(); } }); }
+  if (C1) { const ta = $('hTa'), MAX = 9; const show = () => ready.then(() => { const a = analyze(ta.value);
+      $('hSum').innerHTML = [['전체', '총 ' + a.length + '개'], ...summary(a).filter(([k]) => /각질|기능성|알레르기|자외선|발효/.test(k))].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd class="${v === '없음' ? 'no' : ''}">${esc(v)}</dd></div>`).join('');
+      $('hRows').innerHTML = a.slice(0, MAX).map(x => `<div class="row"><b>${esc(nm(x))}</b><span>${esc(plain(x) || '식약처 목록에 없는 표기예요. 오타일 수 있어요.')}</span>${hNotes(x)}</div>`).join('') || '<p class="role">전성분을 넣으면 여기에 풀이가 나와요.</p>';
+      $('hRest').textContent = a.length > MAX ? `외 ${a.length - MAX}개` : ''; });
+    let tm; ta.addEventListener('input', () => { $('hEg').hidden = true; clearTimeout(tm); tm = setTimeout(show, 200); }); show();
+    $('hGo').onclick = () => { location.href = 'check.html?i=' + encodeURIComponent(ta.value); }; }
+};
+
 /* ---------- 예전 주소(#check 등) 이어 주기 ---------- */
 const OLD = { check: 'check.html', compare: 'compare.html', dict: 'dict.html', guide: 'guide.html', about: 'about.html', privacy: 'privacy.html', terms: 'terms.html', notice: 'notice.html', contact: 'contact.html', admin: 'admin.html' };
 const h = location.hash.slice(1); if (h && (OLD[h] || /^g\d+$/.test(h)) && !document.getElementById(h)) location.replace(ROOT + (OLD[h] || 'guide/' + h + '.html'));
 
 document.querySelectorAll('.disc-text').forEach(e => e.textContent = DISC);
-initCheck(); initCompare(); initDict(); initGuides(); initHome();
+initCheck(); initCompare(); initDict(); initGuides(); initHome(); initHomeV();
 })();
