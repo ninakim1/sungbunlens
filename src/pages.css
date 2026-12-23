@@ -15,7 +15,7 @@ b,strong{font-weight:600}
 .find input{flex:1;min-width:0;height:var(--button-lg);border:0;padding:0;font-size:16px;background:none;box-shadow:none!important}.find input:focus{outline:0}
 .dc .bar{display:flex;align-items:center;gap:24px;margin-top:40px;border-bottom:1px solid var(--ink)}.dc .bar .tabs{flex:1;margin-top:0;border-bottom:0}.dc .bar label{flex:none;margin-top:0;white-space:nowrap;color:var(--sub)}
 .dc select{-webkit-appearance:none;appearance:none;field-sizing:content;height:var(--button-md);margin-left:4px;padding:0 20px 0 4px;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235c5c5c' stroke-width='2'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") right center/14px 14px no-repeat;font-size:14px;font-weight:400;color:var(--sub);cursor:pointer}
-.dc .hd,.dc .rw{grid-template-columns:270px 166px 1fr 14px}.dc .inf{padding-left:16px}.dc .rw .en{overflow-wrap:anywhere}.dc .disc-d{margin-top:32px;padding:0 16px}.dc .tot{font-size:16px;line-height:28px}.dc .tot b{font-weight:600}.dc .tot+.fine{margin-top:8px}
+.dc .hd,.dc .rw{grid-template-columns:270px 166px 1fr 14px}.dc .inf{padding-left:16px}.dc .rw .en{overflow-wrap:anywhere}.dc .disc-d{margin-top:20px}.dc .tot{font-size:16px;line-height:28px}.dc .tot b{font-weight:600}.dc .tot+.fine{margin-top:4px}
 .dc .rows>li{content-visibility:auto;contain-intrinsic-size:auto 90px}
 /* 소개·약관·문의 */
 .doc{padding:64px max(32px,calc((100vw - 1280px)/2 + 32px)) 96px;color:var(--ink);word-break:keep-all}.doc:not(.adm)>*{max-width:720px}
@@ -25,7 +25,7 @@ b,strong{font-weight:600}
 .doc p a{text-decoration:underline;text-underline-offset:3px}.doc a:hover{color:var(--blue)}
 /* 관리자 */
 .adm input{height:var(--button-lg);padding:0 16px;border:1px solid var(--field);font-size:16px}.adm .stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:40px}.adm .stat div{padding:18px 20px;background:var(--tile)}.adm dt{font-size:14px;color:var(--sub)}.adm dd{font-size:20px;font-weight:600}
-@media (max-width:860px){.dc{padding-top:32px}.doc{padding:32px 20px 56px}.doc h2{margin-top:40px}.dc .bar{flex-direction:column-reverse;align-items:stretch;gap:8px;margin-top:28px}.dc .bar .tabs{flex:none}.dc .bar label{align-self:flex-end}.dc select{height:44px}.dc .rw{grid-template-columns:1fr 14px}.dc .rw>*{grid-column:1}.dc .rw .mo{grid-column:2;grid-row:1}.dc .inf{padding-left:12px}.dc .disc-d{padding:0}.adm .stat{grid-template-columns:1fr}}
+@media (max-width:860px){.dc{padding-top:32px}.doc{padding:32px 20px 56px}.doc h2{margin-top:40px}.dc .bar{flex-direction:column-reverse;align-items:stretch;gap:8px;margin-top:28px}.dc .bar .tabs{flex:none}.dc .bar label{align-self:flex-end}.dc select{height:44px}.dc .rw{grid-template-columns:1fr 14px}.dc .rw>*{grid-column:1}.dc .rw .mo{grid-column:2;grid-row:1}.dc .inf{padding-left:12px}.adm .stat{grid-template-columns:1fr}}
 @media (max-width:860px){.bdy h2{scroll-margin-top:72px}}
 @media (max-width:767px){.res{scroll-margin-top:44px}}
 /* 요약 칸이 좁을 때: 결과 글자가 그림과 겹치지 않게 그림을 줄여 아래로 */
