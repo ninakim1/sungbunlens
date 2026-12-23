@@ -73,7 +73,7 @@ f0 = EASY[FIRST]
 cards = ''.join(f'<a class="g" href="guide/{g["id"]}.html">{pic(g)}<b>{E(g["title"])}</b><span>{E(g["sum"])}</span></a>' for g in G)
 home = f'''<section class="h hA" id="homeA"><div class="raw"><div><p class="names">{names}</p></div><p class="cap">성분 이름을 눌러 보세요</p></div>
 <div class="read"><h1><span>보기 어려운 화장품 성분,</span> <span>검색만 하면</span> <span>쉬운 말로 볼 수 있어요.</span></h1><div class="out" id="hOut" aria-live="polite"><p class="n">{FIRST}</p><p class="t">{E(' '.join(f0['notes']))}</p><p class="role">{E(f0['role'])}</p></div>
-<form id="homeSearch" role="search">{I_FIND}<input id="homeQ" type="search" aria-label="성분 검색" placeholder="성분명 검색 (예: 글리세린, 나이아신 아마이드)"><button>성분 찾기</button></form></div></section>
+<form id="homeSearch" role="search">{I_FIND}<input id="homeQ" type="search" aria-label="성분 검색" placeholder="성분명 검색 (예: 나이아신아마이드)"><button>성분 찾기</button></form></div></section>
 <section class="h h-g gK pic"><h2>성분 가이드</h2><div class="l">{cards}</div></section>
 <section class="h tools"><div><p class="k">전성분 분석</p><h2>가지고 있는 제품의 전성분을 바로 분석해 보세요</h2><p class="p">전성분 텍스트를 붙여넣거나 성분표 이미지를 올리면 성분마다 어떤 역할인지 쉬운 말로 정리해 드려요.</p><a class="go" href="check.html">전성분 분석 열기{I_GO}</a></div><div><p class="k">두 제품 나란히 비교</p><h2>고민되는 두 화장품의 배합 차이를 한눈에</h2><p class="p">자외선 차단, 각질 케어, 기능성 성분이 어떻게 다른지 요약으로 보고 각 성분의 차이를 대조해 볼 수 있어요.</p><a class="go" href="compare.html">비교하기 열기{I_GO}</a></div></section>'''
 page('index.html', '성분렌즈 · 화장품 전성분 쉬운 해석', '화장품 전성분을 붙여넣거나 성분을 검색하면 쉬운 말로 풀어 주는 무료 성분 해석 사이트', 'index.html', home)
@@ -110,9 +110,8 @@ page('compare.html', '비교하기 · 성분렌즈', '두 화장품의 전성분
 
 # ---------------- 성분사전 ----------------
 dct = f'''<section class="res dc"><h1>성분사전</h1><p class="lead">한글명이나 영문 INCI 이름으로 검색해 성분이 무엇이고 화장품에 왜 들어가는지 찾아보세요.</p>
-<label class="find">{I_FIND}<input id="dq" type="search" aria-label="성분 검색" placeholder="성분명 또는 영문 이름 검색"></label>
-<div class="tabs" id="dtabs" role="group" aria-label="성분 분류로 골라 보기"></div>
-<div class="bar"><p id="dcount" class="fine" role="status"></p><label class="fine">정렬 <select id="dsort"><option value="ko">가나다순</option><option value="rev">가나다 역순</option><option value="en">영문 이름순</option></select></label></div>
+<form class="find" id="dform" role="search">{I_FIND}<input id="dq" type="search" aria-label="성분 검색" placeholder="성분명 검색 (예: 나이아신아마이드)"><button>성분 찾기</button></form>
+<div class="bar"><div class="tabs" id="dtabs" role="group" aria-label="성분 분류로 골라 보기"></div><label class="fine">정렬 <select id="dsort"><option value="ko">가나다순</option><option value="rev">가나다 역순</option><option value="en">영문 이름순</option></select></label></div>
 <div class="hd" aria-hidden="true"><span>성분명</span><span>분류</span><span>쉬운 설명</span><span></span></div><ul class="rows" id="drows"></ul>
 <div class="disc-d"><p class="tot">성분사전에 등록된 성분 <b><span id="dtotal">{len(EASY):,}</span>개</b></p><p class="fine">쉬운 설명이 있는 성분을 먼저 보여 줘요. 검색하면 식약처 목록 {NAMES:,}개 중 이름이 맞는 성분도 함께 나와요.</p><p class="fine">쉬운 설명이 아직 없는 성분은 검색하시면 보통 1주일 안에 설명을 추가해요. 식약처 목록에 없는 이름은 추가되지 않을 수 있어요.</p></div></section>'''
 page('dict.html', '성분사전 · 성분렌즈', '화장품 성분을 한글명이나 영문 INCI로 검색해 쉬운 설명을 찾아보세요.', 'dict.html', dct)

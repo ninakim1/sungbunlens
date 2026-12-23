@@ -294,7 +294,6 @@ const initDict = () => {
       for (const v of new Set(N.values())) { if (more >= 40) break; if (!seen.has(v[0]) && !M.has(norm(v[0])) && (norm(v[0]).includes(s) || norm(v[1]).includes(s))) { X.push({ raw: v[0], e: undefined, n: v, r: rb(v[0]) }); more++; } }
     }
     box.innerHTML = X.map((x, i) => `<li>${row(x, 'd' + i, { eng: true })}</li>`).join('') || '<li class="none">찾는 성분이 없어요. 철자를 바꿔 보거나 영문명으로 찾아보세요.</li>';
-    $('dcount').textContent = `쉬운 설명이 있는 성분 ${L.length}개`;
     $('dtotal').textContent = D.length.toLocaleString();
     /* 1.5초 동안 더 치지 않으면: 이름이 딱 맞거나 결과가 3개 이하일 때 설명 없는 성분을 보강 목록에 올림 */
     clearTimeout(wait);
@@ -303,7 +302,7 @@ const initDict = () => {
   });
   bindRows(box); bindTabs($('dtabs'), t => { cat = t; draw(); });
   box.addEventListener('click', e => { const b = e.target.closest('button.rw'), n = b && b.querySelector('.nm b').textContent; if (n && !M.has(norm(n)) && !D.some(e => N.get(norm(e[0])) === N.get(norm(n)))) ask([n]); });
-  q.addEventListener('input', draw); $('dsort').addEventListener('change', draw);
+  q.addEventListener('input', draw); $('dform').addEventListener('submit', e => { e.preventDefault(); if (!q.value.trim()) q.focus(); draw(); }); $('dsort').addEventListener('change', draw);
   const p = new URLSearchParams(location.search).get('q'); if (p) q.value = p;
   draw();
 };
