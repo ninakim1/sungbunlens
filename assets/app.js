@@ -50,6 +50,10 @@ const TAB = {
 
 const track = a => { try { const items = a.filter(x => !x.e).map(x => x.n ? { name: x.n[0], kind: 'none' } : { name: x.raw, kind: 'unknown' }); fetch(ROOT + 'api/miss', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items }) }).catch(() => {}); } catch (e) {} };
 
+/* 성분사전 검색: 식약처 목록에는 있는데 쉬운 설명이 없는 성분 이름만 보낸다 (검색어 자체는 보내지 않음). 한 번 본 이름은 다시 세지 않음 */
+const asked = new Set();
+const ask = L => { const items = L.filter(n => !asked.has(n)).map(name => ({ name, kind: 'none' })); if (!items.length) return; items.forEach(x => asked.add(x.name)); fetch(ROOT + 'api/miss', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items, from: 'dict' }) }).catch(() => {}); };
+
 const FA = /(라우릭|미리스틱|팔미틱|스테아릭|올레익|리놀레익|리놀레닉|아라키딕|베헤닉|아이소스테아릭)애씨드|(라우레이트|미리스테이트|팔미테이트|스테아레이트|올리에이트|리놀리에이트|베헤네이트|아이소스테아레이트|코코에이트|올리베이트)$|폴리솔베이트|(오일|버터|왁스|밀납|라놀린)$|글리세릴스테아레이트에스이$|(오일|버터).*에스터$|시어버터추출물$|탈로우에이트$|(미리스틸|세틸|세테아릴|스테아릴|올레일|아라키딜|베헤닐)알코올$/;
 const FA_NOT = /마이크로크리스탈린|파라핀|오조케라이트|세레신|폴리에틸렌|카프릴|카프릭|스쿠알|미네랄오일|유동파라핀|페트롤라|하이드록시|하이드로제네이티드캐스터|메티콘|실록|향|에센셜/;
 const malCheck = x => { const n = nm(x); return FA.test(n) && !FA_NOT.test(n) && !/착향/.test((x.e && x.e[5]) || ''); };
@@ -278,7 +282,7 @@ const initCompare = () => {
 const initDict = () => {
   const q = $('dq'); if (!q) return;
   const CATS = ['전체', '유기자차', '무기자차', '각질 케어', FN, '비타민', '히알루론산', '세라마이드', '펩타이드', '시카', '발효 유래', '콜라겐', '실리콘'], box = $('drows');
-  let cat = '전체';
+  let cat = '전체', wait;
   const draw = () => ready().then(() => {
     $('dtabs').innerHTML = CATS.map(c => tabBtn(c, c === cat)).join('');
     const s = norm(q.value), sort = $('dsort').value;
@@ -291,8 +295,14 @@ const initDict = () => {
     }
     box.innerHTML = X.map((x, i) => `<li>${row(x, 'd' + i, { eng: true })}</li>`).join('') || '<li class="none">찾는 성분이 없어요. 철자를 바꿔 보거나 영문명으로 찾아보세요.</li>';
     $('dcount').textContent = `쉬운 설명이 있는 성분 ${L.length}개`;
+    $('dtotal').textContent = D.length.toLocaleString();
+    /* 1.5초 동안 더 치지 않으면: 이름이 딱 맞거나 결과가 3개 이하일 때 설명 없는 성분을 보강 목록에 올림 */
+    clearTimeout(wait);
+    const none = X.filter(x => !x.e), hit = none.filter(x => norm(x.n[0]) === s || norm(x.n[1]) === s);
+    if (s.length > 1 && none.length && (hit.length || X.length <= 3)) wait = setTimeout(() => ask((hit.length ? hit : none).map(x => x.n[0])), 1500);
   });
   bindRows(box); bindTabs($('dtabs'), t => { cat = t; draw(); });
+  box.addEventListener('click', e => { const b = e.target.closest('button.rw'), n = b && b.querySelector('.nm b').textContent; if (n && !M.has(norm(n)) && !D.some(e => N.get(norm(e[0])) === N.get(norm(n)))) ask([n]); });
   q.addEventListener('input', draw); $('dsort').addEventListener('change', draw);
   const p = new URLSearchParams(location.search).get('q'); if (p) q.value = p;
   draw();

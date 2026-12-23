@@ -1,4 +1,4 @@
-// 분석할 때 설명이 없는 성분 이름만 모은다 (제품명·전체 전성분·개인정보는 받지 않음)
+// 분석·성분사전 검색에서 설명이 없는 성분 이름만 모은다. 사전 검색(from:dict)은 분석 횟수에 넣지 않는다 (제품명·전체 전성분·개인정보는 받지 않음)
 import {ready,json,clip} from './_db.js';
 const KINDS=['auto','none','unknown'];
 export async function onRequestPost({request,env}){
@@ -10,7 +10,7 @@ export async function onRequestPost({request,env}){
   await ready(env.DB);
   const now=new Date().toISOString(),day=now.slice(0,10);
   const st=uniq.map(x=>env.DB.prepare("INSERT INTO miss(name,kind,cnt,first,last) VALUES(?1,?2,1,?3,?3) ON CONFLICT(name,kind) DO UPDATE SET cnt=cnt+1,last=?3").bind(x.name,x.kind,now));
-  st.push(env.DB.prepare("INSERT INTO daily(day,analyses) VALUES(?1,1) ON CONFLICT(day) DO UPDATE SET analyses=analyses+1").bind(day));
-  await env.DB.batch(st);
+  if(b.from!=='dict') st.push(env.DB.prepare("INSERT INTO daily(day,analyses) VALUES(?1,1) ON CONFLICT(day) DO UPDATE SET analyses=analyses+1").bind(day));
+  if(st.length) await env.DB.batch(st);
   return json({ok:true,n:uniq.length});
 }
