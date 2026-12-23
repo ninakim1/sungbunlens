@@ -1996,7 +1996,9 @@
 "name": "라벤더오일",
 "eng": "Lavandula Angustifolia (Lavender) Oil",
 "tags": [],
-"warn": [],
+"warn": [
+"EU 알레르기 표시 성분"
+],
 "notes": [
 "라벤더에서 얻은 향 오일이에요."
 ],
@@ -2006,7 +2008,9 @@
 "name": "페퍼민트오일",
 "eng": "Mentha Piperita (Peppermint) Oil",
 "tags": [],
-"warn": [],
+"warn": [
+"EU 알레르기 표시 성분"
+],
 "notes": [
 "시원한 향의 오일이에요. 화한 느낌을 줘요."
 ],
@@ -3898,7 +3902,9 @@
 "name": "오렌지껍질오일",
 "eng": "Citrus Aurantium Dulcis (Orange) Peel Oil,Citrus Aurantium Dulcis (Orange) Peel Oil Expressed",
 "tags": [],
-"warn": [],
+"warn": [
+"EU 알레르기 표시 성분"
+],
 "notes": [
 "오렌지 껍질에서 얻은 향 오일이에요."
 ],
@@ -8812,7 +8818,9 @@
 "name": "커먼자스민꽃추출물",
 "eng": "Jasminum Officinale (Jasmine) Flower Extract",
 "tags": [],
-"warn": [],
+"warn": [
+"EU 알레르기 표시 성분"
+],
 "notes": [
 "재스민 꽃에서 얻은 추출물이에요."
 ],
