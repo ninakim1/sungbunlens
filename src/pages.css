@@ -29,3 +29,5 @@ b,strong{font-weight:600}
 @media (max-width:767px){.res{scroll-margin-top:44px}}
 /* 요약 칸이 좁을 때: 결과 글자가 그림과 겹치지 않게 그림을 줄여 아래로 */
 @media (max-width:1240px){.res .sum div{min-height:156px}.res .sum .v{padding-right:0}.res .sum img{width:48px;height:48px;right:10px;bottom:38px}}
+/* 표 줄 간격 (PC, 눈에 보이는 글자 간격 기준). 분석·사전: 위 24 아래 26 / 비교: 위 26 아래 26, 성분명→역할 10, 역할→설명 12 */
+@media (min-width:861px){.rw{padding-top:18px;padding-bottom:18px}.pairs .rw{padding-top:20px;padding-bottom:19px}.pairs .rw .rl{margin-top:-2px}.pairs .rw .rl+.ds{margin-top:2px}}
