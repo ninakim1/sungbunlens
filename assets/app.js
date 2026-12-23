@@ -143,20 +143,58 @@ const tidy = t => {
   return o.replace(/(\d)\s*[,，]\s*(\d{3})(?!\d)/g, '$1\u0000$2').replace(/(\d)\s*,\s*(\d)\s*-/g, '$1\u0000$2-')
     .replace(/\s*[,，.]\s*(?=[가-힣A-Za-z0-9])/g, ', ').replace(/\s{2,}/g, ' ').replace(/\u0000/g, ',').trim();
 };
+/* 표 캡처: 글자 위치로 칸을 나누고, 사전에 있는 성분 이름이 모인 칸만 남김. 나눌 근거가 없으면 원문 그대로 */
+const known = r => { const k = norm(clean(r)); return !!k && (M.has(k) || N.has(k) || A.has(k)); };
+const hits = t => { const L = split(tidy(t)); return { n: L.length, h: L.filter(known).length }; };
+const med = a => [...a].sort((x, y) => x - y)[a.length >> 1];
+const pick = data => {
+  const all = data.text || '', L = (data.lines || []).map(l => (l.words || []).filter(w => !/^[|_\-—~\[\]lI!ㅣㆍ·]+$/.test(w.text))).filter(l => l.length);
+  if (L.length < 2) return all;
+  const box = w => w.bbox, mid = w => (w.bbox.x0 + w.bbox.x1) / 2, letter = w => /[가-힣A-Za-z0-9]/.test(w.text), H = med(L.flat().filter(w => HG.test(w.text)).map(w => box(w).y1 - box(w).y0)) || 1;
+  const join = ws => ws.reduce((o, w, i) => o + (i && box(w).x0 - box(ws[i - 1]).x1 > H * .45 ? ' ' : '') + w.text, '');
+  const toLines = F => L.map(l => l.filter(F)).filter(l => l.length).map(l => ({ t: join(l), y0: Math.min(...l.map(w => box(w).y0)), y1: Math.max(...l.map(w => box(w).y1)) })).sort((a, b) => a.y0 - b.y0);
+  const text = ls => ls.map(l => l.t).join('\n');
+  /* 1) 세로로 비어 있는 틈(칸 경계)에서 좌우로 나누고, 성분 이름이 거의 없는 쪽은 버림 */
+  let keep = () => true;
+  for (let turn = 0; turn < 3; turn++) {
+    const ws = L.flat().filter(w => letter(w) && keep(w)).sort((a, b) => box(a).x0 - box(b).x0); let end = -1, best = null;
+    ws.forEach(w => { if (end >= 0) { const g = box(w).x0 - end; if (g > H * .9 && (!best || g > best.g)) best = { g, x: end + g / 2 }; } end = Math.max(end, box(w).x1); });
+    if (!best) break;
+    const prev = keep, l = w => prev(w) && mid(w) <= best.x, r = w => prev(w) && mid(w) > best.x, a = hits(text(toLines(l))).h, b = hits(text(toLines(r))).h;
+    if (a <= 1 && b >= 2 && b > a) keep = r; else if (b <= 1 && a >= 2 && a > b) keep = l; else break;
+  }
+  /* 2) 줄 사이가 크게 벌어진 곳에서 위아래로 나누고, 성분 이름이 있는 칸만 남김 */
+  const ls = toLines(keep), dy = ls.slice(1).map((x, i) => x.y0 - ls[i].y0).filter(d => d > H * .8).sort((a, b) => a - b), far = Math.min((dy[Math.floor(dy.length * .3)] || H) * 1.6, H * 2.6), cells = [[ls[0]]];
+  ls.slice(1).forEach((x, i) => { if (x.y0 - ls[i].y0 > far) cells.push([x]); else cells[cells.length - 1].push(x); });
+  const sc = cells.map(c => hits(text(c))), top = Math.max(...sc.map(x => x.h));
+  if (top < 2) return all;
+  return text(cells.filter((c, i) => sc[i].h === top || (sc[i].h >= 1 && sc[i].h / sc[i].n >= .4)).flat());
+};
+/* 전성분 뒤에 이어지는 다른 항목(사용방법, 주의사항 등)부터는 버림 */
+const END = /(사용\s*방법|사용\s*법|사용\s*시|사용할\s*때|주의\s*사항|기능성\s*화장품|해당\s*사항|제조\s*(국|번호|업자|연월|판매)|책임\s*판매|사용\s*기한|개봉\s*후|품질\s*보증|소비자\s*상담|고객\s*(센터|상담)|효능\s*[·,]?\s*효과|보관\s*방법|내용량)/;
+const NOT_ING = /^(해당\s*(사항)?\s*없음|대한민국|한국|상세\s*(페이지|설명)?\s*(참조|참고)|전성분|모든\s*성분)$/;
+const trimEnd = t => { const m = t.match(END); return m && split(t.slice(0, m.index)).filter(known).length >= 2 ? t.slice(0, m.index) : t; };
 /* 사전 기반 보정: 사전에 없는 이름은 자모 단위로 가장 가까운 표준명으로 바꿈 */
 const JA = s => { let o = ''; for (const c of s) { const k = c.charCodeAt(0) - 0xAC00; o += k >= 0 && k < 11172 ? String.fromCharCode(0x1100 + (k / 588 | 0), 0x1161 + ((k % 588) / 28 | 0)) + (k % 28 ? String.fromCharCode(0x11A7 + k % 28) : '') : c; } return o; };
 const lev = (a, b, cap) => { if (Math.abs(a.length - b.length) > cap) return cap + 1; let p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const c = [i]; let m = i; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (c[j] < m) m = c[j]; } if (m > cap) return cap + 1; p = c; } return p[b.length]; };
+/* 쉬운 설명이 있는 흔한 성분은 넉넉하게, 나머지는 엄격하게 고침. '○○추출물'처럼 뒷말이 같으면 앞이름만 비교해 다른 식물로 바뀌지 않게 함 */
+const TAIL = /(발효여과물|발효용해물|발효물|추출물|오일|버터|왁스|가루)$/;
 let KO = null;
 const fix = items => {
-  if (!KO) { const S = new Set(); D.forEach(x => S.add(x[0])); N.forEach(v => v[0] && HG.test(v[0]) && S.add(v[0])); KO = [...S].map(n => [n, JA(norm(n))]); }
-  let fixed = 0, bad = 0;
+  if (!KO) { const S = new Map(); N.forEach(v => v[0] && HG.test(v[0]) && S.set(v[0], 0)); D.forEach(x => S.set(x[0], 1)); KO = [...S].map(([n, easy]) => { const k = norm(n), t = (k.match(TAIL) || [''])[0]; return { n, easy, t, j: JA(k), js: JA(k.slice(0, k.length - t.length)) }; }); }
+  let fixed = 0; const bad = [];
   const out = items.map(raw => {
-    const nm = clean(raw); const k = norm(nm);
+    const nm = clean(raw), k = norm(nm);
     if (!k || M.has(k) || N.has(k) || A.has(k)) return raw;
-    const j = JA(k), cap = Math.max(2, Math.floor(j.length * 0.25)); let best = null, bd = cap + 1;
-    for (const [n, jn] of KO) { if (Math.abs(jn.length - j.length) > bd) continue; const d = lev(j, jn, bd); if (d < bd) { bd = d; best = n; if (!d) break; } }
-    if (best) { fixed++; return raw.replace(nm, best); }
-    bad++; return raw;
+    const t = (k.match(TAIL) || [''])[0], j = JA(k), js = JA(k.slice(0, k.length - t.length)); let best = null, tie = false;
+    for (const c of KO) {
+      const same = t && c.t === t, a = same ? js : j, b = same ? c.js : c.j, cap = a.length < 8 ? 1 : Math.max(2, Math.floor(a.length * (c.easy ? .25 : .16)));
+      const lim = best ? Math.min(cap, best.d) : cap; if (Math.abs(a.length - b.length) > lim) continue;
+      const d = lev(a, b, lim); if (d > lim) continue;
+      if (!best || d < best.d || (d === best.d && c.easy > best.easy)) { best = { n: c.n, d, easy: c.easy }; tie = false; } else if (d === best.d && c.easy === best.easy) tie = true;
+    }
+    if (best && !tie) { fixed++; return raw.replace(nm, best.n); }
+    bad.push(nm); return raw;
   });
   return { text: out.join(', '), fixed, bad };
 };
@@ -168,11 +206,11 @@ const ocr = async (file, ta, st) => {
   try {
     const [T5, img] = await Promise.all([loadTes(), prep(file), ready()]);
     const r = await T5.recognize(img, 'kor', { logger: m => { if (m.status === 'recognizing text') st.textContent = '사진 인식 중… ' + Math.round(m.progress * 100) + '%'; } });
-    const t = tidy(r.data.text || '').replace(/\s*[\(\[](?=[^가-힣]*\d)(?:[\d.A-Za-z%|\[\] ]|,(?=\d))*[\)\]]?/g, '');
+    const t = trimEnd(tidy(pick(r.data))).replace(/\s*[\(\[](?=[^가-힣]*\d)(?:[\d.A-Za-z%|\[\] ]|,(?=\d))*[\)\]]?/g, '');
     if (!t) { st.textContent = '글자를 찾지 못했어요. 전성분 부분만 밝게 찍어 주세요.'; return; }
-    const f = fix(t.split(/(?<!\d),|,(?!\d)/).map(x => x.trim()).filter(Boolean));
+    const f = fix(t.split(/(?<!\d),|,(?!\d)/).map(x => x.trim()).filter(x => x && !NOT_ING.test(x)).map(x => x.replace(/([가-힣])\s+(?=[가-힣])/g, '$1')));
     ta.value = f.text; ta.dispatchEvent(new Event('input')); ta.focus();
-    st.textContent = '인식 완료' + (f.fixed ? ` · ${f.fixed}개는 사전 이름으로 자동 보정` : '') + (f.bad ? ` · ${f.bad}개는 못 알아봤어요. 확인 후 고쳐 주세요` : ' · 결과를 한 번 확인해 주세요');
+    st.textContent = '인식 완료' + (f.fixed ? ` · ${f.fixed}개는 사전 이름으로 자동 보정` : '') + (f.bad.length ? ` · 확인해 주세요: ${f.bad.slice(0, 3).join(', ')}${f.bad.length > 3 ? ` 외 ${f.bad.length - 3}개` : ''}` : ' · 결과를 한 번 확인해 주세요');
   } catch (e) { st.textContent = '사진 인식을 불러오지 못했어요. 글자로 붙여넣어 주세요.'; }
 };
 const bindOcr = (ta, st, pasteBtn, fileInput) => {
