@@ -1,43 +1,50 @@
-import {useState} from 'react';
+import {Fragment, useState} from 'react';
 import {Button} from '@astryxdesign/core/Button';
-import {Grid} from '@astryxdesign/core/Grid';
+import {Divider} from '@astryxdesign/core/Divider';
 import {Link} from '@astryxdesign/core/Link';
 import {HStack, StackItem, VStack} from '@astryxdesign/core/Stack';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {Token} from '@astryxdesign/core/Token';
 import {split} from '../engine.js';
 import {Easy, IngredientInput, Name, Tags, type Ingredient} from '../parts';
-import {PageTitle, Site} from '../site';
+import {Site} from '../site';
+import {Water} from '../water';
 import {GuideRows, type GuideMeta} from './guides';
 
 const POPULAR = ['나이아신아마이드', '징크옥사이드', '살리실릭애씨드', '세라마이드엔피', '소듐하이알루로네이트'];
 
-/** 전성분 문장을 그대로 두고, 누른 성분만 쉬운 말로 */
+/** 풀기 전 전성분과 풀린 설명을 물 위의 판 하나에. 성분을 누르면 물이 잠깐 일렁임 */
 function Reader({items}: {items: Ingredient[]}) {
   const [i, setI] = useState(5);
   const x = items[i];
   return (
-    <VStack gap={4}>
-      <VStack gap={1}>
-        <Heading level={2}>성분을 하나 눌러 보세요</Heading>
-        <Text as="p" color="secondary">연습용으로 만든 토너의 전성분이에요. 붙여넣은 제품도 이렇게 풀어 드려요.</Text>
-      </VStack>
-      <Grid columns={{minWidth: 300, max: 2}} gap={8} align="start">
-        <Text as="p" size="2xl" color="secondary">
-          {items.map((v, n) => (
-            <span key={v.name}>
-              <Link type="inherit" color={n === i ? 'primary' : 'inherit'} weight={n === i ? 'bold' : 'normal'} hasUnderline={n === i} aria-pressed={n === i} onClick={() => setI(n)}>{v.name}</Link>
-              {n < items.length - 1 && ', '}
-            </span>
-          ))}
-        </Text>
-        <VStack gap={3} aria-live="polite">
-          <Name x={x} />
-          <Tags x={x} />
-          <Easy x={x} />
+    <section className="hero-stage">
+      <Water stir={i} />
+      <div className="clear">
+        <VStack gap={4}>
+          <VStack gap={1}>
+            <Heading level={2}>성분을 하나 눌러 보세요</Heading>
+            <Text type="supporting">연습용으로 만든 토너의 전성분이에요.</Text>
+          </VStack>
+          <Text as="p" size="xl" color="secondary">
+            {items.map((v, n) => (
+              <Fragment key={v.name}><span className="word">
+                <Link type="inherit" color={n === i ? 'accent' : 'inherit'} weight={n === i ? 'semibold' : 'normal'} hasUnderline={n === i} aria-pressed={n === i} onClick={() => setI(n)}>{v.name}</Link>
+                {n < items.length - 1 && ','}
+              </span>{' '}</Fragment>
+            ))}
+          </Text>
+          <Divider />
+          <div className="answer" aria-live="polite">
+            <VStack gap={3}>
+              <Name x={x} />
+              <Tags x={x} />
+              <Easy x={x} />
+            </VStack>
+          </div>
         </VStack>
-      </Grid>
-    </VStack>
+      </div>
+    </section>
   );
 }
 
@@ -51,13 +58,14 @@ export default function Home({path, sample, guides}: {path: string; sample: Ingr
     try { sessionStorage.setItem('sl-in', text); location.href = '/check.html'; }
     catch { location.href = `/check.html?i=${encodeURIComponent(text)}`; }
   };
-  return (
-    <Site path={path}>
-      <VStack gap={10}>
+  const hero = (
+    <div className="hero">
+      <div className="hero-grid">
         <VStack gap={5}>
-          <PageTitle title="전성분을 붙여넣으면 쉬운 말로 풀어 드려요">
-            성분마다 어떤 역할로 들어갔는지, 확인할 점은 무엇인지 알려 드려요. 성분 이름 하나만 적어도 찾아 드려요.
-          </PageTitle>
+          <VStack gap={3}>
+            <Heading level={1} type="display-1">전성분을 붙여넣으면 쉬운 말로 풀어 드려요</Heading>
+            <Text as="p" type="large" weight="normal" color="secondary">성분마다 하는 일과 확인할 점을 알려 드려요. 이름 하나만 적어도 찾아 드려요.</Text>
+          </VStack>
           <IngredientInput
             label="전성분 또는 성분 이름"
             isLabelHidden
@@ -66,7 +74,7 @@ export default function Home({path, sample, guides}: {path: string; sample: Ingr
             onChange={v => { setText(v); setErr(''); }}
             error={err}
             placeholder="정제수, 글리세린, 나이아신아마이드…"
-            submit={<><StackItem size="fill" /><Button label="분석하기" variant="primary" onClick={go} /></>}
+            submit={<><StackItem size="fill" /><Button label="분석하기" variant="primary" size="lg" className="go" onClick={go} /></>}
           />
           <HStack gap={2} wrap="wrap" vAlign="center">
             <Text type="supporting">자주 찾는 성분</Text>
@@ -74,13 +82,17 @@ export default function Home({path, sample, guides}: {path: string; sample: Ingr
           </HStack>
         </VStack>
         <Reader items={sample} />
-        <VStack gap={3}>
-          <HStack vAlign="center" gap={3}>
-            <StackItem size="fill"><Heading level={2}>성분 가이드</Heading></StackItem>
-            <Link href="/guide.html">전체 보기</Link>
-          </HStack>
-          <GuideRows guides={guides} />
-        </VStack>
+      </div>
+    </div>
+  );
+  return (
+    <Site path={path} hero={hero}>
+      <VStack gap={6} style={{paddingBlock: 'calc(var(--spacing-12) * 1.5)'}}>
+        <HStack vAlign="end" gap={3} className="guide-head">
+          <StackItem size="fill"><Heading level={2} type="display-2">성분 가이드</Heading></StackItem>
+          <Link href="/guide.html">전체 보기</Link>
+        </HStack>
+        <GuideRows guides={guides} />
       </VStack>
     </Site>
   );

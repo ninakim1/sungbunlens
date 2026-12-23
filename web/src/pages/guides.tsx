@@ -15,7 +15,7 @@ export function GuideRows({guides}: {guides: GuideMeta[]}) {
         <ListItem
           key={g.id}
           href={`/guide/${g.id}.html`}
-          label={<Text weight="semibold">{g.title}</Text>}
+          label={<Text size="lg" weight="semibold">{g.title}</Text>}
           description={isPhone ? <VStack gap={1}><Text color="secondary">{g.sum}</Text>{tag(g)}</VStack> : <Text color="secondary">{g.sum}</Text>}
           endContent={isPhone ? undefined : tag(g)}
         />

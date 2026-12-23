@@ -62,10 +62,10 @@ export default function Article({path, g}: {path: string; g: Guide}) {
       end={!isPhone && outline ? (
         <LayoutPanel isScrollable={false} label="이 글의 목차" role="complementary" style={{position: 'sticky', top: 'var(--spacing-12)', alignSelf: 'start', paddingBlockStart: 'var(--spacing-10)'}}>{outline}</LayoutPanel>
       ) : undefined}>
-      <VStack gap={8} as="article">
+      <VStack gap={8} as="article" maxWidth={720}>
         <VStack gap={3}>
           <Link href="/guide.html" color="secondary">가이드 목록</Link>
-          <Heading level={1} type="display-2" textWrap="balance">{g.title}</Heading>
+          <Heading level={1} type="display-1" textWrap="balance">{g.title}</Heading>
           <Text as="p" type="large" weight="normal" color="secondary">{g.sum}</Text>
           <Text type="supporting">{g.tag}, 글 NK{g.draft ? ' (초안)' : ''}</Text>
           {isPhone && outline}

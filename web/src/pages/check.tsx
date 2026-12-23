@@ -11,6 +11,7 @@ import {Tab, TabList} from '@astryxdesign/core/TabList';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {analyze, DISC, inTab, load, SAMPLE, summary, TABS, track, view} from '../engine.js';
 import {Easy, HowTo, IngredientInput, MobileRow, Name, Official, Tags, type Ingredient} from '../parts';
+import {Water} from '../water';
 import {anchor, PageTitle, Site} from '../site';
 
 export type Row = {id: string; no: number; v: Ingredient} & Record<string, unknown>;
@@ -101,14 +102,17 @@ export default function Check({path}: {path: string}) {
         </VStack>
         {found && (
           <VStack gap={6} ref={out} style={anchor}>
-            <VStack gap={4}>
+            <section className="lit">
+              <Water />
+              <div className="clear"><VStack gap={4}>
               <Heading level={2}>성분 {found.length}개를 읽었어요</Heading>
               <MetadataList columns={isPhone ? 'single' : 'multi'} label={{position: isPhone ? 'start' : 'top'}}>
                 {summary(found).map(([k, v]: string[]) => (
                   <MetadataListItem key={k} label={k}><Text size="lg" weight={v === '없음' ? 'normal' : 'semibold'} color={v === '없음' ? 'secondary' : 'primary'}>{v}</Text></MetadataListItem>
                 ))}
               </MetadataList>
-            </VStack>
+              </VStack></div>
+            </section>
             <VStack gap={3}>
               <HStack gap={1} vAlign="center">
                 <Heading level={2}>성분별 설명</Heading>

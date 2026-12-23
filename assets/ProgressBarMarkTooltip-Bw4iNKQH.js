@@ -1,0 +1,1 @@
+import{W as e}from"./site-BNfEE_xK.js";import{n as t}from"./main-CnmQFzPn.js";var n=t();function r({content:t,children:r}){return n.jsx(e,{content:t,placement:`above`,focusTrigger:`always`,children:r})}export{r as default};

@@ -83,7 +83,7 @@ function Report() {
   );
 }
 
-export function Site({path, end, children}: {path: string; end?: ReactNode; children: ReactNode}) {
+export function Site({path, end, hero, children}: {path: string; end?: ReactNode; hero?: ReactNode; children: ReactNode}) {
   // 예전 주소(#check, #g1 등) 이어 주기
   useEffect(() => {
     const h = location.hash.slice(1);
@@ -101,13 +101,15 @@ export function Site({path, end, children}: {path: string; end?: ReactNode; chil
           topNav={
             <TopNav
               label="주 메뉴"
+              className="bar"
               heading={<TopNavHeading heading="성분렌즈" subheading="SUNGBUN LENS" headingHref="/" />}
               startContent={NAV.map(([href, label]) => <TopNavItem key={href} href={href} label={label} isSelected={href === active} />)}
             />
           }>
+          {hero}
           <Layout
             height="auto"
-            contentWidth={960}
+            contentWidth={1168}
             end={end}
             content={
               <LayoutContent isScrollable={false} padding={6}>
@@ -136,7 +138,7 @@ export function Site({path, end, children}: {path: string; end?: ReactNode; chil
 export function PageTitle({title, children}: {title: string; children?: ReactNode}) {
   return (
     <VStack gap={2}>
-      <Heading level={1} type="display-2">{title}</Heading>
+      <Heading level={1} type="display-1">{title}</Heading>
       {children && <Text as="p" type="large" weight="normal" color="secondary" textWrap="pretty">{children}</Text>}
     </VStack>
   );
