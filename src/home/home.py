@@ -21,7 +21,7 @@ def build(v, R, G, E):
 <div><div class="say"><span class="slot"><input id="hIn" list="hList" value="{first["name"]}" aria-label="성분 이름" placeholder="성분 이름" autocomplete="off" spellcheck="false"></span><span class="mid">쉽게 말하면</span><span class="ans" id="hAns" aria-live="polite">{" ".join(first["notes"])}</span></div><div class="more" id="hMore"><p class="role">{first["role"]}</p></div></div><datalist id="hList"></datalist>
 <div class="foot"><div class="ex" id="hEx">{ex}</div><div class="act"><a class="btn" href="check.html">전성분 전체 분석</a><a class="lnk" href="compare.html">두 제품 비교하기</a></div></div></section>
 <section class="h h-g gB"><h2>성분 가이드</h2>{g()}</section>'''
-    rows = ''.join(f'<div class="row"><b>{E(n)}</b><span>{E(" ".join(D[n]["notes"]))}</span></div>' for n in ns[:9])
-    return css + f'''<div class="hC-w"><section class="h hC" id="homeC"><div class="sheet" aria-live="polite"><dl class="sum" id="hSum"></dl><div id="hRows">{rows}</div><p class="rest" id="hRest">외 {len(ns)-9}개</p></div>
+    rows = ''.join(f'<div class="row"><b>{E(n)}</b><span>{E(" ".join(D[n]["notes"]))}</span></div>' for n in ns[:7])
+    return css + f'''<div class="hC-w"><section class="h hC" id="homeC"><div class="sheet" aria-live="polite"><dl class="sum" id="hSum"></dl><div id="hRows">{rows}</div><p class="rest" id="hRest">외 {len(ns)-7}개</p></div>
 <div class="side"><h1>{H1}</h1><div><label for="hTa">전성분을 여기에 붙여넣으세요</label><textarea id="hTa" spellcheck="false">{E(SAMPLE)}</textarea><div class="act"><button class="btn" type="button" id="hGo">전체 결과 보기</button><a class="lnk" href="compare.html">두 제품 비교하기</a></div><p class="nt" id="hEg" style="margin-top:14px">지금 보이는 건 예시예요. 지우고 내 제품 전성분을 넣으면 바로 바뀌어요.</p></div></div></section></div>
 <section class="h h-g gC"><h2>성분 가이드</h2><div class="l">{g()}</div></section>'''
