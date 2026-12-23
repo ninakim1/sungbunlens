@@ -1,0 +1,2 @@
+/* 색·간격·글자는 테마(theme.ts)에서만 정함. 여기는 한글 줄바꿈만 */
+body, body * { word-break: keep-all; overflow-wrap: anywhere; }

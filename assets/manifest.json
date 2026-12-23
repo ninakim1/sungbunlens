@@ -1,0 +1,338 @@
+{
+  "_BottomSheet-DvgKbNTu.js": {
+    "file": "BottomSheet-DvgKbNTu.js",
+    "name": "BottomSheet",
+    "imports": [
+      "src/main.tsx",
+      "_site-B-MEPnaF.js",
+      "_Table-D4uQqeUF.js",
+      "_resolveSnapPoint-C8TykCzq.js"
+    ]
+  },
+  "_Grid-Cub0upmg.js": {
+    "file": "Grid-Cub0upmg.js",
+    "name": "Grid",
+    "imports": [
+      "_site-B-MEPnaF.js",
+      "src/main.tsx"
+    ]
+  },
+  "_ListItem-DRJg1BFu.js": {
+    "file": "ListItem-DRJg1BFu.js",
+    "name": "ListItem",
+    "imports": [
+      "src/main.tsx",
+      "_site-B-MEPnaF.js",
+      "_selectionLock-BagaTYci.js"
+    ]
+  },
+  "_MetadataListItem-TG4y4WwE.js": {
+    "file": "MetadataListItem-TG4y4WwE.js",
+    "name": "MetadataListItem",
+    "imports": [
+      "src/main.tsx",
+      "_site-B-MEPnaF.js"
+    ]
+  },
+  "_Section-DOloKfuR.js": {
+    "file": "Section-DOloKfuR.js",
+    "name": "Section",
+    "imports": [
+      "_site-B-MEPnaF.js",
+      "src/main.tsx"
+    ]
+  },
+  "_StackItem-Csj8Sqcq.js": {
+    "file": "StackItem-Csj8Sqcq.js",
+    "name": "StackItem",
+    "imports": [
+      "src/main.tsx",
+      "_site-B-MEPnaF.js"
+    ]
+  },
+  "_Table-D4uQqeUF.js": {
+    "file": "Table-D4uQqeUF.js",
+    "name": "Table",
+    "imports": [
+      "src/main.tsx",
+      "_site-B-MEPnaF.js"
+    ],
+    "dynamicImports": [
+      "node_modules/@astryxdesign/core/dist/DropdownMenu/MenuBottomSheetActionList.js",
+      "node_modules/@astryxdesign/core/dist/DropdownMenu/MenuBottomSheet.js"
+    ]
+  },
+  "_numberParser-DJNmvElh.js": {
+    "file": "numberParser-DJNmvElh.js",
+    "name": "numberParser",
+    "imports": [
+      "src/main.tsx",
+      "_site-B-MEPnaF.js"
+    ]
+  },
+  "_parts-B5FSQkR-.js": {
+    "file": "parts-B5FSQkR-.js",
+    "name": "parts",
+    "imports": [
+      "src/main.tsx",
+      "_site-B-MEPnaF.js",
+      "_ListItem-DRJg1BFu.js"
+    ]
+  },
+  "_presentationHold-Co8cs3yT.js": {
+    "file": "presentationHold-Co8cs3yT.js",
+    "name": "presentationHold",
+    "imports": [
+      "src/main.tsx"
+    ]
+  },
+  "_resolveSnapPoint-C8TykCzq.js": {
+    "file": "resolveSnapPoint-C8TykCzq.js",
+    "name": "resolveSnapPoint",
+    "imports": [
+      "_site-B-MEPnaF.js"
+    ]
+  },
+  "_selectionLock-BagaTYci.js": {
+    "file": "selectionLock-BagaTYci.js",
+    "name": "selectionLock",
+    "imports": [
+      "_site-B-MEPnaF.js"
+    ]
+  },
+  "_site-B-MEPnaF.js": {
+    "file": "site-B-MEPnaF.js",
+    "name": "site",
+    "imports": [
+      "src/main.tsx"
+    ],
+    "dynamicImports": [
+      "node_modules/@astryxdesign/core/dist/Swipe/SwipeActionsLayer.js",
+      "node_modules/@astryxdesign/core/dist/Text/cutText.js",
+      "node_modules/@astryxdesign/core/dist/MobileNav/MobileNav.js"
+    ]
+  },
+  "_useTableRowExpansion-DrhvjT-K.js": {
+    "file": "useTableRowExpansion-DrhvjT-K.js",
+    "name": "useTableRowExpansion",
+    "imports": [
+      "src/main.tsx",
+      "_site-B-MEPnaF.js",
+      "_Table-D4uQqeUF.js"
+    ]
+  },
+  "node_modules/@astryxdesign/core/dist/DropdownMenu/MenuBottomSheet.js": {
+    "file": "MenuBottomSheet-BKGVbQBg.js",
+    "name": "MenuBottomSheet",
+    "src": "node_modules/@astryxdesign/core/dist/DropdownMenu/MenuBottomSheet.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_BottomSheet-DvgKbNTu.js",
+      "src/main.tsx",
+      "_site-B-MEPnaF.js"
+    ]
+  },
+  "node_modules/@astryxdesign/core/dist/DropdownMenu/MenuBottomSheetActionList.js": {
+    "file": "MenuBottomSheetActionList-YvIDYne8.js",
+    "name": "MenuBottomSheetActionList",
+    "src": "node_modules/@astryxdesign/core/dist/DropdownMenu/MenuBottomSheetActionList.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/main.tsx",
+      "_site-B-MEPnaF.js",
+      "_ListItem-DRJg1BFu.js",
+      "_Table-D4uQqeUF.js"
+    ]
+  },
+  "node_modules/@astryxdesign/core/dist/MobileNav/MobileNav.js": {
+    "file": "MobileNav-yr5eMFKd.js",
+    "name": "MobileNav",
+    "src": "node_modules/@astryxdesign/core/dist/MobileNav/MobileNav.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_presentationHold-Co8cs3yT.js",
+      "src/main.tsx",
+      "_site-B-MEPnaF.js"
+    ]
+  },
+  "node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBarMarkTooltip.js": {
+    "file": "ProgressBarMarkTooltip-jdhsuGD4.js",
+    "name": "ProgressBarMarkTooltip",
+    "src": "node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBarMarkTooltip.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_site-B-MEPnaF.js",
+      "src/main.tsx"
+    ]
+  },
+  "node_modules/@astryxdesign/core/dist/Selector/SelectorBottomSheetFrame.js": {
+    "file": "SelectorBottomSheetFrame-CPEayHmW.js",
+    "name": "SelectorBottomSheetFrame",
+    "src": "node_modules/@astryxdesign/core/dist/Selector/SelectorBottomSheetFrame.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/main.tsx",
+      "_BottomSheet-DvgKbNTu.js",
+      "_site-B-MEPnaF.js",
+      "_Section-DOloKfuR.js"
+    ]
+  },
+  "node_modules/@astryxdesign/core/dist/Swipe/SwipeActionsLayer.js": {
+    "file": "SwipeActionsLayer-IXrH1s87.js",
+    "name": "SwipeActionsLayer",
+    "src": "node_modules/@astryxdesign/core/dist/Swipe/SwipeActionsLayer.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/main.tsx",
+      "_site-B-MEPnaF.js",
+      "_selectionLock-BagaTYci.js",
+      "_resolveSnapPoint-C8TykCzq.js"
+    ]
+  },
+  "node_modules/@astryxdesign/core/dist/Text/cutText.js": {
+    "file": "cutText-Bq6-yDAS.js",
+    "name": "cutText",
+    "src": "node_modules/@astryxdesign/core/dist/Text/cutText.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_site-B-MEPnaF.js"
+    ]
+  },
+  "src/main.tsx": {
+    "file": "main-X1oXkZPE.js",
+    "name": "main",
+    "src": "src/main.tsx",
+    "isEntry": true,
+    "dynamicImports": [
+      "src/pages/home.tsx",
+      "src/pages/check.tsx",
+      "src/pages/compare.tsx",
+      "src/pages/dict.tsx",
+      "src/pages/guides.tsx",
+      "src/pages/article.tsx",
+      "src/pages/legal.tsx",
+      "src/pages/admin.tsx"
+    ],
+    "css": [
+      "main-gx8fmVt-.css"
+    ]
+  },
+  "src/pages/admin.tsx": {
+    "file": "admin-3eqbbJp3.js",
+    "name": "admin",
+    "src": "src/pages/admin.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/main.tsx",
+      "_site-B-MEPnaF.js",
+      "_Table-D4uQqeUF.js",
+      "_MetadataListItem-TG4y4WwE.js"
+    ]
+  },
+  "src/pages/article.tsx": {
+    "file": "article-DF5oZuMF.js",
+    "name": "article",
+    "src": "src/pages/article.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_site-B-MEPnaF.js",
+      "_parts-B5FSQkR-.js",
+      "_ListItem-DRJg1BFu.js",
+      "src/main.tsx",
+      "_Section-DOloKfuR.js",
+      "_Table-D4uQqeUF.js"
+    ]
+  },
+  "src/pages/check.tsx": {
+    "file": "check-BmtPAsq7.js",
+    "name": "check",
+    "src": "src/pages/check.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/main.tsx",
+      "_site-B-MEPnaF.js",
+      "_Table-D4uQqeUF.js",
+      "_ListItem-DRJg1BFu.js",
+      "_MetadataListItem-TG4y4WwE.js",
+      "_StackItem-Csj8Sqcq.js",
+      "_useTableRowExpansion-DrhvjT-K.js",
+      "_parts-B5FSQkR-.js"
+    ]
+  },
+  "src/pages/compare.tsx": {
+    "file": "compare-C5ra2iDt.js",
+    "name": "compare",
+    "src": "src/pages/compare.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/main.tsx",
+      "_site-B-MEPnaF.js",
+      "_Grid-Cub0upmg.js",
+      "_ListItem-DRJg1BFu.js",
+      "_numberParser-DJNmvElh.js",
+      "_Table-D4uQqeUF.js",
+      "_useTableRowExpansion-DrhvjT-K.js",
+      "_parts-B5FSQkR-.js"
+    ],
+    "dynamicImports": [
+      "node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBarMarkTooltip.js"
+    ]
+  },
+  "src/pages/dict.tsx": {
+    "file": "dict-CQjAEdOJ.js",
+    "name": "dict",
+    "src": "src/pages/dict.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/main.tsx",
+      "_Table-D4uQqeUF.js",
+      "_site-B-MEPnaF.js",
+      "_selectionLock-BagaTYci.js",
+      "_numberParser-DJNmvElh.js",
+      "_ListItem-DRJg1BFu.js",
+      "_presentationHold-Co8cs3yT.js",
+      "_StackItem-Csj8Sqcq.js",
+      "src/pages/check.tsx",
+      "_parts-B5FSQkR-.js"
+    ],
+    "dynamicImports": [
+      "node_modules/@astryxdesign/core/dist/Selector/SelectorBottomSheetFrame.js"
+    ]
+  },
+  "src/pages/guides.tsx": {
+    "file": "guides-BXo3AmIU.js",
+    "name": "guides",
+    "src": "src/pages/guides.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_site-B-MEPnaF.js",
+      "_ListItem-DRJg1BFu.js",
+      "src/main.tsx"
+    ]
+  },
+  "src/pages/home.tsx": {
+    "file": "home-ddKDK0hC.js",
+    "name": "home",
+    "src": "src/pages/home.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/main.tsx",
+      "_site-B-MEPnaF.js",
+      "_Grid-Cub0upmg.js",
+      "_StackItem-Csj8Sqcq.js",
+      "_parts-B5FSQkR-.js",
+      "src/pages/guides.tsx"
+    ]
+  },
+  "src/pages/legal.tsx": {
+    "file": "legal-DtyfOIuZ.js",
+    "name": "legal",
+    "src": "src/pages/legal.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_site-B-MEPnaF.js",
+      "_ListItem-DRJg1BFu.js",
+      "src/main.tsx"
+    ]
+  }
+}
