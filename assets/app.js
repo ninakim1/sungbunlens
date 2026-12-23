@@ -198,7 +198,7 @@ const initCheck = () => {
   $('goA').onclick = () => ready.then(() => {
     const a = analyze(ta.value); if (!a.length) { $('ocrA').textContent = '전성분을 먼저 붙여넣어 주세요.'; return; }
     track(a); rows = a.map((x, i) => Object.assign(x, { i, c: cls(x) })); role = '전체';
-    $('cntA').textContent = a.length + ' INGREDIENTS';
+    $('cntA').textContent = '총 ' + a.length + '개';
     $('sumA').innerHTML = summary(a).map(([k, v]) => `<div class="flex flex-col gap-gutter-xs"><dt class="font-label text-label-sm text-light-on-surface-variant">${k}</dt><dd class="font-title text-title-md ${v === '없음' ? 'text-light-on-surface-variant' : 'text-light-on-surface'} break-keep">${esc(v)}</dd></div>`).join('');
     $('outA').classList.remove('hidden'); tabs(); draw();
     $('outA').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
@@ -235,7 +235,7 @@ const initCompare = () => {
     const cell = (x, side) => x ? `<div class="flex flex-col gap-1"><div class="flex items-start justify-between gap-gutter-sm"><span class="font-title text-title-md text-light-on-surface break-keep">${esc(nm(x))}</span><span class="shrink-0 flex flex-wrap justify-end gap-1">${badges(x)}</span></div><span class="font-body text-body-md text-light-on-surface-variant break-keep">${x.e ? roleText(x.e[5]) + x.e[4].map(esc).join(' ') + warnText(x) : x.n ? '쉬운 설명 준비 중이에요.' : '식약처 목록에 없는 표기예요.'}</span></div>` : '';
     const n = Math.max(a.length, b.length);
     $('rowsC').innerHTML = Array.from({ length: n }, (_, i) => `<tr class="block md:table-row border-b border-light-outline-variant"><td class="block md:table-cell md:w-14 px-gutter-md pt-gutter-md md:px-0 md:text-center md:py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums align-top"><span class="md:leading-6 md:inline-block">${pad(i + 1)}</span></td><td class="block md:table-cell px-gutter-md py-gutter-sm md:py-gutter-md align-top md:border-l md:border-light-outline-variant"><span class="md:hidden font-label text-label-sm text-light-on-surface-variant">제품 A · </span>${cell(a[i], kb)}</td><td class="block md:table-cell px-gutter-md py-gutter-sm md:py-gutter-md align-top md:border-l md:border-light-outline-variant"><span class="md:hidden font-label text-label-sm text-light-on-surface-variant">제품 B · </span>${cell(b[i], ka)}</td></tr>`).join('');
-    $('nA').textContent = a.length + ' INGREDIENTS'; $('nB').textContent = b.length + ' INGREDIENTS';
+    $('nA').textContent = '총 ' + a.length + '개'; $('nB').textContent = '총 ' + b.length + '개';
     $('outC').classList.remove('hidden'); $('outC').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
 };
