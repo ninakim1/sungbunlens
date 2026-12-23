@@ -39,3 +39,5 @@ b,strong{font-weight:600}
 @media (max-width:767px) and (prefers-reduced-motion:no-preference){header.sticky{view-transition-name:site-menu}.ul{view-transition-name:menu-line}
 ::view-transition-group(*){animation-duration:.22s;animation-timing-function:ease-out}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
 ::view-transition-group(site-menu){z-index:1}::view-transition-group(menu-line){z-index:2}}
+/* 터치 기기: 누르는 즉시 색이 바뀜 (0.15초 동안 바뀌는 중간의 뿌연 색으로 페이지가 넘어가는 것 방지) */
+@media (hover:none){a,button,label,summary{transition:none!important}.tools .go:active,.nx a:active,.act .go2:active{background:var(--blue);border-color:var(--blue);color:var(--paper)}.go2:active{background:var(--blue)}}

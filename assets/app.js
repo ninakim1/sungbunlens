@@ -357,3 +357,4 @@ initPhotoGuide(); initCheck(); initCompare(); initDict(); initGuides(); initToc(
 
 /* 모바일: 로고 줄이 올라가 숨은 상태에서 메뉴를 누르면 새 페이지도 같은 상태로 연다 (메뉴가 48px 내려왔다 붙는 움직임 방지) */
 document.querySelectorAll('header nav a').forEach(a => a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; try { scrollY >= 48 ? sessionStorage.setItem('nav', 1) : sessionStorage.removeItem('nav'); } catch (x) {} }));
+document.addEventListener('touchstart', () => {}, { passive: true }); /* iOS에서 누르는 동안 색(:active)이 보이게 함 */
