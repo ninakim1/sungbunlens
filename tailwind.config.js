@@ -96,12 +96,12 @@ module.exports = Object.assign({
         'page-margin': '32px',
       },
       fontFamily: {
-        'display': ['Pretendard', '"Nanum Gothic"', 'sans-serif'],
-        'headline': ['Pretendard', '"Nanum Gothic"', 'sans-serif'],
-        'title': ['Pretendard', '"Nanum Gothic"', 'sans-serif'],
-        'body': ['Pretendard', '"Nanum Gothic"', 'sans-serif'],
-        'label': ['Pretendard', '"Nanum Gothic"', 'sans-serif'],
-        'mono': ['"JetBrains Mono"', 'Pretendard', 'monospace'],
+        'display': ['"Noto Sans KR"', 'sans-serif'],
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"Noto Sans KR"', 'sans-serif'],
       },
       fontSize: {
         'display-lg': ['42px', { lineHeight: '54px', letterSpacing: '-1.0px', fontWeight: '800' }],
