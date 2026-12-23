@@ -278,6 +278,19 @@ const initCompare = () => {
   });
 };
 
+/* 등록된 성분 수: 화면에 보일 때 한 번, 0에서 실제 개수까지 1.4초 동안 올라감 */
+const countUp = (e, end) => {
+  const m = matchMedia('(prefers-reduced-motion: reduce)'), f = n => n.toLocaleString('ko-KR');
+  e.textContent = f(end);
+  if (m.matches || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(x => {
+    if (!x.some(i => i.isIntersecting)) return;
+    io.disconnect(); e.style.minWidth = e.getBoundingClientRect().width + 'px'; let s = null;
+    requestAnimationFrame(function go(t) { if (s === null) s = t; const p = m.matches ? 1 : Math.min((t - s) / 1400, 1); e.textContent = f(Math.round(end * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(go); else e.style.minWidth = ''; });
+  });
+  io.observe(e);
+};
+
 /* ---------- 성분사전 ---------- */
 const initDict = () => {
   const q = $('dq'); if (!q) return;
@@ -294,7 +307,6 @@ const initDict = () => {
       for (const v of new Set(N.values())) { if (more >= 40) break; if (!seen.has(v[0]) && !M.has(norm(v[0])) && (norm(v[0]).includes(s) || norm(v[1]).includes(s))) { X.push({ raw: v[0], e: undefined, n: v, r: rb(v[0]) }); more++; } }
     }
     box.innerHTML = X.map((x, i) => `<li>${row(x, 'd' + i, { eng: true })}</li>`).join('') || '<li class="none">찾는 성분이 없어요. 철자를 바꿔 보거나 영문명으로 찾아보세요.</li>';
-    $('dtotal').textContent = D.length.toLocaleString();
     /* 1.5초 동안 더 치지 않으면: 이름이 딱 맞거나 결과가 3개 이하일 때 설명 없는 성분을 보강 목록에 올림 */
     clearTimeout(wait);
     const none = X.filter(x => !x.e), hit = none.filter(x => norm(x.n[0]) === s || norm(x.n[1]) === s);
@@ -304,7 +316,7 @@ const initDict = () => {
   box.addEventListener('click', e => { const b = e.target.closest('button.rw'), n = b && b.querySelector('.nm b').textContent; if (n && !M.has(norm(n)) && !D.some(e => N.get(norm(e[0])) === N.get(norm(n)))) ask([n]); });
   q.addEventListener('input', draw); $('dform').addEventListener('submit', e => { e.preventDefault(); if (!q.value.trim()) q.focus(); draw(); }); $('dsort').addEventListener('change', draw);
   const p = new URLSearchParams(location.search).get('q'); if (p) q.value = p;
-  draw();
+  draw(); ready().then(() => countUp($('dtotal'), D.length));
 };
 
 /* ---------- 홈: 성분 이름을 누르면 쉬운 풀이, 검색은 성분사전으로 ---------- */
