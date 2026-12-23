@@ -96,9 +96,9 @@ home = f'''<section class="border-b border-light-primary bg-light-surface-contai
 <div class="px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between"><span class="font-body text-body-md text-light-on-surface-variant">두 제품 전성분 대조</span><a href="compare.html" class="font-label text-label-sm text-light-primary hover:text-light-secondary underline">비교하기 열기</a></div></div>
 </div></div></section>
 <section class="bg-light-surface py-gutter-xl md:py-section-lg"><div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-lg md:gap-gutter-xl">
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-light-primary pb-gutter-md"><div class="flex flex-col gap-1"><h2 class="font-headline text-headline-lg text-light-primary">성분 가이드</h2></div>
-<div class="flex items-center justify-between gap-gutter-md md:gap-gutter-lg"><div id="guideTabs" role="tablist" aria-label="가이드 카테고리" class="flex items-center gap-gutter-md md:gap-gutter-lg overflow-x-auto"></div><a href="guide.html" class="hidden sm:inline-flex items-center gap-1 font-label text-label-sm text-light-primary hover:text-light-secondary whitespace-nowrap">전체보기 {ARROW}</a></div></div>
-<div id="guideCards" data-limit="6" class="flex flex-col border-t border-light-outline-variant"></div></div></section>'''
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-light-primary pb-gutter-md"><div class="flex flex-col gap-1"><h2 class="font-headline text-headline-md text-light-primary">성분 가이드</h2></div>
+<div class="flex items-center justify-between gap-gutter-md md:gap-gutter-lg"><div id="guideTabs" role="tablist" aria-label="가이드 카테고리" class="flex items-center gap-x-gutter-lg gap-y-gutter-xs flex-wrap"></div><a href="guide.html" class="hidden sm:inline-flex items-center gap-1 font-label text-label-sm text-light-primary hover:text-light-secondary whitespace-nowrap">전체보기 {ARROW}</a></div></div>
+<div id="guideCards" data-limit="6" class="flex flex-col"></div></div></section>'''
 page('index.html', '성분렌즈 · 화장품 전성분 쉬운 해석', '화장품 전성분을 붙여넣거나 성분을 검색하면 쉬운 말로 풀어 주는 무료 성분 해석 사이트', 'index.html', home)
 
 # ---------------- 전성분 분석 ----------------
@@ -121,7 +121,7 @@ check = f'''<section class="border-b border-light-outline-variant bg-light-surfa
 <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm"><span class="font-label text-label-lg">분석 요약</span><span id="cntA" class="font-mono text-mono-sm text-light-primary tabular-nums"></span></div>
 <dl id="sumA" class="grid grid-cols-2 md:grid-cols-5 gap-gutter-md"></dl></div>
 <div class="flex items-center gap-gutter-xs"><h2 class="font-headline text-headline-md">전성분 분석</h2><span class="relative group inline-flex" tabindex="0" aria-label="순서 기준"><span class="material-symbols-outlined text-[20px] text-light-on-surface cursor-help" aria-hidden="true">info</span><span role="tooltip" class="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-gutter-sm w-max max-w-[60vw] font-body text-label-sm text-light-on-surface-variant break-keep opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus:opacity-100 group-focus:visible transition-opacity duration-150 z-20">전성분은 많이 들어간 순서로 적어요. 다만 1% 이하 성분과 향료·색소는 순서와 상관없이 적을 수 있어요.</span></span></div>
-<div id="tabsA" role="tablist" aria-label="성분 역할 필터" class="flex items-center gap-gutter-lg border-b border-light-outline-variant overflow-x-auto"></div>
+<div id="tabsA" role="tablist" aria-label="성분 역할 필터" class="flex items-center gap-x-gutter-lg gap-y-gutter-xs border-b border-light-outline-variant flex-wrap"></div>
 <div class="bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden"><table class="w-full md:table-fixed text-left border-collapse block md:table">
 <thead class="hidden md:table-header-group"><tr class="border-b border-light-outline-variant bg-light-surface-container-low">{''.join(f'<th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-sm text-light-on-surface-variant {w}">{t}</th>' for t,w in [('순서','w-14 !px-0 text-center'),('성분명 / INCI','w-60'),('분류 · 체크','w-56'),('쉬운 설명','')])}</tr></thead>
 <tbody id="rowsA" class="divide-y divide-light-outline-variant block md:table-row-group"></tbody></table></div>
@@ -153,7 +153,7 @@ page('compare.html', '비교하기 · 성분렌즈', '두 화장품의 전성분
 dct = f'''<section class="border-b border-light-outline-variant bg-light-surface"><div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-lg">
 <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">{ph('INGREDIENT DICTIONARY','성분사전','한글명이나 영문 INCI 명칭을 검색해 성분이 무엇이고 화장품에 왜 들어가는지 찾아보세요.')}
 <label class="relative flex items-center lg:w-96"><span class="sr-only">성분 검색</span><span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3.5 pointer-events-none">search</span><input id="dq" type="search" placeholder="성분명 또는 영문 INCI 검색" class="w-full h-12 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm pl-10 pr-gutter-md font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary"></label></div>
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-light-outline-variant"><div id="dtabs" role="tablist" aria-label="성분 분류" class="flex items-center gap-gutter-lg overflow-x-auto"></div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-light-outline-variant"><div id="dtabs" role="tablist" aria-label="성분 분류" class="flex items-center gap-x-gutter-lg gap-y-gutter-xs flex-wrap"></div>
 <label class="flex items-center gap-gutter-sm pb-gutter-sm font-label text-label-sm shrink-0">정렬 <select id="dsort" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm py-1 pl-gutter-sm pr-8 font-label text-label-sm"><option value="ko">이름순 (가나다)</option><option value="rev">이름순 (역순)</option><option value="en">영문명순 (A-Z)</option></select></label></div>
 </div></section>
 <section class="bg-light-surface"><div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-md">
@@ -166,22 +166,21 @@ page('dict.html', '성분사전 · 성분렌즈', '화장품 성분을 한글명
 # ---------------- 가이드 목록 ----------------
 guide = f'''<section class="border-b border-light-outline-variant bg-light-surface"><div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-lg">
 {ph('EDITORIAL GUIDE','성분 가이드','성분표만으로는 알기 어려운 원리와 고르는 기준을 주제별 아티클로 차분하게 정리했어요.')}
-<div class="grid grid-cols-1 md:grid-cols-12 bg-light-surface-container-lowest border border-light-outline-variant">{f'<div class="md:col-span-5 bg-light-surface-container-low overflow-hidden aspect-[16/10] md:aspect-auto"><img src="{THUMB["g1"]}" alt="" class="w-full h-full object-cover"></div>' if 'g1' in THUMB else ''}<div id="guideFeat" class="md:col-span-7 p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md"></div></div>
 </div></section>
 <section class="bg-light-surface"><div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-lg">
-<div id="guideTabs" role="tablist" aria-label="가이드 카테고리" class="flex items-center gap-gutter-lg border-b border-light-outline-variant overflow-x-auto"></div>
-<div id="guideCards" class="flex flex-col border-t border-light-outline-variant"></div></div></section>'''
+<div id="guideTabs" role="tablist" aria-label="가이드 카테고리" class="flex items-center gap-x-gutter-lg gap-y-gutter-xs border-b border-light-outline-variant flex-wrap"></div>
+<div id="guideCards" class="flex flex-col"></div></div></section>'''
 page('guide.html', '성분 가이드 · 성분렌즈', '선크림, 각질 케어, 히알루론산 등 성분표를 읽는 기준을 정리한 가이드 글', 'guide.html', guide)
 
 # ---------------- 가이드 글 ----------------
 def im(s):
     s = E(s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<b class="text-light-on-surface">\1</b>', s)
-    s = re.sub(r' ?\[(\d+(?:, \d+)*)\]', r'<sup class="text-light-secondary font-mono text-[11px]">[\1]</sup>', s)
+    s = re.sub(r' ?\[(\d+(?:, \d+)*)\]', r'<sup class="text-light-secondary font-mono text-label-sm">[\1]</sup>', s)
     return s
 def table(rows):
     th = ''.join(f'<th scope="col" class="py-gutter-sm px-gutter-sm md:px-gutter-md font-label text-label-sm text-light-on-surface-variant">{im(c)}</th>' for c in rows[0])
-    tr = ''.join('<tr class="border-b border-light-outline-variant last:border-0">' + ''.join(f'<td class="py-gutter-md px-gutter-sm md:px-gutter-md {"font-title text-title-md" if j == 0 else "font-body text-body-md text-light-on-surface-variant"} break-keep align-top">{im(c)}</td>' for j, c in enumerate(r)) + '</tr>' for r in rows[1:])
+    tr = ''.join('<tr class="border-b border-light-outline-variant last:border-0">' + ''.join(f'<td class="py-gutter-md px-gutter-sm md:px-gutter-md {"font-title text-title-md" if j == 0 else "font-body text-body-md text-light-on-surface"} break-keep align-top">{im(c)}</td>' for j, c in enumerate(r)) + '</tr>' for r in rows[1:])
     return f'<div class="bg-light-surface-container-lowest border border-light-outline-variant overflow-x-auto"><table class="w-full min-w-[520px] text-left border-collapse"><thead><tr class="bg-light-surface-container-low border-b border-light-outline-variant">{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 for gi, g in enumerate(G):
     B = g['body']; heads = [b[1] for b in B if b[0] == 'h']
@@ -192,13 +191,13 @@ for gi, g in enumerate(G):
         if t == 'l' and i < first_h and take is None: take = b[1]; continue
         if t == 'toc' or t == 'img': continue
         if t == 'cap' and i > 0 and B[i-1][0] == 'img': out.append(f'<p class="font-body text-label-sm text-light-on-surface-variant">{im(b[1])}</p>') if False else None; continue
-        if t == 'h': n = heads.index(b[1]) + 1; out.append(f'</div><div id="s{n}" class="flex flex-col gap-gutter-md scroll-mt-28 md:scroll-mt-24 pt-gutter-md border-t border-light-outline-variant"><h2 class="font-headline text-headline-lg break-keep">{im(b[1])}</h2>')
-        elif t == 'h3': out.append(f'<h3 class="font-headline text-headline-md pt-gutter-md break-keep">{im(b[1])}</h3>')
-        elif t == 'p': out.append(f'<p class="font-body text-body-lg text-light-on-surface-variant break-keep">{im(b[1])}</p>')
-        elif t == 'l': out.append('<ul class="flex flex-col gap-gutter-xs list-disc pl-5 font-body text-body-lg text-light-on-surface-variant break-keep">' + ''.join(f'<li>{im(x)}</li>' for x in b[1]) + '</ul>')
+        if t == 'h': n = heads.index(b[1]) + 1; out.append(f'</div><div id="s{n}" class="flex flex-col gap-gutter-md scroll-mt-28 md:scroll-mt-24 pt-gutter-md border-t border-light-outline-variant"><h2 class="font-headline text-headline-md break-keep">{im(b[1])}</h2>')
+        elif t == 'h3': out.append(f'<h3 class="font-title text-title-md pt-gutter-sm break-keep">{im(b[1])}</h3>')
+        elif t == 'p': out.append(f'<p class="font-body text-body-lg text-light-on-surface break-keep">{im(b[1])}</p>')
+        elif t == 'l': out.append('<ul class="flex flex-col gap-gutter-xs list-disc pl-5 font-body text-body-lg text-light-on-surface break-keep">' + ''.join(f'<li>{im(x)}</li>' for x in b[1]) + '</ul>')
         elif t == 'cap': out.append(f'<p class="font-body text-label-sm text-light-on-surface-variant text-right">{im(b[1])}</p>')
         elif t == 't': out.append(table(b[1]))
-        elif t == 'warn': out.append(f'<aside class="border-l-4 border-light-secondary bg-light-surface-container-low px-gutter-md md:px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-secondary">알아 두면 좋아요 · {im(b[1])}</span><p class="font-body text-body-md text-light-on-surface break-keep">{im(b[2])}</p></aside>')
+        elif t == 'warn': out.append(f'<aside class="border border-light-outline-variant bg-light-surface-container-low px-gutter-md md:px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-secondary">알아 두면 좋아요 · {im(b[1])}</span><p class="font-body text-body-md text-light-on-surface break-keep">{im(b[2])}</p></aside>')
         elif t == 'sum': out.append(f'<p class="bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md font-body text-body-md break-keep">{im(b[1])}</p>')
         elif t == 'refs': refs = b[1]
     body = ''.join(out)
@@ -228,7 +227,7 @@ for fn, t in LEGAL + [('admin.html', '성분 데이터 현황')]:
     inner = m.group(1) if m else ''
     inner = re.sub(r'href="#(\w+)"', r'href="\1.html"', inner)
     inner = (inner.replace('<h1>', '<h1 class="font-headline text-headline-lg mb-gutter-md">').replace('<h2>', '<h2 class="font-headline text-headline-md mt-gutter-xl mb-gutter-sm">')
-             .replace('<p>', '<p class="font-body text-body-lg text-light-on-surface-variant break-keep mb-gutter-sm">').replace('<p class="mut">', '<p class="font-body text-body-md text-light-outline mb-gutter-sm">')
-             .replace('<ul>', '<ul class="list-disc pl-5 font-body text-body-lg text-light-on-surface-variant mb-gutter-sm">').replace('<a href', '<a class="underline text-light-secondary" href'))
+             .replace('<p>', '<p class="font-body text-body-lg text-light-on-surface break-keep mb-gutter-sm">').replace('<p class="mut">', '<p class="font-body text-body-md text-light-outline mb-gutter-sm">')
+             .replace('<ul>', '<ul class="list-disc pl-5 font-body text-body-lg text-light-on-surface mb-gutter-sm">').replace('<a href', '<a class="underline text-light-secondary" href'))
     page(fn, f'{t} · 성분렌즈', f'성분렌즈 {t}', '', f'<section class="bg-light-surface"><div class="max-w-3xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">{inner}</div></section>' + (open(f'{R}/src/admin.js.html').read() if sid == 'admin' else ''))
 print('built', len(G), 'guides')
