@@ -185,9 +185,9 @@ const initCheck = () => {
   const draw = () => {
     const vis = rows.filter(x => role === '전체' || (role === '체크 필요' ? W(x).some(k => WARN[k]) : x.c.map(c => ROLE[c]).includes(role)));
     $('rowsA').innerHTML = vis.map(x => `<tr class="block md:table-row p-gutter-md md:p-0 hover:bg-light-surface-container-low cursor-pointer" data-i="${x.i}">
-<td class="block md:table-cell pb-gutter-xs md:py-gutter-md md:px-0 md:text-center font-mono text-mono-sm text-light-secondary md:text-light-on-surface-variant tabular-nums align-top"><span class="md:hidden mr-1">NO.</span><span class="md:leading-6 md:inline-block">${pad(x.i + 1)}</span></td>
+<td class="block md:table-cell pb-gutter-xs md:py-gutter-md md:px-0 md:text-center font-mono text-mono-sm text-light-on-surface-variant tabular-nums align-top"><span class="md:leading-6 md:inline-block">${pad(x.i + 1)}</span></td>
 <td class="block md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md align-top"><div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface">${esc(nm(x))}</span><span class="font-mono text-mono-sm text-light-on-surface-variant">${esc(en(x))}</span></div></td>
-<td class="block md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md align-top"><div class="flex flex-wrap gap-gutter-xs">${badges(x) || '<span class="font-label text-label-sm text-light-outline">—</span>'}</div></td>
+<td class="block md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md align-top"><div class="flex flex-wrap gap-gutter-xs">${badges(x) || '<span class="hidden md:inline font-label text-label-sm text-light-outline">—</span>'}</div></td>
 <td class="block md:table-cell py-gutter-xs md:py-gutter-md md:px-gutter-md font-body text-body-md text-light-on-surface break-keep align-top">${easyText(x)}</td></tr>
 <tr class="hidden bg-light-surface-container-low" data-d="${x.i}"><td colspan="4" class="block md:table-cell p-gutter-md">${detail(x)}</td></tr>`).join('') || '<tr><td colspan="4" class="p-gutter-md font-body text-body-md text-light-on-surface-variant">해당하는 성분이 없어요.</td></tr>';
   };
