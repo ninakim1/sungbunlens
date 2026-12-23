@@ -74,7 +74,7 @@ export default function Home({path, sample, guides}: {path: string; sample: Ingr
         <Band white>
           <VStack gap={8}>
             <div className="hero2">
-              <h1 className="big">보기 어려운 화장품 성분, 쉬운 말로 봐요</h1>
+              <h1 className="big">보기 어려운 화장품 성분,<br />쉬운 말로 봐요</h1>
               <VStack gap={4}>
                 <Text as="p" type="large" weight="normal" color="secondary">전성분을 붙여넣거나 이름을 검색하면 역할과 확인할 점을 알려 드려요.</Text>
                 <Search />
