@@ -311,7 +311,7 @@ const initHomeV = () => {
       $('hEx').querySelectorAll('[data-n]').forEach(k => k.setAttribute('aria-pressed', k.dataset.n === v)); });
     let tm; inp.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(show, 180); }); inp.addEventListener('focus', () => inp.select());
     $('hEx').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) { inp.value = b.dataset.n; show(); } }); }
-  if (C1) { const ta = $('hTa'), MAX = 9; const show = () => ready.then(() => { const a = analyze(ta.value);
+  if (C1) { const ta = $('hTa'), MAX = 7; const show = () => ready.then(() => { const a = analyze(ta.value);
       $('hSum').innerHTML = [['전체', '총 ' + a.length + '개'], ...summary(a).filter(([k]) => /각질|기능성|알레르기|자외선|발효/.test(k))].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd class="${v === '없음' ? 'no' : ''}">${esc(v)}</dd></div>`).join('');
       $('hRows').innerHTML = a.slice(0, MAX).map(x => `<div class="row"><b>${esc(nm(x))}</b><span>${esc(plain(x) || '식약처 목록에 없는 표기예요. 오타일 수 있어요.')}</span>${hNotes(x)}</div>`).join('') || '<p class="role">전성분을 넣으면 여기에 풀이가 나와요.</p>';
       $('hRest').textContent = a.length > MAX ? `외 ${a.length - MAX}개` : ''; });
