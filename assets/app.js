@@ -21,12 +21,15 @@ const ready = () => RD || (RD = Promise.all([
   Object.entries(al).forEach(([a, t]) => A.set(norm(a), t));
   D = e.map(x => [x.name, x.eng, x.tags, x.warn, x.notes, x.role || '']);
   D.forEach(x => { M.set(norm(x[0]), x); if (x[1]) M.set(norm(x[1]), x); });
-  n.forEach(r => { const v = [r[0], r[1], r[2], r[3]]; N.set(norm(r[0]), v); if (r[1]) N.set(norm(r[1]), v); if (r[2]) r[2].split(/[,;]/).forEach(y => y.trim() && N.set(norm(y), v)); });
+  /* 별명 → 영문명 → 표준명 순서로 넣어 표준명이 항상 이김 (다른 성분의 별명이 표준명을 덮어쓰면 이름이 바뀌어 나옴) */
+  n.forEach(v => { if (v[2]) v[2].split(/[,;]/).forEach(y => y.trim() && N.set(norm(y), v)); });
+  n.forEach(v => { if (v[1]) N.set(norm(v[1]), v); });
+  n.forEach(v => N.set(norm(v[0]), v));
 }));
 const loadDef = () => DEF || (DEF = fetch(ROOT + 'data/defs.json').then(r => r.json()).catch(() => ({})));
 
 /* ---------- 분석 ---------- */
-const clean = r => r.replace(/[\(（\[]\s*[\d.,]+\s*(ppm|ppb|%|mg|g|ml|iu)?\s*[\)）\]]/gi, '').replace(/\s*[\d.,]+\s*(ppm|ppb|%)\s*$/i, '').replace(/^[\s*·\-]+|[\s*]+$/g, '').replace(/^(전성분|성분)\s*[:：]\s*/, '').trim();
+const clean = r => r.replace(/(?<!호의\s*)[\(（\[]\s*[\d.,]+\s*(ppm|ppb|%|mg|g|ml|iu)?\s*[\)）\]]/gi, '').replace(/\s*[\d.,]+\s*(ppm|ppb|%)\s*$/i, '').replace(/^[\s*·\-]+|[\s*]+$/g, '').replace(/^(전성분|성분)\s*[:：]\s*/, '').trim();
 const split = t => t.split(/(?<!\d),|,(?!\d)|[\n，]/).map(clean).filter(Boolean);
 const RULES = [[/하이알루로/, '히알루론산'], [/발효/, '발효 유래'], [/(실록세인|실록산|메티콘)/, '실리콘'], [/세라마이드/, '세라마이드'], [/펩타이드/, '펩타이드'], [/(병풀|센텔라|마데카|아시아티)/, '시카'], [/콜라겐/, '콜라겐'], [/레티닐|레티날/, '비타민A'], [/토코페/, '비타민E'], [/아스코빅|아스코빌/, '비타민C']];
 const rb = k => RULES.filter(([re]) => re.test(k)).map(r => r[1]);
