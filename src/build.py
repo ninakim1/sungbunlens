@@ -73,7 +73,7 @@ f0 = EASY[FIRST]
 cards = ''.join(f'<a class="g" href="guide/{g["id"]}.html">{pic(g)}<b>{E(g["title"])}</b><span>{E(g["sum"])}</span></a>' for g in G)
 home = f'''<section class="h hA" id="homeA"><div class="raw"><div><p class="names">{names}</p></div><p class="cap">성분 이름을 눌러 보세요</p></div>
 <div class="read"><h1><span>보기 어려운 화장품 성분,</span> <span>검색만 하면</span> <span>쉬운 말로 볼 수 있어요.</span></h1><div class="out" id="hOut" aria-live="polite"><p class="n">{FIRST}</p><p class="t">{E(' '.join(f0['notes']))}</p><p class="role">{E(f0['role'])}</p></div>
-<form id="homeSearch" role="search">{I_FIND}<input id="homeQ" type="search" aria-label="성분 검색" placeholder="성분명 검색 (예: 글리세린, 나이아신아마이드)"><button>성분 찾기</button></form></div></section>
+<form id="homeSearch" role="search">{I_FIND}<input id="homeQ" type="search" aria-label="성분 검색" placeholder="성분명 검색 (예: 글리세린, 나이아신 아마이드)"><button>성분 찾기</button></form></div></section>
 <section class="h h-g gK pic"><h2>성분 가이드</h2><div class="l">{cards}</div></section>
 <section class="h tools"><div><p class="k">전성분 분석</p><h2>가지고 있는 제품의 전성분을 바로 분석해 보세요</h2><p class="p">전성분 텍스트를 붙여넣거나 성분표 이미지를 올리면 성분마다 어떤 역할인지 쉬운 말로 정리해 드려요.</p><a class="go" href="check.html">전성분 분석 열기{I_GO}</a></div><div><p class="k">두 제품 나란히 비교</p><h2>고민되는 두 화장품의 배합 차이를 한눈에</h2><p class="p">자외선 차단, 각질 케어, 기능성 성분이 어떻게 다른지 요약으로 보고 각 성분의 차이를 대조해 볼 수 있어요.</p><a class="go" href="compare.html">비교하기 열기{I_GO}</a></div></section>'''
 page('index.html', '성분렌즈 · 화장품 전성분 쉬운 해석', '화장품 전성분을 붙여넣거나 성분을 검색하면 쉬운 말로 풀어 주는 무료 성분 해석 사이트', 'index.html', home)
@@ -85,13 +85,14 @@ def side(title, lead, steps, extra=''):
 def photo_btns(k):  # k = 입력칸 id. 상태 문구(인식 진행·결과)는 id="{k}s"
     return f'<div class="btns"><label class="sm2" tabindex="0">{I_CAM}사진 찍기·불러오기<input id="{k}f" type="file" accept="image/*" hidden></label><button class="sm2" id="{k}p" type="button">{I_COPY}복사한 이미지 붙여넣기</button></div><p class="ost" id="{k}s" role="status"></p>'
 GUIDE_BTN = f'<button type="button" class="gd-o" aria-haspopup="dialog">{I_INFO}촬영 전 확인해 주세요</button>'
-ORDER = '많이 들어간 순서예요. 다만 1% 이하 성분과 향료·색소는 순서와 상관없이 적을 수 있어요.'
+ORDER = '화장품 성분표는 함량이 많은 순서로 나열되며, 1% 이하의 성분과 향료·색소는 순서와 상관없이 적을 수 있어요. 성분을 누르면 식약처 정보가 열려요.'
+USE = f'''<div class="use"><h2><span class="ut">사용법 보기</span><button type="button" class="ub" aria-expanded="false" aria-controls="useList" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')">사용법 보기{I_DOWN}</button></h2><ul id="useList"><li>쇼핑몰 상세페이지의 전성분을 그대로 복사해도 돼요. 함량 표기(예: 30,000ppm)가 붙어 있어도 괜찮아요.</li><li>자외선 차단 방식, 각질 케어 성분, 기능성 원료, 알레르기 유발 성분, 발효 유래 성분이 한 번에 나와요.</li><li>결과 표에서 성분을 누르면 식약처 공개 정보가 보여요.</li></ul></div>'''
 TABS = '<div class="tabs" role="group" aria-label="성분 역할로 골라 보기"></div>'
 
 # ---------------- 전성분 분석 ----------------
 check = f'''<section class="pg">{side('전성분 분석', '제품의 전성분을 넣으면 성분마다 어떤 역할인지, 확인할 점은 무엇인지 쉬운 말로 정리해 드려요.',
   [('전성분을 넣어요', '사진을 찍거나 복사해서 붙여넣어요.'), ('글자를 확인해요', '사진에서 잘못 읽은 글자는 입력 칸에서 고칠 수 있어요.'), ('전성분 분석하기를 눌러요', '성분마다 역할과 확인할 점이 나와요.')],
-  f'<details><summary>사용법 보기{I_DOWN}</summary><ul><li>쇼핑몰 상세페이지의 전성분을 그대로 복사해도 돼요. 함량 표기(예: 30,000ppm)가 붙어 있어도 괜찮아요.</li><li>자외선 차단 방식, 각질 케어 성분, 기능성 원료, 알레르기 유발 성분, 발효 유래 성분이 한 번에 나와요.</li><li>결과 표에서 성분을 누르면 식약처 공개 정보가 보여요.</li></ul></details>')}
+  USE)}
 <div class="main"><div class="box"><h2>사진으로 넣기</h2><p class="d">제품 뒷면의 전성분을 찍으면 글자를 읽어 아래 칸에 채워 드려요.</p>{photo_btns('inA')}{GUIDE_BTN}<div class="or">또는</div><div class="top"><h2>복사해서 붙여넣기</h2><span class="cnt" id="inAn" role="status"></span></div><p class="d">성분 이름은 쉼표(,)로 구분됩니다.</p><textarea id="inA" rows="6" aria-label="전성분" placeholder="정제수, 글리세린, 나이아신아마이드…"></textarea></div><button class="go2" id="goA" type="button">전성분 분석하기</button><p class="msg" id="msgA" role="alert"></p></div></section>
 <section class="res" id="outA" hidden><div class="res-s"><h2>분석 요약</h2><p class="fine">완제품의 효능·효과가 아니라, 성분 하나하나의 일반적인 특성을 정리한 참고 안내예요.</p><dl class="sum"></dl></div><div class="res-m"><h2>전성분 분석</h2><p class="fine">{ORDER}</p>{TABS}<div class="hd" aria-hidden="true"><span>순서</span><span>성분명</span><span>분류</span><span>쉬운 설명</span><span></span></div><ul class="rows"></ul><p class="fine disc"></p></div></section>
 {PHOTO_GUIDE}'''
@@ -101,9 +102,9 @@ page('check.html', '전성분 분석 · 성분렌즈', '전성분을 붙여넣�
 def pbox(k, p):
     return f'<div class="box"><div class="top"><h2>제품 {p}</h2><span class="cnt" id="{k}n" role="status"></span></div><textarea id="{k}" rows="3" aria-label="제품 {p} 전성분" placeholder="제품 {p}의 전성분을 붙여넣으세요"></textarea>{photo_btns(k)}</div>'
 compare = f'''<section class="pg">{side('비교하기', '두 화장품의 전성분을 넣으면 무엇이 다른지 한눈에 보고, 성분마다 쉬운 설명을 나란히 읽을 수 있어요.',
-  [('제품 A의 전성분을 넣어요', '복사해서 붙여넣거나 사진으로 넣어요.'), ('제품 B도 똑같이 넣어요', '고민되는 다른 제품을 넣어요.'), ('비교하기를 눌러요', '비교 요약이 먼저, 그 아래에 성분 설명이 나란히 나와요.')])}
+  [('제품 A의 전성분을 넣어요', '복사해서 붙여넣거나 사진으로 넣어요.'), ('제품 B도 똑같이 넣어요', '고민되는 다른 제품을 넣어요.'), ('비교하기를 눌러요', '비교 요약이 먼저, 그 아래에 성분 설명이 나란히 나와요.')], USE)}
 <div class="main">{pbox('cA', 'A')}{pbox('cB', 'B')}{GUIDE_BTN}<button class="go2" id="goC" type="button">비교하기</button><p class="msg" id="msgC" role="alert"></p></div></section>
-<section class="res cmp" id="outC" data-show="a" hidden><h2>비교 요약</h2><p class="fine">괄호 안은 성분 개수예요. 함량은 비교하지 않고, 어느 제품이 더 좋다는 판단도 아니에요.</p><table class="vs"><thead><tr><td></td><th scope="col">제품 A</th><th scope="col">제품 B</th></tr></thead><tbody></tbody></table><div class="res-m"><h2>전성분 비교</h2><p class="fine">{ORDER} 성분을 누르면 식약처 정보가 열려요.</p>{TABS}<div class="ab" role="group" aria-label="볼 제품"><button type="button" data-p="a" aria-pressed="true">제품 A</button><button type="button" data-p="b" aria-pressed="false">제품 B</button></div><ol class="pairs"></ol><p class="fine disc"></p></div></section>
+<section class="res cmp" id="outC" data-show="a" hidden><h2>비교 요약</h2><p class="fine">괄호 안은 성분 개수예요. 함량은 비교하지 않고, 어느 제품이 더 좋다는 판단도 아니에요.</p><table class="vs"><thead><tr><td></td><th scope="col">제품 A</th><th scope="col">제품 B</th></tr></thead><tbody></tbody></table><div class="res-m"><h2>전성분 비교</h2><p class="fine">{ORDER}</p>{TABS}<div class="ab" role="group" aria-label="볼 제품"><button type="button" data-p="a" aria-pressed="true">제품 A</button><button type="button" data-p="b" aria-pressed="false">제품 B</button></div><ol class="pairs"></ol><p class="fine disc"></p></div></section>
 {PHOTO_GUIDE}'''
 page('compare.html', '비교하기 · 성분렌즈', '두 화장품의 전성분을 넣으면 비교 요약과 성분별 쉬운 설명을 나란히 보여 줘요.', 'compare.html', compare)
 
@@ -157,7 +158,7 @@ for g in G:
     rf = f'<details><summary>참고자료 {len(refs)}건{I_DOWN}</summary><ol>' + ''.join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(t)}</a></li>' for t, u in refs) + '</ol></details>' if refs else ''
     toc = ''.join(f'<li><a href="#s{i}">{im(h)}</a></li>' for i, h in enumerate(heads, 1))
     cap = f'<figcaption>{im(g["cap"])}</figcaption>' if g.get('cap') else ''
-    art = f'''<section class="ar"><div class="as"><div class="ahd"><p class="bc"><a href="../guide.html">{I_BACK}성분 가이드</a></p><h1>{E(g['title'])}</h1><p class="lead">{E(g['sum'])}</p></div><nav class="toc" aria-label="목차"><ol>{toc}</ol></nav><div class="act"><b>내 화장품의 전성분 확인하기</b><p>이 글에서 다룬 성분이 몇 번째에 들어 있는지 볼 수 있어요.</p><a class="go2" href="../check.html">{E(g.get('cta') or '전성분 붙여넣어 분석하기')}{I_GO}</a></div></div><figure class="hero">{pic(g, '../', g.get('alt', ''))}{cap}</figure><article class="bdy">{''.join(out)}{NEXT}{rf}<p class="cp">제품의 사용감에는 개인차가 있어요. 이 글은 일반적인 정보로, 의학적 진단이나 치료를 대신하지 않아요.</p></article></section>'''
+    art = f'''<section class="ar"><div class="as"><div class="ahd"><p class="bc"><a href="../guide.html">{I_BACK}성분 가이드</a></p><h1>{E(g['title'])}</h1><p class="lead">{E(g['sum'])}</p></div><nav class="toc" aria-label="목차"><ol>{toc}</ol></nav></div><figure class="hero">{pic(g, '../', g.get('alt', ''))}{cap}</figure><article class="bdy">{''.join(out)}{NEXT}{rf}<p class="cp">제품의 사용감에는 개인차가 있어요. 이 글은 일반적인 정보로, 의학적 진단이나 치료를 대신하지 않아요.</p></article></section>'''
     page(f'guide/{g["id"]}.html', f'{g["title"]} · 성분렌즈', g['sum'], 'guide.html', art, '../')
 
 # ---------------- 소개·약관 등 ----------------
