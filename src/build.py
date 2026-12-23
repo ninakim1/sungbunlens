@@ -38,7 +38,7 @@ def header(active, root):
 <span class="flex md:hidden items-center gap-1.5 font-mono text-mono-sm text-light-on-surface-variant"><span class="text-light-secondary" aria-hidden="true">●</span>{NAMES:,}</span>
 </div>
 <nav aria-label="주 메뉴" class="border-t border-light-outline-variant md:border-t-0 flex items-center justify-between md:justify-end gap-gutter-sm md:gap-gutter-xl overflow-x-auto">{links}</nav>
-<div class="hidden lg:flex items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface-variant"><span class="text-light-secondary" aria-hidden="true">●</span>INDEX {NAMES:,}</div>
+
 </div></header>
 <main class="flex-1">'''
 
@@ -89,7 +89,7 @@ home = f'''<section class="border-b border-light-primary bg-light-surface-contai
 <div class="flex flex-col gap-gutter-md"><form id="homeSearch" class="flex flex-col sm:flex-row gap-gutter-sm" role="search"><label class="relative flex-1 flex items-center"><span class="sr-only">성분 검색</span><span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3.5 pointer-events-none">search</span>
 <input id="homeQ" type="search" placeholder="성분명 또는 영문 INCI 검색 (예: 나이아신아마이드, Zinc Oxide)" class="w-full h-12 bg-light-surface-container-low border border-light-primary rounded-none pl-10 pr-gutter-md font-body text-body-md placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:ring-1 focus:ring-light-secondary focus:outline-none"></label>
 <a href="check.html" class="h-12 {BTN} rounded-none whitespace-nowrap">성분분석 바로가기 {ARROW}</a></form>
-<div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs"><span class="font-mono text-mono-sm text-light-on-surface-variant mr-1">POPULAR:</span>{''.join(f'<a href="dict.html?q={E(n)}" class="font-label text-label-sm text-light-primary border border-light-outline-variant px-2.5 py-1 hover:border-light-secondary hover:text-light-secondary transition-colors">{n}</a>' for n in ['나이아신아마이드','징크옥사이드','살리실릭애씨드 (BHA)','세라마이드엔피'])}</div></div></div>
+<div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs"><span class="font-label text-label-sm text-light-on-surface-variant mr-1">자주 찾는 성분</span>{''.join(f'<a href="dict.html?q={E(n)}" class="font-label text-label-sm text-light-primary border border-light-outline-variant px-2.5 py-1 hover:border-light-secondary hover:text-light-secondary transition-colors">{n}</a>' for n in ['나이아신아마이드','징크옥사이드','살리실릭애씨드 (BHA)','세라마이드엔피'])}</div></div></div>
 <div class="lg:col-span-4 bg-light-surface-container-low flex flex-col">
 <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between bg-light-surface-container-lowest"><span class="font-label text-label-sm text-light-primary uppercase tracking-wider">자주 찾는 성분</span><a href="dict.html" class="font-mono text-mono-sm text-light-secondary hover:underline">전체 사전 →</a></div>
 <div class="divide-y divide-light-outline-variant flex-1">{''.join(f'<a href="dict.html?q={E(n)}" class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-lowest transition-colors"><span class="flex flex-col gap-0.5 min-w-0"><span class="font-title text-title-md text-light-primary">{n}</span><span class="font-mono text-mono-sm text-light-on-surface-variant truncate">{e}</span></span><span class="font-label text-label-sm text-light-secondary shrink-0">{t}</span></a>' for n,e,t in POP)}</div>
