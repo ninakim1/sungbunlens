@@ -79,9 +79,9 @@ const badges = x => { const tt = T(x); return [...tt.filter(t => !(t.endsWith(' 
 const WARN = { '알레르기 유발 성분': 1 };
 /* 주의(식약처 고시 근거) / 참고(공개 연구 근거) 안내 */
 const FA = /(라우릭|미리스틱|팔미틱|스테아릭|올레익|리놀레익|리놀레닉|아라키딕|베헤닉|아이소스테아릭)애씨드|(라우레이트|미리스테이트|팔미테이트|스테아레이트|올리에이트|리놀리에이트|베헤네이트|아이소스테아레이트|코코에이트|올리베이트)$|폴리솔베이트|(오일|버터|왁스|밀납|라놀린)$/;
-const FA_NOT = /카프릴|카프릭|스쿠알|미네랄오일|유동파라핀|페트롤라|하이드록시|하이드로제네이티드캐스터|메티콘|실록|향|에센셜/;
+const FA_NOT = /마이크로크리스탈린|파라핀|오조케라이트|세레신|폴리에틸렌|카프릴|카프릭|스쿠알|미네랄오일|유동파라핀|페트롤라|하이드록시|하이드로제네이티드캐스터|메티콘|실록|향|에센셜/;
 const malCheck = x => { const n = nm(x); return FA.test(n) && !FA_NOT.test(n) && !/착향/.test((x.e && x.e[5]) || ''); };
-const NOTE_LINE = (lv, t) => `<span class="block mt-1 font-body text-label-sm ${lv === '주의' ? 'text-light-error' : 'text-light-secondary'}"><b class="font-label">${lv}</b> · ${t}</span>`;
+const NOTE_LINE = (lv, t) => `<span class="block mt-1 font-body text-label-sm ${lv === '주의' ? 'text-light-error' : 'text-light-on-surface-variant'}"><b class="font-label">${lv}</b> · ${t}</span>`;
 const warnText = x => { const o = [];
   if (W(x).includes('알레르기 유발 성분')) o.push(NOTE_LINE('주의', '식약처가 정한 알레르기 유발 성분이에요. 일정 함량을 넘으면 전성분에 따로 적어야 해요.'));
   if (T(x).includes('AHA')) o.push(NOTE_LINE('주의', 'AHA가 든 제품은 자외선 차단제를 함께 쓰도록 식약처 사용 주의사항에 정해져 있어요. 씻어 내는 제품은 제외예요.'));
