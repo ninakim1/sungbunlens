@@ -38,9 +38,15 @@ const nm = x => x.n ? x.n[0] : x.e ? x.e[0] : x.raw;
 const en = x => (x.e && x.e[1]) || (x.n && x.n[1]) || '';
 const key = x => norm(x.n ? x.n[0] : x.raw);
 
-const CLS = [['보습', /(글리세린|글라이콜|다이올|하이알루로|베타인|판테놀|솔비톨|트레할|우레아|피씨에이|폴리글루타|자일리|알란토인|세라마이드|꿀|락테이트|이노시톨|에리스리톨|글루코오스|프룩토|수크로|베타-글루칸|엑토인|세린|글라이신|알지닌|만니톨|라피노오스|사카라이드)/], ['유분', /(오일|버터|왁스|스쿠알|트라이글리세라이드|팔미테이트|미리스테이트|카보네이트|벤조에이트|헥사노에이트|헵타노에이트|헥사데칸|도데케인|도데칸|폴리데센|다이데센|아이소부텐|폴리부텐|페트롤라|세틸알코올|스테아릴알코올|세테아릴알코올|베헤닐알코올|아라키딜알코올|올레일알코올|실록세인|실록산|메티콘|세레신|라놀린|트라이에틸헥사노인|말레이트|도데칸올)/], ['활성', /(펩타이드|레티|아스코|나이아신|아데노신|살리실|글라이콜릭|락틱애씨드|만델릭|글루코노락톤|락토바이오닉|병풀|마데카|아시아티|알부틴|트라넥사믹|토코페|바쿠치올|유비퀴논|레스베라|페룰릭|글루타티온|디엔에이)/]];
-const cls = x => { const n = nm(x), t = [...T(x), ...W(x)]; const o = CLS.filter(([, re]) => re.test(n)).map(c => c[0]); if (t.some(k => k.startsWith('기능성 원료')) && !o.includes('활성')) o.push('활성'); if ((t.includes('알레르기 유발 성분') || /착향/.test((x.e && x.e[5]) || '')) && !o.includes('향')) o.push('향'); return o; };
-const ROLE = { 수분: '보습·기제', 보습: '보습·기제', 유분: '유분·실리콘', 활성: '기능·활성', 향: '향' };
+/* 성분 표 탭: 보습·유분은 easy.json의 역할로 나눔 (표에 보이는 역할과 항상 같게). 기능·활성은 태그와 성분 이름 */
+const ACT = /(펩타이드|레티|아스코|나이아신|아데노신|살리실|글라이콜릭|락틱애씨드|만델릭|글루코노락톤|락토바이오닉|병풀|마데카|아시아티|알부틴|트라넥사믹|토코페|바쿠치올|유비퀴논|레스베라|페룰릭|글루타티온|디엔에이)/;
+const roleOf = x => (x.e && x.e[5]) || '';
+const TAB = {
+  '기능·활성': x => T(x).some(k => k.startsWith('기능성 원료')) || (ACT.test(nm(x)) && !/자외선|착향제|유연제|보습제/.test(roleOf(x))),
+  '보습': x => /보습제/.test(roleOf(x)),
+  '유분·실리콘': x => /유연제|실리콘/.test(roleOf(x)) || T(x).includes('실리콘') || /왁스$|^세레신$/.test(nm(x)),
+  '체크 필요': x => W(x).includes('알레르기 유발 성분')
+};
 
 const track = a => { try { const items = a.filter(x => !x.e).map(x => x.n ? { name: x.n[0], kind: 'none' } : { name: x.raw, kind: 'unknown' }); fetch(ROOT + 'api/miss', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items }) }).catch(() => {}); } catch (e) {} };
 
@@ -94,8 +100,8 @@ const bindRows = box => box.addEventListener('click', e => {
   const open = b.getAttribute('aria-expanded') !== 'true', d = $(b.getAttribute('aria-controls'));
   b.setAttribute('aria-expanded', open); b.querySelector('.mt').textContent = open ? '닫기' : '식약처 정보'; d.hidden = !open; if (open) fillDefs(d);
 });
-const TABS = ['전체', '기능·활성', '보습·기제', '유분·실리콘', '체크 필요'];
-const inTab = (x, t) => t === '전체' || (t === '체크 필요' ? W(x).includes('알레르기 유발 성분') : cls(x).some(c => ROLE[c] === t));
+const TABS = ['전체', ...Object.keys(TAB)];
+const inTab = (x, t) => t === '전체' || TAB[t](x);
 const tabBtn = (t, on, n) => `<button type="button" aria-pressed="${on}" data-t="${esc(t)}">${esc(t)}${n == null ? '' : ` <span>${n}</span>`}</button>`;
 const bindTabs = (box, fn) => box.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; fn(b.dataset.t); const on = box.querySelector('[aria-pressed=true]'); on && on.focus(); });
 const reveal = el => { el.hidden = false; el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
