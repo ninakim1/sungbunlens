@@ -23,7 +23,7 @@ I_BACK = svg('<path d="M20 12H5M11 6l-6 6 6 6"/>')
 I_FIND = '<svg class="mag" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>'
 
 # ---------------- 공통: 메뉴, 푸터 ----------------
-def head(title, desc, root):
+def head(title, desc, root, css=''):
     return f'''<!DOCTYPE html><html lang="ko" data-root="{root}"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{E(title)}</title>{NOINDEX}
@@ -31,7 +31,7 @@ def head(title, desc, root):
 <link rel="stylesheet" href="{root}assets/fonts/pretendard.css">
 <link rel="stylesheet" href="{root}assets/app.css">
 <link rel="expect" href="#end" blocking="render">
-<style>@view-transition{{navigation:auto}}</style>
+<style>@view-transition{{navigation:auto}}{css}</style>
 </head>
 <body class="font-body antialiased">
 <div class="min-h-screen flex flex-col">'''
@@ -58,14 +58,14 @@ def footer(root):
 <script src="{root}assets/app.js" defer></script>
 </body></html>'''
 
-def page(fn, title, desc, active, body, root=''):
+def page(fn, title, desc, active, body, root='', css=''):
     os.makedirs(os.path.dirname(f'{R}/{fn}') or R, exist_ok=True)
-    open(f'{R}/{fn}', 'w').write(head(title, desc, root) + header(active, root) + body + footer(root))
+    open(f'{R}/{fn}', 'w').write(head(title, desc, root, css) + header(active, root) + body + footer(root))
 
 # 가이드 사진: assets/guide/<글 id>.webp 가 있으면 사진, 없으면 빈칸
 def pic(g, root='', alt=''):
     f = f'assets/guide/{g["id"]}.webp'
-    return f'<img class="gp" src="{root}{f}" alt="{E(alt)}" width="900" height="562">' if os.path.exists(f'{R}/{f}') else '<div class="ph" aria-hidden="true"></div>'
+    return f'<img class="gp" src="{root}{f}" alt="{E(alt)}" width="1280" height="720">' if os.path.exists(f'{R}/{f}') else '<div class="ph" aria-hidden="true"></div>'
 
 # ---------------- 홈 ----------------
 HERO = '정제수|글리세린|부틸렌글라이콜|나이아신아마이드|프로판다이올|1,2-헥산다이올|스쿠알란|판테놀|베타인|호호바씨오일|세테아릴알코올|시어버터|펜틸렌글라이콜|소듐하이알루로네이트|세라마이드엔피|콜레스테롤|병풀추출물|마데카소사이드|아시아티코사이드|녹차추출물|알란토인|비사보롤|다이포타슘글리시리제이트|살리실릭애씨드|아데노신|카페인|카보머|잔탄검|알지닌|트로메타민|에틸헥실글리세린|페녹시에탄올|토코페롤|다이소듐이디티에이|리모넨|리날룰|향료'.split('|')
@@ -125,43 +125,15 @@ def gr(g, cls=''):
 cats = ['전체', *dict.fromkeys(g['tag'] for g in G)]
 tabs = ''.join(f'<button type="button" data-t="{E(c)}" aria-pressed="{"true" if c == "전체" else "false"}">{E(c)}</button>' for c in cats)
 guide = f'''<section class="gl"><h1>성분 가이드</h1><p class="lead">성분표만으로는 알기 어려운 원리와 고르는 기준을 주제별로 정리했어요.</p><div class="feat">{gr(G[0], ' big')}</div><div class="tabs" role="group" aria-label="주제로 골라 보기">{tabs}</div><div class="grs">{gr(G[0], ' f0').replace('<a ', '<a hidden ', 1)}{''.join(gr(g) for g in G[1:])}</div></section>'''
-page('guide.html', '성분 가이드 · 성분렌즈', '선크림, 각질 케어, 히알루론산 등 성분표를 읽는 기준을 정리한 가이드 글', 'guide.html', guide)
+page('guide.html', '성분 가이드 · 성분렌즈', '선크림, 각질제거, 비타민C, 히알루론산 등 성분표를 읽는 기준을 정리한 가이드 글', 'guide.html', guide)
 
-# ---------------- 가이드 글 (Page6Article 틀) ----------------
-WJ = '&#8288;'  # 줄바꿈 때 닫는 따옴표·각주가 다음 줄로 혼자 떨어지지 않게
-def im(s):
-    s = E(s).replace('&quot;', '"').replace('&#x27;', "'")
-    s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
-    s = re.sub(r'==(.+?)==', r'<mark>\1</mark>', s)
-    s = re.sub(r'~~(.+?)~~', r'<mark class="o">\1</mark>', s)
-    s = re.sub(r'’(?=(?:</b>)?[가-힣])', '’' + WJ, s)
-    return re.sub(r' ?(\[\d+(?:, \d+)*\])', WJ + r'<sup>\1</sup>', s)
-def table(rows):
-    th = ''.join(f'<th scope="col">{im(c)}</th>' for c in rows[0])
-    tr = ''.join('<tr>' + ''.join(f'<th scope="row">{im(c)}</th>' if j == 0 else f'<td>{im(c)}</td>' for j, c in enumerate(r)) + '</tr>' for r in rows[1:])
-    return f'<div class="tw"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
-ul = lambda L: '<ul>' + ''.join(f'<li>{im(x)}</li>' for x in L) + '</ul>'
-NEXT = f'''<nav class="nx" aria-label="다른 기능으로 이동"><b>내 화장품의 성분이 궁금하다면?</b><a href="../check.html">전성분 분석{I_GO}</a><a href="../compare.html">비교하기{I_GO}</a><a href="../dict.html">성분사전{I_GO}</a></nav>'''
+# ---------------- 가이드 글 ----------------
+# 글 본문은 디자인 아티팩트에서 그대로 옮긴 src/guides/<글 id>.html (목록 순서·제목·요약은 data/guides.json)
 for g in G:
-    heads, out, refs = [], [], []
-    for b in g['body']:
-        t = b[0]
-        if t == 'h': heads.append(b[1]); out.append(f'<h2 id="s{len(heads)}">{im(b[1])}</h2>')
-        elif t == 'h3': out.append(f'<h3>{im(b[1])}</h3>')
-        elif t == 'p': out.append(f'<p>{im(b[1])}</p>')
-        elif t == 'l': out.append(ul(b[1]) if heads else f'<div class="key"><b>먼저 요약하면</b>{ul(b[1])}</div>')
-        elif t == 't': out.append(table(b[1]))
-        elif t == 'cap': out.append(f'<p class="cp">{im(b[1])}</p>')
-        elif t == 'warn': out.append(f'<aside class="tip"><span>알아 두면 좋아요</span><b>{im(b[1])}</b><p>{im(b[2])}</p></aside>')
-        elif t == 'label': out.append(f'<figure class="lb"><div><b>전성분</b> {im(b[1])}</div><figcaption>{im(b[2])}</figcaption></figure>')
-        elif t == 'spf': out.append('<figure class="sp"><div>' + ''.join(f'<div><span>SPF</span><b>{E(a)}</b><span>PA</span><b>{E(p)}</b></div>' for a, p in b[1]) + f'</div><figcaption>{im(b[2])}</figcaption></figure>')
-        elif t == 'refs': refs = b[1]
-        else: raise SystemExit(f'{g["id"]}: 모르는 블록 {t}')
-    rf = f'<details><summary>참고자료 {len(refs)}건{I_DOWN}</summary><ol>' + ''.join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(t)}</a></li>' for t, u in refs) + '</ol></details>' if refs else ''
-    toc = ''.join(f'<li><a href="#s{i}">{im(h)}</a></li>' for i, h in enumerate(heads, 1))
-    cap = f'<figcaption>{im(g["cap"])}</figcaption>' if g.get('cap') else ''
-    art = f'''<section class="ar"><div class="as"><div class="ahd"><p class="bc"><a href="../guide.html">{I_BACK}성분 가이드</a></p><h1>{E(g['title'])}</h1><p class="lead">{E(g['sum'])}</p></div><nav class="toc" aria-label="목차"><ol>{toc}</ol></nav></div><figure class="hero">{pic(g, '../', g.get('alt', ''))}{cap}</figure><article class="bdy">{''.join(out)}{NEXT}{rf}<p class="cp">제품의 사용감에는 개인차가 있어요. 이 글은 일반적인 정보로, 의학적 진단이나 치료를 대신하지 않아요.</p></article></section>'''
-    page(f'guide/{g["id"]}.html', f'{g["title"]} · 성분렌즈', g['sum'], 'guide.html', art, '../')
+    st, art = re.match(r'<style>(.*?)</style>\s*(.*)', open(f'{R}/src/guides/{g["id"]}.html').read(), re.S).groups()
+    page(f'guide/{g["id"]}.html', f'{g["title"]} · 성분렌즈', g['sum'], 'guide.html', art.strip(), '../', st)
+for f in os.listdir(f'{R}/guide'):  # 목록에서 빠진 글은 지움
+    if f[:-5] not in {g['id'] for g in G}: os.remove(f'{R}/guide/{f}')
 
 # ---------------- 소개·약관 등 ----------------
 LG = open(f'{R}/src/legal.html').read()
