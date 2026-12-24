@@ -129,9 +129,12 @@ page('guide.html', '성분 가이드 · 성분렌즈', '선크림, 각질제거,
 
 # ---------------- 가이드 글 ----------------
 # 글 본문은 디자인 아티팩트에서 그대로 옮긴 src/guides/<글 id>.html (목록 순서·제목·요약은 data/guides.json)
-for g in G:
+def near(i):  # 글 맨 아래 이전 글·다음 글: 목록 순서대로 자동으로 이어짐
+    a = lambda g, k, w: f'<a class="{k}" href="{g["id"]}.html"><span>{w}</span><b>{E(g["title"])}</b></a>'
+    return '<nav class="pn" aria-label="이전 글과 다음 글">' + (a(G[i-1], 'p', '이전 글') if i else '') + (a(G[i+1], 'n', '다음 글') if i + 1 < len(G) else '') + '</nav>'
+for i, g in enumerate(G):
     st, art = re.match(r'<style>(.*?)</style>\s*(.*)', open(f'{R}/src/guides/{g["id"]}.html').read(), re.S).groups()
-    page(f'guide/{g["id"]}.html', f'{g["title"]} · 성분렌즈', g['sum'], 'guide.html', art.strip(), '../', st)
+    page(f'guide/{g["id"]}.html', f'{g["title"]} · 성분렌즈', g['sum'], 'guide.html', art.strip().replace('</article>', near(i) + '</article>'), '../', st)
 for f in os.listdir(f'{R}/guide'):  # 목록에서 빠진 글은 지움
     if f[:-5] not in {g['id'] for g in G}: os.remove(f'{R}/guide/{f}')
 
