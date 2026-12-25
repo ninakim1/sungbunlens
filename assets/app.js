@@ -116,7 +116,7 @@ const reveal = el => { el.hidden = false; el.scrollIntoView({ behavior: matchMed
 /* ---------- 오류 신고: 사이트 전체에 버튼 하나 (화면 오른쪽 아래) ---------- */
 (() => {
   const b = document.createElement('div');
-  b.innerHTML = `<button id="repBtn" type="button" aria-label="오류 신고" title="오류 신고" class="fixed right-3 bottom-3 sm:right-4 sm:bottom-4 z-40 inline-flex items-center justify-center gap-1.5 w-11 h-11 sm:w-auto sm:h-auto sm:px-gutter-md sm:py-gutter-sm bg-light-surface-container-lowest/90 border border-light-outline-variant sm:border-light-primary font-label text-label-sm text-light-on-surface-variant sm:text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-2.5 4L18 12H6"/></svg><span class="hidden sm:inline">오류 신고</span></button>
+  b.innerHTML = `<div class="fb"><button id="topBtn" type="button" aria-label="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.5 11.500 12 5l6.500 6.500"/></svg></button><button id="repBtn" type="button" aria-label="오류 신고"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-2.5 4L18 12H6"/></svg><span>오류 신고</span></button></div>
 <dialog id="repDlg" aria-label="오류 신고" class="w-[min(92vw,420px)] p-0 border border-light-primary bg-light-surface-container-lowest text-light-on-surface backdrop:bg-black/30"><form method="dialog" id="repForm" class="p-gutter-lg flex flex-col gap-gutter-md">
 <div class="flex items-center justify-between"><span class="font-headline text-headline-md">오류 신고</span><button value="x" formnovalidate aria-label="닫기" class="w-11 h-11 flex items-center justify-center -my-2 -mr-3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 <p class="font-body text-body-md text-light-on-surface-variant break-keep">틀린 설명, 잘못 인식된 성분, 화면 오류를 알려 주세요. 지금 보고 있는 페이지 주소가 함께 전달돼요.</p>
@@ -135,6 +135,17 @@ const reveal = el => { el.hidden = false; el.scrollIntoView({ behavior: matchMed
       .then(r => { $('repSt').textContent = r.ok ? '고마워요. 확인 후 고칠게요.' : '지금은 신고를 받을 수 없어요. 문의 페이지로 알려 주세요.'; if (r.ok) { $('repMsg').value = ''; $('repName').value = ''; setTimeout(() => dlg.close(), 1200); } })
       .catch(() => { $('repSt').textContent = '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.'; });
   });
+})();
+
+/* ---------- 맨 위로: 화면 2개 이상 내려간 뒤 위로 조금 올리면 나오고, 아래로 내리면 숨음 ---------- */
+(() => {
+  const b = $('topBtn'), root = document.documentElement; let last = scrollY, tall = root.scrollHeight, up = 0;
+  addEventListener('scroll', () => { const y = scrollY, h = root.scrollHeight, d = y - last, grew = h !== tall; last = y; tall = h;
+    if (y < innerHeight * 2) { up = 0; b.classList.remove('on'); return; }
+    if (d < 0) { up -= d; if (up > 40) b.classList.add('on'); }
+    else if (d > 0 && !grew) { up = 0; b.classList.remove('on'); } /* 줄 높이가 새로 계산돼 화면이 밀린 건 내린 것으로 보지 않음 */
+  }, { passive: true });
+  b.addEventListener('click', () => { b.blur(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 })();
 
 /* ---------- 사진으로 전성분 읽기 ---------- */

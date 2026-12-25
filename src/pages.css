@@ -41,3 +41,15 @@ b,strong{font-weight:600}
 ::view-transition-group(site-menu){z-index:1}::view-transition-group(menu-line){z-index:2}}
 /* 터치 기기: 누르는 즉시 색이 바뀜 (0.15초 동안 바뀌는 중간의 뿌연 색으로 페이지가 넘어가는 것 방지) */
 @media (hover:none){a,button,label,summary{transition:none!important}.tools .go:active,.nx a:active,.act .go2:active{background:var(--blue);border-color:var(--blue);color:var(--paper)}.go2:active{background:var(--blue)}}
+/* 오른쪽 아래 버튼: 둘 다 아이콘 네모. 오류 신고만 PC에서 마우스를 올리면 색은 그대로, 왼쪽으로 펼쳐지며 글자가 보임 */
+.fb{position:fixed;right:12px;bottom:12px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.fb button{display:flex;align-items:center;height:44px;min-width:44px;padding:0 11px;border:1px solid var(--line);background:var(--paper);color:var(--sub);font-size:14px;font-weight:600;line-height:20px;white-space:nowrap;cursor:pointer}
+.fb svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.fb span{max-width:0;overflow:hidden;opacity:0;transition:max-width .2s,margin .2s,opacity .15s}
+.fb button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (max-width:639px){.fb button{position:relative;height:38px;min-width:38px;padding:0 9px}.fb svg{width:18px;height:18px}.fb button::after{content:"";position:absolute;inset:-4px}} /* 휴대폰: 보이는 크기만 줄이고 누르는 범위는 유지 */
+@media (hover:hover){.fb button:hover span{max-width:80px;margin-left:8px;opacity:1}}
+@media (prefers-reduced-motion:reduce){.fb button,.fb span{transition:none}}
+#topBtn{visibility:hidden;opacity:0;transition:opacity .15s}
+#topBtn.on{visibility:visible;opacity:1}
+@media (min-width:640px){.fb{right:16px;bottom:16px}}
